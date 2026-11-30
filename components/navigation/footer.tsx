@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "@/components/ui/logo";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
@@ -58,7 +58,8 @@ const social = [
  * au clip-path qui crée un nouveau contexte de clipping. Au scroll, la
  * page glisse "par-dessus" le footer fixe → effet de carte révélée.
  *
- * Animations : parallax du wordmark XXL + aurora qui respire (breathe).
+ * Animations : parallax du wordmark XXL. Charte Pièces : fond bocage
+ * (classe dark = registre expressif), aucun halo ni scintillement en boucle.
  * Lenis (smooth scroll global) s'intègre nativement avec ce pattern.
  */
 export function Footer() {
@@ -87,17 +88,7 @@ export function Footer() {
     >
       <footer
         data-offscreen={inView ? undefined : ""}
-        className="relative md:fixed md:bottom-0 md:left-0 md:right-0 flex w-full flex-col overflow-hidden border-t border-[var(--border)] bg-[var(--background)] md:h-screen md:min-h-[760px]">
-        {/* Aurora breathing glow - desktop only (perf mobile) */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[60vh] w-[80vw] rounded-full blur-[100px] hidden md:block animate-footer-breathe"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 50%, color-mix(in oklch, var(--accent) 18%, transparent) 0%, color-mix(in oklch, var(--accent) 6%, transparent) 40%, transparent 70%)",
-          }}
-        />
-
+        className="dark relative md:fixed md:bottom-0 md:left-0 md:right-0 flex w-full flex-col overflow-hidden bg-[var(--background)] text-[var(--foreground)] md:h-screen md:min-h-[760px]">
         {/* Grid mask - visible mobile mais plus discret */}
         <div
           aria-hidden
@@ -127,18 +118,11 @@ export function Footer() {
             lineHeight: 0.75,
             color: "transparent",
             WebkitTextStroke:
-              "1px color-mix(in oklch, var(--foreground) 6%, transparent)",
-            backgroundImage:
-              "linear-gradient(180deg, color-mix(in oklch, var(--foreground) 10%, transparent) 0%, transparent 60%)",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
+              "1.5px color-mix(in oklch, var(--foreground) 14%, transparent)",
           }}
         >
           krealabs
         </motion.div>
-
-        {/* Sparkles overlay (desktop + motion-safe) */}
-        <FooterSparkles />
 
         <MobileFooter year={year} />
 
@@ -176,13 +160,7 @@ export function Footer() {
                 className="inline-flex items-center"
                 aria-label="Krealabs - Accueil"
               >
-                <Image
-                  src="/logo.png"
-                  alt="Krealabs"
-                  width={139}
-                  height={87}
-                  className="h-8 w-auto dark:invert-0 invert"
-                />
+                <Logo className="h-9 w-auto" />
               </Link>
 
               <p className="text-body text-[var(--muted-foreground)] max-w-sm">
@@ -442,7 +420,7 @@ function MobileFooter({ year }: { year: number }) {
         <div className="mfoot-bottom">
           <div className="flex items-center justify-between">
             <Link href="/" aria-label="Krealabs - Accueil">
-              <Image src="/logo.png" alt="Krealabs" width={139} height={87} className="h-6 w-auto dark:invert-0 invert" />
+              <Logo className="h-7 w-auto" />
             </Link>
             <div className="flex gap-2">
               {social.map((s) => (
@@ -462,47 +440,6 @@ function MobileFooter({ year }: { year: number }) {
           <p className="text-caption mt-3">© {year} Krealabs · Rouen, Normandie</p>
         </div>
       </Container>
-    </div>
-  );
-}
-
-/**
- * Sparkles décoratifs (scintillement) répartis sur l'aire du footer. Hidden
- * sur mobile + motion-reduce pour respecter la contrainte anim mobile + a11y.
- */
-const SPARKLES = [
-  { left: "8%", top: "22%", size: 3, delay: "0s", dur: "3.2s" },
-  { left: "16%", top: "55%", size: 2, delay: "1.4s", dur: "2.6s" },
-  { left: "24%", top: "78%", size: 4, delay: "0.6s", dur: "3.8s" },
-  { left: "32%", top: "30%", size: 2, delay: "2.1s", dur: "2.9s" },
-  { left: "40%", top: "62%", size: 3, delay: "0.2s", dur: "3.4s" },
-  { left: "48%", top: "18%", size: 2, delay: "1.8s", dur: "2.4s" },
-  { left: "56%", top: "68%", size: 3, delay: "0.9s", dur: "3.1s" },
-  { left: "64%", top: "40%", size: 4, delay: "2.6s", dur: "3.6s" },
-  { left: "72%", top: "72%", size: 2, delay: "0.4s", dur: "2.7s" },
-  { left: "80%", top: "26%", size: 3, delay: "1.2s", dur: "3.3s" },
-  { left: "88%", top: "58%", size: 2, delay: "2.3s", dur: "2.5s" },
-  { left: "94%", top: "38%", size: 3, delay: "1.6s", dur: "3.5s" },
-];
-
-function FooterSparkles() {
-  return (
-    <div className="hidden md:block motion-reduce:hidden absolute inset-0 z-0 pointer-events-none">
-      {SPARKLES.map((s, i) => (
-        <span
-          key={i}
-          className="absolute rounded-full bg-[var(--accent)] animate-twinkle"
-          style={{
-            left: s.left,
-            top: s.top,
-            width: `${s.size}px`,
-            height: `${s.size}px`,
-            animationDelay: s.delay,
-            animationDuration: s.dur,
-            boxShadow: `0 0 ${s.size * 4}px color-mix(in srgb, var(--accent) 60%, transparent)`,
-          }}
-        />
-      ))}
     </div>
   );
 }

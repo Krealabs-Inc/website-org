@@ -29,7 +29,7 @@ function FeatureCard({ feature, index, total }: { feature: FeatureItem; index: n
         <span className="inline-flex size-11 items-center justify-center rounded-full bg-[var(--accent-subtle)] text-[var(--accent)]">
           <Icon className="size-5" aria-hidden />
         </span>
-        <span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--muted-foreground)]">
+        <span className="font-bold tabular-nums text-xs text-[var(--muted-foreground)]">
           {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </span>
       </div>

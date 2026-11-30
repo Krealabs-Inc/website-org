@@ -79,7 +79,7 @@ export function TechPage({ number, demo, t }: { number: string; demo: ReactNode;
             <ol className="tech-reasons lg:col-span-8" data-scroll data-reveal="stagger">
               {reasons.map((r, i) => (
                 <li key={r.title}>
-                  <span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--accent)]">0{i + 1}</span>
+                  <span className="font-bold tabular-nums text-xs text-[var(--accent)]">0{i + 1}</span>
                   <h3 className="text-h4 mt-2">{r.title}</h3>
                   <p className="text-body-sm text-[var(--muted-foreground)] mt-2">{r.description}</p>
                 </li>

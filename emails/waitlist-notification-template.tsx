@@ -152,11 +152,11 @@ export const WaitlistNotificationTemplate: React.FC<WaitlistNotificationTemplate
               display: "inline-block",
               padding: "11px 22px",
               backgroundColor: colors.accent,
-              color: "#0a0a0a",
+              color: colors.accentText,
               textDecoration: "none",
               fontWeight: 600,
               fontSize: "14px",
-              borderRadius: "8px",
+              borderRadius: "999px",
               letterSpacing: "-0.01em",
             }}
           >

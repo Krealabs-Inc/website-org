@@ -31,11 +31,6 @@ export function ServiceHero({
   return (
     <section className="relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
       <div className="absolute inset-0 bg-grid bg-grid-fade opacity-50" aria-hidden />
-      <div
-        aria-hidden
-        className="absolute -top-32 right-1/4 size-[500px] rounded-full blur-[120px] opacity-20"
-        style={{ background: "radial-gradient(circle, var(--accent), transparent 70%)" }}
-      />
       {/* On small screens the object sits behind the text, so it steps back. */}
       {shape && <GlassAside shape={shape} className="opacity-40 lg:opacity-100" />}
 

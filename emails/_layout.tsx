@@ -2,7 +2,8 @@ import * as React from "react";
 
 /**
  * Tokens partagés pour les 4 templates emails Krealabs.
- * Garde les emails cohérents avec l'identité du site (#8F99ED, dark theme).
+ * Charte Pièces, registre sobre : fond lin, carte blanche, texte nuit,
+ * bocage pour les titres et les boutons (texte colza).
  *
  * Contraintes email :
  *  - Table-based layout (Outlook / GMail iOS legacy)
@@ -15,20 +16,21 @@ export const LOGO_URL = "https://krealabs.fr/apple-touch-icon.png";
 export const SITE_URL = "https://krealabs.fr";
 
 export const colors = {
-  bg: "#0a0a0a",
-  card: "#141414",
-  border: "rgba(255,255,255,0.08)",
-  divider: "rgba(255,255,255,0.06)",
-  text: "#fafafa",
-  textMuted: "rgba(250,250,250,0.7)",
-  textSubtle: "rgba(250,250,250,0.5)",
-  accent: "#8F99ED",
-  accentBg: "rgba(143,153,237,0.08)",
-  accentBorder: "rgba(143,153,237,0.25)",
+  bg: "#F7F6F2", // lin
+  card: "#FFFFFF",
+  border: "#DCE5D8", // prairie
+  divider: "#DCE5D8",
+  text: "#111412", // nuit
+  textMuted: "#3F4641",
+  textSubtle: "#5E6660", // mousse
+  accent: "#173F31", // bocage : liens, titres, boutons
+  accentText: "#F4C21B", // colza sur bocage
+  accentBg: "#FCEFC2", // colza pâle
+  accentBorder: "#F4C21B",
 } as const;
 
 export const fontFamily =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+  '"Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
 
 export interface EmailShellProps {
   /** Titre du document, utilisé par certains clients pour l'aperçu */
@@ -44,8 +46,8 @@ export function EmailShell({ title, preview, children }: EmailShellProps) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width" />
-        <meta name="color-scheme" content="dark light" />
-        <meta name="supported-color-schemes" content="dark light" />
+        <meta name="color-scheme" content="light" />
+        <meta name="supported-color-schemes" content="light" />
         <title>{title}</title>
       </head>
       <body
@@ -94,7 +96,7 @@ export function EmailShell({ title, preview, children }: EmailShellProps) {
                     maxWidth: "600px",
                     backgroundColor: colors.card,
                     border: `1px solid ${colors.border}`,
-                    borderRadius: "12px",
+                    borderRadius: "0",
                     overflow: "hidden",
                   }}
                 >
@@ -161,17 +163,17 @@ export function EmailHeader({ subtitle }: { subtitle?: string }) {
                     display: "block",
                     width: "36px",
                     height: "36px",
-                    borderRadius: "8px",
+                    borderRadius: "0",
                   }}
                 />
               </td>
               <td style={{ verticalAlign: "middle" }}>
                 <div
                   style={{
-                    fontSize: "18px",
-                    fontWeight: 700,
-                    color: colors.text,
-                    letterSpacing: "-0.02em",
+                    fontSize: "20px",
+                    fontWeight: 800,
+                    color: colors.accent,
+                    letterSpacing: "-0.045em",
                     lineHeight: 1,
                   }}
                 >
@@ -183,8 +185,7 @@ export function EmailHeader({ subtitle }: { subtitle?: string }) {
                       marginTop: "4px",
                       fontSize: "12px",
                       color: colors.textSubtle,
-                      letterSpacing: "0.04em",
-                      textTransform: "uppercase",
+                      fontWeight: 600,
                     }}
                   >
                     {subtitle}

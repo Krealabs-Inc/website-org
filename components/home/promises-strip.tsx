@@ -16,7 +16,7 @@ function PromiseCard({ promise, index, total }: { promise: ClientPromise; index:
   return (
     <Link href={promise.href} className="promise-card group">
       <div className="flex items-center justify-between">
-        <span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--muted-foreground)]">
+        <span className="font-bold tabular-nums text-xs text-[var(--muted-foreground)]">
           0{index + 1} / 0{total}
         </span>
         <ArrowUpRight className="size-5 text-[var(--muted-foreground)] transition-colors group-hover:text-[var(--accent)]" aria-hidden />

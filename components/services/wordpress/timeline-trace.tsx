@@ -28,7 +28,7 @@ function Step({
     <li className="wp-timeline-step">
       <motion.span className="wp-timeline-dot" style={{ scale: dotScale, opacity: dotOpacity }} />
       <motion.div style={{ opacity: textOpacity }}>
-        <span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--accent)]">0{index + 1}</span>
+        <span className="font-bold tabular-nums text-xs text-[var(--accent)]">0{index + 1}</span>
         <h3 className="text-h3 mt-2">{title}</h3>
         <p className="text-body text-[var(--muted-foreground)] mt-3 max-w-lg">{description}</p>
       </motion.div>

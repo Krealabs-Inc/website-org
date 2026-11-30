@@ -67,7 +67,7 @@ export default function DesignSystemPage() {
               <Eyebrow number="03" dot>Services proposés</Eyebrow>
             </Row>
             <Row label="Caption">
-              <span className="text-caption">RC ROUEN 2024 · SIRET 000 000 000 00000</span>
+              <span className="text-caption">Rouen · depuis 2025</span>
             </Row>
           </div>
         </section>
@@ -78,14 +78,14 @@ export default function DesignSystemPage() {
           <h2 className="text-h2 mb-12">Palette</h2>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <Swatch label="Background" value="#0A0A0A" var="--background" />
-            <Swatch label="Surface" value="#141414" var="--surface" />
-            <Swatch label="Surface Hover" value="#1C1C1C" var="--surface-hover" />
-            <Swatch label="Border" value="rgba(255,255,255,0.08)" var="--border" />
-            <Swatch label="Foreground" value="#FAFAFA" var="--foreground" />
-            <Swatch label="Muted FG" value="60%" var="--muted-foreground" />
-            <Swatch label="Subtle FG" value="40%" var="--subtle-foreground" />
-            <Swatch label="Accent" value="#8F99ED" var="--accent" />
+            <Swatch label="Bocage" value="#173F31" var="--kl-bocage" />
+            <Swatch label="Colza" value="#F4C21B" var="--kl-colza" />
+            <Swatch label="Pommier" value="#F2B8C6" var="--kl-pommier" />
+            <Swatch label="Lin" value="#F7F6F2" var="--kl-lin" />
+            <Swatch label="Nuit" value="#111412" var="--kl-nuit" />
+            <Swatch label="Mousse" value="#5E6660" var="--kl-mousse" />
+            <Swatch label="Bocage clair" value="#2E6B53" var="--kl-bocage-clair" />
+            <Swatch label="Prairie" value="#DCE5D8" var="--kl-prairie" />
           </div>
         </section>
 
@@ -96,7 +96,7 @@ export default function DesignSystemPage() {
 
           <div className="space-y-12">
             <div>
-              <p className="text-eyebrow mb-4">Variantes - taille md (default, 40px)</p>
+              <p className="text-eyebrow mb-4">Variantes - taille md (défaut, 48 px)</p>
               <div className="flex flex-wrap items-center gap-3">
                 <Button>Primary</Button>
                 <Button variant="secondary">Secondary</Button>

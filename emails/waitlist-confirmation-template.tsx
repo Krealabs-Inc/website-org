@@ -76,7 +76,7 @@ export const WaitlistConfirmationTemplate: React.FC<WaitlistConfirmationTemplate
             style={{
               backgroundColor: colors.accentBg,
               border: `1px solid ${colors.accentBorder}`,
-              borderRadius: "10px",
+              borderRadius: "0",
             }}
           >
             <tbody>
@@ -109,11 +109,11 @@ export const WaitlistConfirmationTemplate: React.FC<WaitlistConfirmationTemplate
               display: "inline-block",
               padding: "11px 22px",
               backgroundColor: colors.accent,
-              color: "#0a0a0a",
+              color: colors.accentText,
               textDecoration: "none",
               fontWeight: 600,
               fontSize: "14px",
-              borderRadius: "8px",
+              borderRadius: "999px",
               letterSpacing: "-0.01em",
             }}
           >

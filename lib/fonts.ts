@@ -1,16 +1,24 @@
-import { Geist_Mono, Instrument_Serif } from "next/font/google";
-import localFont from "next/font/local";
+import { Bricolage_Grotesque, Geist_Mono } from "next/font/google";
 
-// Switzer - sans-serif principale (auto-hébergée, Fontshare)
-const switzer = localFont({
+/*
+ * Charte Pièces : une seule famille, Bricolage Grotesque (SIL OFL 1.1).
+ * Elle porte les deux variables historiques (--font-switzer pour le texte,
+ * --font-instrument-serif pour les mots mis en avant) : tout le CSS
+ * existant passe à la nouvelle police sans réécriture. Geist Mono reste
+ * réservé au code (blocs de code, démos d'éditeur).
+ */
+const bricolage = Bricolage_Grotesque({
   variable: "--font-switzer",
+  subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
-  src: [
-    { path: "../public/fonts/switzer/switzer-400.woff2", weight: "400", style: "normal" },
-    { path: "../public/fonts/switzer/switzer-500.woff2", weight: "500", style: "normal" },
-    { path: "../public/fonts/switzer/switzer-600.woff2", weight: "600", style: "normal" },
-    { path: "../public/fonts/switzer/switzer-700.woff2", weight: "700", style: "normal" },
-  ],
+});
+
+const bricolageAccent = Bricolage_Grotesque({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -19,13 +27,5 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  display: "swap",
-});
-
 /** Font CSS variables, applied on <html> by every root layout. */
-export const fontVariables = `${switzer.variable} ${geistMono.variable} ${instrumentSerif.variable}`;
+export const fontVariables = `${bricolage.variable} ${bricolageAccent.variable} ${geistMono.variable}`;

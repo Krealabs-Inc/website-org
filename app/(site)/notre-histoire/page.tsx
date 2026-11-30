@@ -74,7 +74,7 @@ export default async function NotreHistoirePage() {
           <ol className="manifesto" data-scroll data-reveal="stagger">
             {t.values.map((v) => (
               <li key={v.title}>
-                <span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--accent)]">{v.label}</span>
+                <span className="font-bold tabular-nums text-xs text-[var(--accent)]">{v.label}</span>
                 <p className="manifesto-line">{v.title}.</p>
                 <p className="text-body text-[var(--muted-foreground)] max-w-xl">{v.description}</p>
               </li>

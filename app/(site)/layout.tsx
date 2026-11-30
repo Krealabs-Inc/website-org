@@ -15,10 +15,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F6F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#173F31" },
   ],
-  colorScheme: "dark light",
+  colorScheme: "light dark",
 };
 
 export const metadata: Metadata = {
@@ -119,13 +119,14 @@ export default function RootLayout({
         {/* Skip-to-content : accessibilité clavier (WCAG 2.4.1) */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-[var(--radius)] focus:bg-[var(--accent)] focus:text-[#0a0a0a] focus:font-medium focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-[var(--radius)] focus:bg-[var(--accent)] focus:text-[var(--accent-foreground)] focus:font-medium focus:shadow-lg"
         >
           Aller au contenu principal
         </a>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
+          storageKey="kl-theme"
           enableSystem={false}
         >
           <ScrollProvider>

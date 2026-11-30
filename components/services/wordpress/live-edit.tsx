@@ -16,7 +16,7 @@ const STEPS = [
 const MENU = ["Tableau de bord", "Pages", "Articles", "Produits", "Médias"];
 const OLD_TITLE = "Bienvenue";
 const NEW_TITLE = "Ouvert le dimanche matin";
-const SWATCHES = ["#8f99ed", "#c9b08a", "#7fb59a", "#e3a56f", "#a9b1f4", "#6a75d6"];
+const SWATCHES = ["#173F31", "#F4C21B", "#F2B8C6", "#2E6B53", "#DCE5D8", "#111412"];
 
 /** Progress (0 → 1) within the current step. */
 function useSteps(sectionRef: React.RefObject<HTMLElement | null>) {

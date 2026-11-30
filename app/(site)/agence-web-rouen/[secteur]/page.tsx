@@ -120,7 +120,7 @@ export default async function AgenceWebRouenSecteurPage({
         <ol className="sector-swipe" tabIndex={0} aria-label="Enjeux du secteur">
           {data.challenges.map((c, i) => (
             <li key={c.title}>
-              <span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--accent)]">Enjeu 0{i + 1}</span>
+              <span className="font-bold tabular-nums text-xs text-[var(--accent)]">Enjeu 0{i + 1}</span>
               <h3 className="text-h3 mt-4">{c.title}</h3>
               <p className="text-body text-[var(--muted-foreground)] mt-4">{c.description}</p>
             </li>

@@ -178,7 +178,7 @@ export const ContactEmailTemplate: React.FC<ContactEmailTemplateProps> = ({
               padding: "16px 18px",
               backgroundColor: colors.accentBg,
               borderLeft: `3px solid ${colors.accent}`,
-              borderRadius: "6px",
+              borderRadius: "0",
               fontSize: "15px",
               lineHeight: 1.65,
               color: colors.text,
@@ -216,11 +216,11 @@ export const ContactEmailTemplate: React.FC<ContactEmailTemplateProps> = ({
                       display: "inline-block",
                       padding: "11px 22px",
                       backgroundColor: colors.accent,
-                      color: "#0a0a0a",
+                      color: colors.accentText,
                       textDecoration: "none",
                       fontWeight: 600,
                       fontSize: "14px",
-                      borderRadius: "8px",
+                      borderRadius: "999px",
                       letterSpacing: "-0.01em",
                     }}
                   >

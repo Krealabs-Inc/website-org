@@ -128,7 +128,7 @@ export function CityLanding({ city }: { city: CityWithFaq }) {
             <ol className="city-reasons lg:col-span-7">
               {REASONS.map((r, i) => (
                 <li key={r.title}>
-                  <span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--accent)]">0{i + 1}</span>
+                  <span className="font-bold tabular-nums text-xs text-[var(--accent)]">0{i + 1}</span>
                   <div>
                     <h3 className="text-h4">{r.title}</h3>
                     <p className="text-body-sm text-[var(--muted-foreground)] mt-2">{r.description}</p>

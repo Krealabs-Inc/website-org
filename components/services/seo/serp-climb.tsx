@@ -59,7 +59,7 @@ export function SerpClimb() {
               <ol className="mt-8 hidden space-y-5 lg:block">
                 {STAGES.map((s, i) => (
                   <li key={s.label} className={cn("serp-stage", i === stage && "is-active", i < stage && "is-done")}>
-                    <span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--accent)]">0{i + 1} · {s.label}</span>
+                    <span className="font-bold tabular-nums text-xs text-[var(--accent)]">0{i + 1} · {s.label}</span>
                     <p className="text-body-sm text-[var(--muted-foreground)] mt-1">{s.text}</p>
                   </li>
                 ))}

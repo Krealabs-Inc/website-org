@@ -236,7 +236,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     whyItMatters:
       "Les RSC changent la donne pour les sites haute performance : on retrouve la légèreté d'un site statique classique tout en gardant la DX de React. Pour un site avec beaucoup de pages éditoriales et peu d'interactivité, le bundle JS peut tomber sous 50KB (vs 200-500KB pour un SPA React classique). Impact direct sur LCP, INP, et Lighthouse.",
     ourApproach:
-      "Chez Krealabs, nous adoptons les RSC par défaut sur tous les nouveaux projets Next.js depuis 2024. Règle simple : tout est Server Component sauf si on a explicitement besoin de useState, useEffect, ou d'un event handler - alors on isole en Client Component (`\"use client\"`). Résultat : Lighthouse 95+ accessible sans optimisation manuelle.",
+      "Chez Krealabs, nous adoptons les RSC par défaut sur tous les nouveaux projets Next.js, depuis la création de l'agence. Règle simple : tout est Server Component sauf si on a explicitement besoin de useState, useEffect, ou d'un event handler - alors on isole en Client Component (`\"use client\"`). Résultat : Lighthouse 95+ accessible sans optimisation manuelle.",
     relatedTerms: ["next-js", "core-web-vitals"],
     relatedLinks: [
       {

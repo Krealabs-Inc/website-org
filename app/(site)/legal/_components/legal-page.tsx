@@ -93,7 +93,7 @@ export function LegalPage({
  */
 export function Placeholder({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-block px-2 py-0.5 mx-0.5 rounded-md bg-[color:rgba(143,153,237,0.12)] border border-[color:rgba(143,153,237,0.3)] text-[var(--accent)] font-mono text-[0.85em] not-italic">
+    <span className="inline-block px-2 py-0.5 mx-0.5 bg-[var(--kl-colza-pale)] border border-[var(--kl-colza)] text-[var(--accent)] font-mono text-[0.85em] not-italic">
       {`{{${children}}}`}
     </span>
   );

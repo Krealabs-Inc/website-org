@@ -4,8 +4,8 @@
   "description": "Agence web à Rouen en Normandie. Sites internet, applications mobiles et logiciels sur mesure.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#F7F6F2",
+  "theme_color": "#173F31",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

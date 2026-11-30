@@ -88,7 +88,7 @@ export function ContactAutoreplyTemplate({
             style={{
               backgroundColor: colors.accentBg,
               border: `1px solid ${colors.accentBorder}`,
-              borderRadius: "10px",
+              borderRadius: "0",
             }}
           >
             <tbody>
