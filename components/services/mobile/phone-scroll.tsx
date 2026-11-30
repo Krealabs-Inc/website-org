@@ -140,7 +140,7 @@ export function PhoneScroll({ heading, features }: { heading: ReactNode; feature
           <div className="mb-8 max-w-2xl">{heading}</div>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_auto_1fr]">
             <div className="order-2 lg:order-1">
-              <p className="font-[family-name:var(--font-geist-mono)] text-sm text-[var(--accent)]">
+              <p className="font-bold tabular-nums text-sm text-[var(--accent)]">
                 0{active + 1} / 0{features.length}
               </p>
               <h3 key={feature.title} className="ph-caption text-h2 mt-3">{feature.title}</h3>

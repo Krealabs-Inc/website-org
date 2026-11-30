@@ -66,7 +66,7 @@ export function YearReel({ chapters }: { chapters: Chapter[] }) {
             data-index={i}
             className={cn("reel-chapter", i === active && "is-active")}
           >
-            <p className="font-[family-name:var(--font-geist-mono)] text-sm text-[var(--accent)]">{c.year}</p>
+            <p className="font-bold tabular-nums text-sm text-[var(--accent)]">{c.year}</p>
             <h3 className="text-h2 mt-3">{c.title}</h3>
             <p className="text-body-lg text-[var(--muted-foreground)] mt-5">{c.description}</p>
           </li>

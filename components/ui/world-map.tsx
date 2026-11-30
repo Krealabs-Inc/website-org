@@ -16,7 +16,7 @@ interface MapProps {
 
 export function WorldMap({
   dots = [],
-  lineColor = "#8F99ED",
+  lineColor = "#2E6B53",
 }: MapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const { theme, resolvedTheme } = useTheme();

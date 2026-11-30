@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, MeshTransmissionMaterial, RoundedBox } from "@react-three/drei";
+import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
 import type { MotionValue } from "motion/react";
 
 /** One glass shape per page family, so each service has its own object. */
@@ -26,29 +26,118 @@ export interface GlassSceneProps {
   onReady: () => void;
 }
 
-function Geometry({ shape }: { shape: GlassShape }) {
-  switch (shape) {
-    case "knot":
-      return <torusKnotGeometry args={[1, 0.34, 220, 36]} />;
-    case "torus":
-      return <torusGeometry args={[1, 0.42, 64, 160]} />;
-    case "icosahedron":
-      return <icosahedronGeometry args={[1.3, 0]} />;
-    case "sphere":
-      return <sphereGeometry args={[1.25, 96, 96]} />;
-    case "octahedron":
-      return <octahedronGeometry args={[1.35, 0]} />;
-    default:
-      return null;
+/*
+ * Charte Pièces : les objets 3D sont les trois pièces du symbole (carré,
+ * disque, quart de disque), en aplats de couleur de marque. L'accueil les
+ * montre dispersées, puis assemblées en logo au fil du défilement ; chaque
+ * page de service garde une seule pièce.
+ */
+const C = { bocage: "#173F31", colza: "#F4C21B", pommier: "#F2B8C6", lin: "#F7F6F2" };
+const DEPTH = 0.34;
+
+function quarterGeometry() {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.lineTo(1, 0);
+  shape.absarc(0, 0, 1, 0, Math.PI / 2, false);
+  shape.lineTo(0, 0);
+  const g = new THREE.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 48 });
+  g.translate(0, 0, -DEPTH / 2);
+  return g;
+}
+
+function PieceMaterial({ color }: { color: string }) {
+  return <meshPhysicalMaterial color={color} roughness={0.55} metalness={0} clearcoat={0.25} clearcoatRoughness={0.4} envMapIntensity={0.6} />;
+}
+
+type PieceKind = "square" | "disc" | "quarter";
+
+function Piece({ kind, color }: { kind: PieceKind; color: string }) {
+  const quarter = useMemo(() => (kind === "quarter" ? quarterGeometry() : null), [kind]);
+  if (kind === "square") {
+    return (
+      <RoundedBox args={[1, 1, DEPTH]} radius={0.03} smoothness={3}>
+        <PieceMaterial color={color} />
+      </RoundedBox>
+    );
   }
+  if (kind === "disc") {
+    return (
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.5, 0.5, DEPTH, 96]} />
+        <PieceMaterial color={color} />
+      </mesh>
+    );
+  }
+  return (
+    <mesh geometry={quarter!}>
+      <PieceMaterial color={color} />
+    </mesh>
+  );
+}
+
+/* Symbol layout, from the logo SVG (100 × 100, square side 46 → 1 unit). */
+const ASSEMBLED: Record<PieceKind, [number, number, number]> = {
+  square: [-0.587, 0.587, 0],
+  disc: [0.587, 0.587, 0],
+  quarter: [-1.087, -1.087, 0],
+};
+const SCATTERED: Record<PieceKind, { pos: [number, number, number]; rot: [number, number, number]; depth: number }> = {
+  square: { pos: [-1.7, 0.95, 0.4], rot: [0.55, 0.7, 0.25], depth: 0.35 },
+  disc: { pos: [1.55, 1.25, -0.5], rot: [1.05, -0.35, 0.4], depth: 0.6 },
+  quarter: { pos: [0.2, -1.55, 0.6], rot: [-0.45, 0.85, -0.3], depth: 0.25 },
+};
+
+/** The home hero: three pieces that follow the pointer and lock into the logo. */
+function Assembly({ progress, reduced, light }: { progress: MotionValue<number>; reduced: boolean; light: boolean }) {
+  const squareRef = useRef<THREE.Group>(null);
+  const discRef = useRef<THREE.Group>(null);
+  const quarterRef = useRef<THREE.Group>(null);
+  const { pointer, size } = useThree();
+  // Phones: the pieces stay in a shallow band above the headline.
+  const squash = size.width < 640 ? 0.45 : 1;
+  useFrame((state, delta) => {
+    // Assembled by the middle of the hero, so the logo is read before it leaves.
+    const t = reduced ? 1 : THREE.MathUtils.smoothstep(progress.get(), 0.05, 0.55);
+    const time = state.clock.elapsedTime;
+    const groups: Record<PieceKind, THREE.Group | null> = { square: squareRef.current, disc: discRef.current, quarter: quarterRef.current };
+    (Object.keys(groups) as PieceKind[]).forEach((k, i) => {
+      const g = groups[k];
+      if (!g) return;
+      const sc = SCATTERED[k];
+      const float = reduced ? 0 : Math.sin(time * 0.6 + i * 2.1) * 0.08 * (1 - t);
+      const px = reduced ? 0 : pointer.x * sc.depth * (1 - t * 0.7);
+      const py = reduced ? 0 : pointer.y * sc.depth * (1 - t * 0.7);
+      const target = ASSEMBLED[k];
+      g.position.x = THREE.MathUtils.damp(g.position.x, THREE.MathUtils.lerp(sc.pos[0], target[0], t) + px, 6, delta);
+      g.position.y = THREE.MathUtils.damp(g.position.y, THREE.MathUtils.lerp(sc.pos[1] * squash, target[1], t) + py + float, 6, delta);
+      g.position.z = THREE.MathUtils.damp(g.position.z, THREE.MathUtils.lerp(sc.pos[2], target[2], t), 6, delta);
+      g.rotation.x = THREE.MathUtils.damp(g.rotation.x, sc.rot[0] * (1 - t) - py * 0.4, 6, delta);
+      g.rotation.y = THREE.MathUtils.damp(g.rotation.y, sc.rot[1] * (1 - t) + px * 0.5, 6, delta);
+      g.rotation.z = THREE.MathUtils.damp(g.rotation.z, sc.rot[2] * (1 - t), 6, delta);
+    });
+  });
+  return (
+    <>
+      <group ref={squareRef} position={SCATTERED.square.pos}>
+        <Piece kind="square" color={light ? C.bocage : C.lin} />
+      </group>
+      <group ref={discRef} position={SCATTERED.disc.pos}>
+        <Piece kind="disc" color={C.colza} />
+      </group>
+      <group ref={quarterRef} position={SCATTERED.quarter.pos}>
+        <Piece kind="quarter" color={C.pommier} />
+      </group>
+    </>
+  );
 }
 
 /** True while the site is in its light theme (class on <html>). */
 function useLightTheme() {
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   useEffect(() => {
     const html = document.documentElement;
-    const update = () => setLight(html.classList.contains("light"));
+    const update = () => setLight(!html.classList.contains("dark"));
     update();
     const mo = new MutationObserver(update);
     mo.observe(html, { attributes: true, attributeFilter: ["class"] });
@@ -65,7 +154,7 @@ function GlassObject({ shape, layout, progress, reduced }: Omit<GlassSceneProps,
 
   const start: [number, number, number] =
     layout === "travel"
-      ? [wide ? viewport.width * 0.2 : 0, wide ? 0 : 0.9, 0]
+      ? [wide ? viewport.width * 0.2 : 0, wide ? 0 : viewport.height * 0.25, 0]
       : layout === "center"
         ? [0, -1.35, 0]
         : [wide ? viewport.width * 0.24 : 0, wide ? 0 : 1, 0];
@@ -82,8 +171,9 @@ function GlassObject({ shape, layout, progress, reduced }: Omit<GlassSceneProps,
     let x: number, y: number, scale: number;
     if (layout === "travel") {
       x = wide ? THREE.MathUtils.lerp(viewport.width * 0.2, -viewport.width * 0.2, p) : 0;
-      y = wide ? 0 : THREE.MathUtils.lerp(0.9, 0.2, p);
-      scale = (wide ? 0.82 : 0.6) * THREE.MathUtils.lerp(1, 0.85, p);
+      // Phones: small pieces in the free space above the headline.
+      y = wide ? 0 : THREE.MathUtils.lerp(viewport.height * 0.25, viewport.height * 0.2, p);
+      scale = (wide ? 0.82 : 0.36) * THREE.MathUtils.lerp(1, 0.85, p);
     } else if (layout === "center") {
       x = 0;
       y = -1.35 + p * 1.1;
@@ -100,46 +190,36 @@ function GlassObject({ shape, layout, progress, reduced }: Omit<GlassSceneProps,
     // shown three-quarters, then turns to face you as you scroll.
     const spinY = layout === "center" ? 0.6 + idle * 0.5 - p * 0.6 + px * 0.2 : idle + p * Math.PI * 1.25 + px * 0.25;
     const tiltX = layout === "center" ? 0.18 - p * 0.18 - py * 0.1 : 0.35 + p * 0.9 - py * 0.2;
-    obj.rotation.y = THREE.MathUtils.damp(obj.rotation.y, spinY, 5, delta);
-    obj.rotation.x = THREE.MathUtils.damp(obj.rotation.x, tiltX, 5, delta);
+    // The home pieces turn only a little: they must land as a readable logo.
+    const assembly = shape === "knot";
+    obj.rotation.y = THREE.MathUtils.damp(obj.rotation.y, assembly ? px * 0.12 : spinY, 5, delta);
+    obj.rotation.x = THREE.MathUtils.damp(obj.rotation.x, assembly ? -py * 0.08 : tiltX, 5, delta);
     obj.scale.setScalar(THREE.MathUtils.damp(obj.scale.x, scale, 5, delta));
   });
 
-  // The glass refracts what is behind it; the canvas is transparent, so
-  // give it the page colour, or it turns black on the light theme.
   const light = useLightTheme();
-  const background = useMemo(() => new THREE.Color(light ? "#eef0fb" : "#0a0a0a"), [light]);
-  const material = (
-    <MeshTransmissionMaterial
-      backside
-      // Phones and small laptops get a cheaper glass pass.
-      samples={wide ? 4 : 2}
-      resolution={wide ? 256 : 128}
-      transmission={1}
-      thickness={0.7}
-      roughness={0.12}
-      ior={1.35}
-      chromaticAberration={0.06}
-      anisotropicBlur={0.1}
-      distortion={shape === "sphere" ? 0.6 : 0.2}
-      distortionScale={0.4}
-      temporalDistortion={0}
-      color="#cfd4fb"
-      background={background}
-    />
-  );
+  const square = light ? C.bocage : C.lin;
 
   return (
     <group ref={ref} position={start}>
-      {shape === "phone" ? (
+      {shape === "knot" ? (
+        <Assembly progress={progress} reduced={reduced} light={light} />
+      ) : shape === "phone" ? (
         <RoundedBox args={[1.25, 2.4, 0.22]} radius={0.16} smoothness={6}>
-          {material}
+          <PieceMaterial color={square} />
         </RoundedBox>
+      ) : shape === "torus" || shape === "sphere" ? (
+        <group scale={2.2}>
+          <Piece kind="disc" color={C.colza} />
+        </group>
+      ) : shape === "octahedron" ? (
+        <group scale={2.1} position={[-0.9, -0.9, 0]}>
+          <Piece kind="quarter" color={C.pommier} />
+        </group>
       ) : (
-        <mesh>
-          <Geometry shape={shape} />
-          {material}
-        </mesh>
+        <group scale={1.9}>
+          <Piece kind="square" color={square} />
+        </group>
       )}
     </group>
   );
@@ -150,6 +230,8 @@ export default function GlassScene({ active, onReady, ...object }: GlassScenePro
     <Canvas
       // Stop rendering entirely once the section is off screen.
       frameloop={active ? "always" : "never"}
+      // Brand colours must read as the flat swatches of the charte.
+      flat
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 6], fov: 35 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
@@ -159,12 +241,14 @@ export default function GlassScene({ active, onReady, ...object }: GlassScenePro
       eventSource={document.body}
       eventPrefix="client"
     >
+      <ambientLight intensity={1.6} />
+      <directionalLight position={[3, 4, 5]} intensity={1.1} />
       <GlassObject {...object} />
       {/* Studio light built from shapes: no HDR file to download. */}
       <Environment resolution={256}>
-        <Lightformer form="rect" intensity={3} color="#8f99ed" position={[-4, 2, -3]} scale={[6, 2, 1]} />
-        <Lightformer form="rect" intensity={2} color="#ffffff" position={[4, -1, 2]} scale={[4, 4, 1]} />
-        <Lightformer form="ring" intensity={4} color="#b8bff5" position={[0, 3, -6]} scale={3} />
+        <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[-4, 3, 3]} scale={[6, 3, 1]} />
+        <Lightformer form="rect" intensity={1.2} color="#F7F6F2" position={[4, -1, 2]} scale={[4, 4, 1]} />
+        <Lightformer form="ring" intensity={1.5} color="#ffffff" position={[0, 3, -6]} scale={3} />
       </Environment>
     </Canvas>
   );

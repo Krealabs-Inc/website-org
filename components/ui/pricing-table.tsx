@@ -95,7 +95,7 @@ function PricingTablePlan({
                 <div className="flex items-center justify-center rounded-full border p-1.5">
                     {Icon && <Icon className="h-3 w-3" />}
                 </div>
-                <h3 className="text-muted-foreground font-mono text-sm">{name}</h3>
+                <h3 className="text-muted-foreground font-bold tabular-nums text-sm">{name}</h3>
                 <Badge
                     variant="secondary"
                     className="ml-auto rounded-full border px-2 py-0.5 text-[10px] font-normal"

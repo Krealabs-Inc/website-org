@@ -97,7 +97,7 @@ const CHANGELOG: Entry[] = [
       "Suppression du système de paiement Stripe au profit d'un formulaire de contact qualifiant",
       "OG image dynamique sur tous les blogs et pages auteur",
       "Optimisation Core Web Vitals : Lighthouse 95+ sur 90% des pages",
-      "Color officielle Krealabs (#8F99ED) appliquée partout",
+      "Couleur d’accent Krealabs appliquée partout",
     ],
   },
 

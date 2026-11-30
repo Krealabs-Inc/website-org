@@ -85,7 +85,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
           </div>
           <button
             type="submit"
-            className="px-5 py-3 rounded-[var(--radius)] bg-[var(--accent)] text-[#0a0a0a] font-medium hover:bg-[var(--accent)]/90 transition-colors"
+            className="px-5 py-3 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] font-medium hover:bg-[var(--accent)]/90 transition-colors"
           >
             Chercher
           </button>

@@ -28,7 +28,7 @@ export function ThemeToggle() {
     overlay.style.setProperty("--y", `${(y / window.innerHeight) * 100}%`);
     overlay.style.setProperty(
       "--overlay-color",
-      newTheme === "dark" ? "#0a0a0a" : "#fafafa",
+      newTheme === "dark" ? "#173F31" : "#F7F6F2",
     );
     overlay.style.setProperty("--size", "0%");
 
@@ -38,10 +38,10 @@ export function ThemeToggle() {
     setTimeout(() => overlay.remove(), 700);
   };
 
+  // Charte Pièces : un interrupteur en pilule, le disque colza glisse
+  // d'un côté à l'autre (clair à gauche, bocage à droite).
   if (!mounted) {
-    return (
-      <div className="size-10 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]" />
-    );
+    return <span className="theme-switch" aria-hidden />;
   }
 
   const isDark = (resolvedTheme || theme) === "dark";
@@ -49,22 +49,17 @@ export function ThemeToggle() {
   return (
     <button
       ref={buttonRef}
+      type="button"
+      role="switch"
+      aria-checked={isDark}
       onClick={handleThemeChange}
-      className={cn(
-        "relative size-10 rounded-[var(--radius)]",
-        "border border-[var(--border)] bg-[var(--surface)]",
-        "hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)]",
-        "transition-colors duration-200",
-        "flex items-center justify-center",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
-      )}
-      aria-label={isDark ? "Activer le mode clair" : "Activer le mode sombre"}
+      className={cn("theme-switch", isDark && "is-dark")}
+      aria-label="Thème sombre"
+      title={isDark ? "Passer au thème clair" : "Passer au thème sombre"}
     >
-      {isDark ? (
-        <Sun className="size-4 text-[var(--muted-foreground)]" />
-      ) : (
-        <Moon className="size-4 text-[var(--muted-foreground)]" />
-      )}
+      <span className="theme-switch-knob">
+        {isDark ? <Moon aria-hidden /> : <Sun aria-hidden />}
+      </span>
     </button>
   );
 }

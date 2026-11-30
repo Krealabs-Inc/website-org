@@ -129,7 +129,7 @@ export default async function DesignUiUxPage() {
       >
         {t.steps.map((step, i) => (
           <article key={step.title} className="promise-card">
-            <span className="font-[family-name:var(--font-geist-mono)] text-5xl text-[var(--accent)]">0{i + 1}</span>
+            <span className="font-bold tabular-nums text-5xl text-[var(--accent)]">0{i + 1}</span>
             <div>
               <h3 className="text-h2">{step.title}</h3>
               <p className="text-body text-[var(--muted-foreground)] mt-5 max-w-md">{step.description}</p>
@@ -199,10 +199,10 @@ function Specimen({ index }: { index: number }) {
     case 2: // High fidelity: colour and type
       return (
         <>
-          {["#8f99ed", "#f6f1ea", "#b4485c", "#3f6b55"].map((c) => (
+          {["#173F31", "#F4C21B", "#F2B8C6", "#F7F6F2"].map((c) => (
             <span key={c} className="size-10 rounded-full border border-[var(--border-strong)]" style={{ background: c }} />
           ))}
-          <span className="ml-2 font-[family-name:var(--font-instrument-serif)] text-4xl italic">Aa</span>
+          <span className="ml-2 text-4xl font-extrabold tracking-[-0.045em]">Aa</span>
         </>
       );
     case 3: // Design system: components
@@ -226,7 +226,7 @@ function Specimen({ index }: { index: number }) {
       return (
         <span className="flex items-center gap-4">
           <span className="rounded-lg bg-[var(--foreground)] px-4 py-2 text-2xl font-semibold text-[var(--background)]">Aa</span>
-          <span className="rounded-full bg-[rgba(127,181,154,0.15)] px-3 py-1 text-xs font-semibold text-[#7fb59a]">AA ✓</span>
+          <span className="rounded-full bg-[#E3F1E8] px-3 py-1 text-xs font-bold text-[#1E7A46]">AA ✓</span>
         </span>
       );
   }

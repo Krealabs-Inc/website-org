@@ -22,7 +22,7 @@ export const Eyebrow = React.forwardRef<HTMLSpanElement, EyebrowProps>(
         {...props}
       >
         {dot && (
-          <span className="inline-block size-1.5 rounded-full bg-[var(--accent)]" />
+          <span aria-hidden className="inline-block size-2 bg-[var(--mark)]" />
         )}
         {number && (
           <>

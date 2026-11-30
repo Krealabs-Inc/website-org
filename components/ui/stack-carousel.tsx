@@ -62,7 +62,7 @@ export function StackCarousel() {
                     {tech.logo ? (
                       <Image src={`/assets/logos/${tech.logo}`} alt="" width={28} height={28} className="size-7 object-contain" />
                     ) : (
-                      <span className="text-sm font-semibold text-[#101226]" aria-hidden>{tech.initials}</span>
+                      <span className="text-sm font-semibold text-[var(--accent-foreground)]" aria-hidden>{tech.initials}</span>
                     )}
                   </div>
                   <div>

@@ -105,7 +105,7 @@ export function SearchModal() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Rechercher (Cmd+K)"
-        className="fixed bottom-6 left-6 z-[40] size-12 rounded-full bg-[var(--accent)] text-[#0a0a0a] shadow-lg shadow-[var(--accent)]/30 hover:bg-[var(--accent)]/90 transition-colors items-center justify-center hidden md:flex"
+        className="fixed bottom-6 left-6 z-[40] size-12 rounded-full bg-[var(--accent)] text-[var(--accent-foreground)] hover:bg-[var(--accent)]/90 transition-colors items-center justify-center hidden md:flex"
       >
         <Search className="size-5" />
       </button>

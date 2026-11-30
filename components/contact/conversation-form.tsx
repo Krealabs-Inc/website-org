@@ -171,7 +171,7 @@ export function ConversationForm() {
       setSentName(d.name.split(" ")[0]);
       setStatus("success");
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        confetti({ particleCount: 70, spread: 70, origin: { y: 0.7 }, colors: ["#8F99ED", "#7782E1", "#FAFAFA"], scalar: 0.9 });
+        confetti({ particleCount: 70, spread: 70, origin: { y: 0.7 }, colors: ["#173F31", "#F4C21B", "#F2B8C6"], scalar: 0.9 });
       }
       setD(EMPTY);
       setAt(0);

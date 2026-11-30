@@ -1,7 +1,7 @@
 /**
  * Helpers de rendu OG images Krealabs (utilisés par app/.../opengraph-image.tsx).
- * Style cohérent avec /blog/[slug] et /equipe/[slug] : Switzer + accent #8F99ED
- * + halo radial + grid décoratif.
+ * Charte Pièces, registre expressif : fond bocage, texte lin, accent colza,
+ * Bricolage Grotesque, deux pièces en débord à droite. Pas de dégradé.
  */
 
 import { Children, Fragment, isValidElement } from "react";
@@ -16,19 +16,32 @@ import { getGlossaryEntry } from "@/lib/content/glossary";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
-const ACCENT = "#8F99ED";
-const BG = "#0A0A0A";
-const FG = "#FAFAFA";
+const ACCENT = "#F4C21B"; // colza
+const BG = "#173F31"; // bocage
+const FG = "#F7F6F2"; // lin
+const POMMIER = "#F2B8C6";
 
-async function loadFonts() {
-  const [switzer600, switzer700] = await Promise.all([
-    readFile(join(process.cwd(), "public/fonts/switzer/switzer-600.ttf")),
-    readFile(join(process.cwd(), "public/fonts/switzer/switzer-700.ttf")),
+/** Bricolage Grotesque, static WOFF (Satori reads neither WOFF2 nor variable fonts). */
+export async function loadFonts() {
+  const [w700, w800] = await Promise.all([
+    readFile(join(process.cwd(), "public/fonts/bricolage/bricolage-700.woff")),
+    readFile(join(process.cwd(), "public/fonts/bricolage/bricolage-800.woff")),
   ]);
   return [
-    { name: "Switzer", data: switzer600, weight: 600 as const, style: "normal" as const },
-    { name: "Switzer", data: switzer700, weight: 700 as const, style: "normal" as const },
+    { name: "Bricolage", data: w700, weight: 700 as const, style: "normal" as const },
+    { name: "Bricolage", data: w800, weight: 800 as const, style: "normal" as const },
   ];
+}
+
+/** The symbol: square (lin on bocage), disc, quarter disc. */
+export function OgSymbol({ size = 40, square = FG }: { size?: number; square?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100">
+      <rect width="46" height="46" fill={square} />
+      <circle cx="77" cy="23" r="23" fill={ACCENT} />
+      <path d="M0 54 A46 46 0 0 1 46 100 L0 100 Z" fill={POMMIER} />
+    </svg>
+  );
 }
 
 function Shell({
@@ -49,37 +62,28 @@ function Shell({
         display: "flex",
         flexDirection: "column",
         padding: "72px",
-        fontFamily: "Switzer",
+        fontFamily: "Bricolage",
         color: FG,
         position: "relative",
       }}
     >
-      {/* Grid décoratif */}
+      {/* Grille de 8 (48 px), à peine visible */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
+            "linear-gradient(rgba(247,246,242,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(247,246,242,0.06) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
           display: "flex",
         }}
       />
 
-      {/* Halo accent */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: -250,
-          left: -150,
-          width: 700,
-          height: 700,
-          borderRadius: 9999,
-          background: `radial-gradient(circle, ${ACCENT}40, transparent 70%)`,
-          filter: "blur(100px)",
-          display: "flex",
-        }}
-      />
+      {/* Deux pièces en débord : disque colza, quart de disque pommier */}
+      <div style={{ position: "absolute", right: -120, top: 150, width: 300, height: 300, borderRadius: 9999, background: ACCENT, display: "flex" }} />
+      <svg width="240" height="240" viewBox="0 0 100 100" style={{ position: "absolute", right: 0, bottom: 0 }}>
+        <path d="M100 0 A100 100 0 0 0 0 100 L100 100 Z" fill={POMMIER} />
+      </svg>
 
       {/* Header : wordmark + badge */}
       <div
@@ -93,17 +97,8 @@ function Shell({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 9999,
-              background: ACCENT,
-              boxShadow: `0 0 24px ${ACCENT}99`,
-              display: "flex",
-            }}
-          />
-          <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: "-0.02em" }}>
+          <OgSymbol size={40} />
+          <span style={{ fontSize: 38, fontWeight: 800, letterSpacing: "-0.045em" }}>
             krealabs
           </span>
         </div>
@@ -111,12 +106,10 @@ function Shell({
           style={{
             padding: "10px 20px",
             borderRadius: 9999,
-            background: `${ACCENT}26`,
-            color: ACCENT,
-            fontSize: 20,
+            background: POMMIER,
+            color: "#111412",
+            fontSize: 22,
             fontWeight: 700,
-            letterSpacing: "0.05em",
-            textTransform: "uppercase",
             display: "flex",
           }}
         >
@@ -136,13 +129,13 @@ function Shell({
             position: "relative",
             zIndex: 1,
             paddingTop: 20,
-            borderTop: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "1px solid rgba(247,246,242,0.2)",
             fontSize: 22,
-            fontWeight: 600,
+            fontWeight: 700,
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            color: "rgba(250,250,250,0.6)",
+            color: "rgba(247,246,242,0.8)",
             marginTop: "40px",
           }}
         >
@@ -178,9 +171,9 @@ export async function renderCityOg(slug: string): Promise<ImageResponse> {
           <div
             style={{
               fontSize: 90,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.035em",
+              fontWeight: 800,
+              lineHeight: 0.98,
+              letterSpacing: "-0.045em",
               display: "flex",
             }}
           >
@@ -190,7 +183,7 @@ export async function renderCityOg(slug: string): Promise<ImageResponse> {
             style={{
               marginTop: 28,
               fontSize: 30,
-              fontWeight: 600,
+              fontWeight: 700,
               color: ACCENT,
               letterSpacing: "-0.01em",
               display: "flex",
@@ -225,8 +218,8 @@ export async function renderSectorOg(slug: string): Promise<ImageResponse> {
           <div
             style={{
               fontSize: 28,
-              fontWeight: 600,
-              color: "rgba(250,250,250,0.6)",
+              fontWeight: 700,
+              color: "rgba(247,246,242,0.8)",
               marginBottom: 14,
               display: "flex",
             }}
@@ -236,9 +229,9 @@ export async function renderSectorOg(slug: string): Promise<ImageResponse> {
           <div
             style={{
               fontSize: 86,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.035em",
+              fontWeight: 800,
+              lineHeight: 0.98,
+              letterSpacing: "-0.045em",
               display: "flex",
               color: ACCENT,
             }}
@@ -249,7 +242,7 @@ export async function renderSectorOg(slug: string): Promise<ImageResponse> {
             style={{
               marginTop: 20,
               fontSize: 30,
-              fontWeight: 600,
+              fontWeight: 700,
               display: "flex",
             }}
           >
@@ -282,8 +275,8 @@ export async function renderComparatorOg(slug: string): Promise<ImageResponse> {
               flex: 1,
               padding: "32px 36px",
               borderRadius: 24,
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "rgba(247,246,242,0.06)",
+              border: "1px solid rgba(247,246,242,0.18)",
               display: "flex",
               flexDirection: "column",
             }}
@@ -295,8 +288,8 @@ export async function renderComparatorOg(slug: string): Promise<ImageResponse> {
               style={{
                 marginTop: 12,
                 fontSize: 20,
-                fontWeight: 600,
-                color: "rgba(250,250,250,0.6)",
+                fontWeight: 700,
+                color: "rgba(247,246,242,0.8)",
                 display: "flex",
               }}
             >
@@ -309,7 +302,6 @@ export async function renderComparatorOg(slug: string): Promise<ImageResponse> {
               fontSize: 56,
               fontWeight: 700,
               color: ACCENT,
-              fontStyle: "italic",
               display: "flex",
             }}
           >
@@ -321,8 +313,8 @@ export async function renderComparatorOg(slug: string): Promise<ImageResponse> {
               flex: 1,
               padding: "32px 36px",
               borderRadius: 24,
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "rgba(247,246,242,0.06)",
+              border: "1px solid rgba(247,246,242,0.18)",
               display: "flex",
               flexDirection: "column",
             }}
@@ -334,8 +326,8 @@ export async function renderComparatorOg(slug: string): Promise<ImageResponse> {
               style={{
                 marginTop: 12,
                 fontSize: 20,
-                fontWeight: 600,
-                color: "rgba(250,250,250,0.6)",
+                fontWeight: 700,
+                color: "rgba(247,246,242,0.8)",
                 display: "flex",
               }}
             >
@@ -367,8 +359,8 @@ export async function renderLexiqueOg(slug: string): Promise<ImageResponse> {
           <div
             style={{
               fontSize: 28,
-              fontWeight: 600,
-              color: "rgba(250,250,250,0.6)",
+              fontWeight: 700,
+              color: "rgba(247,246,242,0.8)",
               marginBottom: 18,
               display: "flex",
             }}
@@ -378,9 +370,9 @@ export async function renderLexiqueOg(slug: string): Promise<ImageResponse> {
           <div
             style={{
               fontSize: entry.term.length > 30 ? 64 : 86,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.035em",
+              fontWeight: 800,
+              lineHeight: 0.98,
+              letterSpacing: "-0.045em",
               display: "flex",
               color: ACCENT,
             }}
@@ -409,8 +401,8 @@ export async function renderCalculatorOg(): Promise<ImageResponse> {
           <div
             style={{
               fontSize: 32,
-              fontWeight: 600,
-              color: "rgba(250,250,250,0.6)",
+              fontWeight: 700,
+              color: "rgba(247,246,242,0.8)",
               marginBottom: 18,
               display: "flex",
             }}
@@ -420,7 +412,7 @@ export async function renderCalculatorOg(): Promise<ImageResponse> {
           <div
             style={{
               fontSize: 90,
-              fontWeight: 700,
+              fontWeight: 800,
               lineHeight: 0.98,
               letterSpacing: "-0.04em",
               display: "flex",
@@ -472,9 +464,9 @@ export async function renderPageOg({
               key={line}
               style={{
                 fontSize,
-                fontWeight: 700,
+                fontWeight: 800,
                 lineHeight: 1.04,
-                letterSpacing: "-0.035em",
+                letterSpacing: "-0.045em",
                 color: i === 1 ? ACCENT : FG,
                 display: "flex",
               }}
@@ -486,8 +478,8 @@ export async function renderPageOg({
             style={{
               marginTop: 28,
               fontSize: 28,
-              fontWeight: 600,
-              color: "rgba(250,250,250,0.6)",
+              fontWeight: 700,
+              color: "rgba(247,246,242,0.8)",
               letterSpacing: "-0.01em",
               display: "flex",
             }}
@@ -512,7 +504,7 @@ async function renderFallbackOg(label: string): Promise<ImageResponse> {
     Shell({
       badge: "Krealabs",
       children: (
-        <div style={{ fontSize: 86, fontWeight: 700, display: "flex" }}>
+        <div style={{ fontSize: 86, fontWeight: 800, letterSpacing: "-0.045em", display: "flex" }}>
           {label}
         </div>
       ),

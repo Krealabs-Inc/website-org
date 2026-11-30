@@ -1,78 +1,59 @@
 /**
- * Design Tokens - Krealabs
+ * Design Tokens - Krealabs, charte Pièces v0.1 (palette Bocage)
  *
- * Source unique de vérité pour les valeurs du design system v2.
- * Les vraies valeurs CSS vivent dans app/globals.css ; ce fichier sert
- * de référence TypeScript pour les composants qui ont besoin des constantes.
+ * Source : krealabs-tokens.css (préfixe --kl-). Les vraies valeurs CSS vivent
+ * dans app/(site)/globals.css ; ce fichier sert de référence TypeScript pour
+ * les composants qui ont besoin des constantes (OG, e-mails, 3D).
  *
  * Principes :
- * - Une seule échelle de radius (sauf pills)
- * - Une seule couleur d'accent
- * - Échelle de gris contextuelle (foreground/60, /40) plutôt que palette à 10 niveaux
- * - Pas de gradients dans le UI ; les gradients sont décoratifs uniquement
+ * - Angles vifs pour surfaces, cartes et champs ; pilule pour boutons et étiquettes
+ * - Pas d'ombre décorative, pas de dégradé
+ * - Colza et pommier ne portent jamais de texte sur lin
  */
 
 export const tokens = {
   color: {
-    accent: '#8F99ED',
-    accentHover: '#7782E1',
-    accentSubtle: 'rgba(143, 153, 237, 0.12)',
-    accentRing: 'rgba(143, 153, 237, 0.4)',
-
-    dark: {
-      bg: '#0A0A0A',
-      surface: '#141414',
-      surfaceHover: '#1C1C1C',
-      border: 'rgba(255, 255, 255, 0.08)',
-      borderStrong: 'rgba(255, 255, 255, 0.16)',
-      fg: '#FAFAFA',
-      fgMuted: 'rgba(250, 250, 250, 0.6)',
-      fgSubtle: 'rgba(250, 250, 250, 0.4)',
-    },
-
-    light: {
-      bg: '#FAFAFA',
-      surface: '#FFFFFF',
-      surfaceHover: '#F4F4F5',
-      border: 'rgba(0, 0, 0, 0.08)',
-      borderStrong: 'rgba(0, 0, 0, 0.16)',
-      fg: '#0A0A0A',
-      fgMuted: 'rgba(10, 10, 10, 0.6)',
-      fgSubtle: 'rgba(10, 10, 10, 0.4)',
-    },
+    bocage: '#173F31',
+    colza: '#F4C21B',
+    pommier: '#F2B8C6',
+    lin: '#F7F6F2',
+    nuit: '#111412',
+    mousse: '#5E6660',
+    bocageClair: '#2E6B53',
+    prairie: '#DCE5D8',
+    colzaPale: '#FCEFC2',
+    blanc: '#FFFFFF',
 
     semantic: {
-      success: '#10B981',
-      warning: '#F59E0B',
-      danger: '#EF4444',
+      success: '#1E7A46',
+      warning: '#8A5A00',
+      danger: '#B42318',
+      info: '#1D5FA8',
     },
   },
 
   font: {
-    sans: 'var(--font-geist)',
-    serif: 'var(--font-instrument-serif)',
-    mono: 'var(--font-geist-mono)',
+    sans: 'var(--font-switzer)', // Bricolage Grotesque (lib/fonts.ts)
+    mono: 'var(--font-geist-mono)', // code uniquement
   },
 
   radius: {
-    DEFAULT: '0.625rem',
-    full: '9999px',
+    DEFAULT: '0',
+    full: '999px',
   },
 
   spacing: {
     sectionY: 'clamp(4rem, 10vw, 8rem)',
-    containerX: 'clamp(1rem, 4vw, 2rem)',
+    containerX: 'clamp(20px, 5vw, 80px)',
   },
 
   duration: {
-    fast: '150ms',
-    base: '200ms',
-    slow: '400ms',
+    fast: '160ms',
+    base: '240ms',
   },
 
   easing: {
-    out: 'cubic-bezier(0.16, 1, 0.3, 1)',
-    inOut: 'cubic-bezier(0.65, 0, 0.35, 1)',
+    out: 'cubic-bezier(0.2, 0, 0, 1)',
   },
 } as const
 

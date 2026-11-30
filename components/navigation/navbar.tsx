@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "@/components/ui/logo";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, PanelsTopLeft } from "lucide-react";
 
@@ -24,8 +24,10 @@ const navItems = [
   { name: "Expertise", href: "/expertise" },
   { name: "Équipe", href: "/equipe" },
   { name: "Blog", href: "/blog" },
-  { name: "FAQ", href: "/faq" },
 ];
+
+/** FAQ and KréIA stay one tap away in the mobile menu and the footer. */
+const mobileOnlyItems = [{ name: "FAQ", href: "/faq" }];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -71,17 +73,10 @@ export function Navbar() {
             {/* Logo */}
             <Link
               href="/"
-              className="group flex shrink-0 items-center -ml-1 px-1 py-1 rounded-[var(--radius)] hover:bg-[var(--surface)] transition-colors"
+              className="group flex shrink-0 items-center -ml-1 px-1 py-1"
               aria-label="Krealabs - Accueil"
             >
-              <Image
-                src="/logo.png"
-                alt="Krealabs"
-                width={139}
-                height={87}
-                priority
-                className="h-7 md:h-8 w-auto dark:invert-0 invert transition-opacity group-hover:opacity-80"
-              />
+              <Logo className="h-7 md:h-8 w-auto transition-opacity group-hover:opacity-80" />
             </Link>
 
             {/* Desktop nav */}
@@ -95,10 +90,10 @@ export function Navbar() {
                     key={item.name}
                     href={item.href}
                     className={cn(
-                      "px-2 xl:px-3 py-2 text-[0.9rem] font-medium rounded-full transition-colors",
+                      "px-2 xl:px-3 py-2 text-base font-medium transition-colors duration-[160ms]",
                       active
-                        ? "text-[var(--accent)] bg-[var(--accent-subtle)]"
-                        : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
+                        ? "text-[var(--foreground)] font-bold underline decoration-[var(--mark)] decoration-[3px] underline-offset-[10px]"
+                        : "text-[var(--foreground)] hover:underline decoration-[var(--border-strong)] decoration-2 underline-offset-[10px]",
                     )}
                   >
                     {item.name}
@@ -108,34 +103,20 @@ export function Navbar() {
             </nav>
 
             {/* Right cluster */}
-            <div className="hidden lg:flex items-center gap-2">
+            <div className="hidden lg:flex items-center gap-3 xl:gap-4">
               <Link
                 href="/studio"
-                className="studio-pill"
+                className="nav-studio"
                 aria-current={pathname === "/studio" ? "page" : undefined}
                 title="KreaStudio : décrivez votre projet, recevez une maquette de votre site en quelques minutes"
               >
-                <PanelsTopLeft className="size-4" aria-hidden />
+                <span aria-hidden className="nav-studio-piece" />
                 Maquette gratuite
               </Link>
-              <a
-                href={KREIA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kreia-pill"
-                title="IA locale pour cabinets d’expertise comptable et d’avocats"
-              >
-                <span className="kreia-spark" aria-hidden />
-                KréIA
-                <span className="kreia-tag">IA locale</span>
-                <ArrowUpRight className="kreia-arrow size-3.5" aria-hidden />
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
               <ThemeToggle />
               <Button size="md" asChild>
                 <Link href="/contact">
                   Parler de mon projet
-                  <ArrowUpRight />
                 </Link>
               </Button>
             </div>
@@ -145,7 +126,7 @@ export function Navbar() {
               <ThemeToggle />
               <button
                 onClick={() => setIsMobileMenuOpen((v) => !v)}
-                className="size-10 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] flex items-center justify-center transition-colors"
+                className="size-11 rounded-full border-2 border-[var(--foreground)] hover:bg-[var(--accent-subtle)] flex items-center justify-center transition-colors"
                 aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
                 aria-expanded={isMobileMenuOpen}
               >
@@ -182,7 +163,7 @@ export function Navbar() {
               isMobileMenuOpen ? "translate-y-0" : "-translate-y-2",
             )}
           >
-            {navItems.map((item) => (
+            {[...navItems, ...mobileOnlyItems].map((item) => (
               <Link
                 key={item.name}
                 href={item.href}

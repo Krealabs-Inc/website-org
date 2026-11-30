@@ -19,7 +19,7 @@ function Item({ index, title, description }: { index: number; title: string; des
         </svg>
       </span>
       <div>
-        <p className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--accent)]">Étape 0{index + 1}</p>
+        <p className="font-bold tabular-nums text-xs text-[var(--accent)]">Étape 0{index + 1}</p>
         <h3 className="text-h3 mt-1">{title}</h3>
         <p className="text-body text-[var(--muted-foreground)] mt-2 max-w-xl">{description}</p>
       </div>

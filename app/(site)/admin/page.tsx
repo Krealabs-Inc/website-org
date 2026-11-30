@@ -171,7 +171,7 @@ export default function AdminPage() {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-md w-full"
           >
-            <div className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-lg p-8">
+            <div className="bg-white dark:bg-[#173F31] border border-gray-200 dark:border-white/10 rounded-lg p-8">
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 font-[family-name:var(--font-heading)]">
                 Admin Dashboard
               </h1>
@@ -226,10 +226,10 @@ export default function AdminPage() {
 
           {/* Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-lg p-6">
+            <div className="bg-white dark:bg-[#173F31] border border-gray-200 dark:border-white/10 rounded-lg p-6">
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-[#8F99ED]/10 rounded-lg">
-                  <Users className="w-6 h-6 text-[#8F99ED]" />
+                <div className="p-3 bg-[#2E6B53]/10 rounded-lg">
+                  <Users className="w-6 h-6 text-[#2E6B53]" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-600 dark:text-white/70">Total Contacts</p>
@@ -240,10 +240,10 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-lg p-6">
+            <div className="bg-white dark:bg-[#173F31] border border-gray-200 dark:border-white/10 rounded-lg p-6">
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-[#8F99ED]/10 rounded-lg">
-                  <Mail className="w-6 h-6 text-[#8F99ED]" />
+                <div className="p-3 bg-[#2E6B53]/10 rounded-lg">
+                  <Mail className="w-6 h-6 text-[#2E6B53]" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-600 dark:text-white/70">Waitlist</p>
@@ -254,10 +254,10 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-lg p-6">
+            <div className="bg-white dark:bg-[#173F31] border border-gray-200 dark:border-white/10 rounded-lg p-6">
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-[#8F99ED]/10 rounded-lg">
-                  <FileText className="w-6 h-6 text-[#8F99ED]" />
+                <div className="p-3 bg-[#2E6B53]/10 rounded-lg">
+                  <FileText className="w-6 h-6 text-[#2E6B53]" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-600 dark:text-white/70">Formulaires</p>
@@ -298,7 +298,7 @@ export default function AdminPage() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-lg p-6 mb-8"
+              className="bg-white dark:bg-[#173F31] border border-gray-200 dark:border-white/10 rounded-lg p-6 mb-8"
             >
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
                 Envoyer une Newsletter
@@ -421,7 +421,7 @@ export default function AdminPage() {
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
                 Contacts Waitlist ({filteredWaitlist.length})
               </h2>
-              <div className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-lg overflow-hidden">
+              <div className="bg-white dark:bg-[#173F31] border border-gray-200 dark:border-white/10 rounded-lg overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead className="bg-gray-50 dark:bg-white/5">
@@ -468,11 +468,11 @@ export default function AdminPage() {
                 {filteredForms.map((form) => (
                   <div
                     key={form.id}
-                    className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-lg p-6"
+                    className="bg-white dark:bg-[#173F31] border border-gray-200 dark:border-white/10 rounded-lg p-6"
                   >
                     <div className="flex flex-wrap gap-4 mb-4">
                       <div className="flex items-center gap-2">
-                        <span className="px-3 py-1 bg-[#8F99ED]/10 text-[#8F99ED] rounded-full text-sm font-medium">
+                        <span className="px-3 py-1 bg-[#2E6B53]/10 text-[#2E6B53] rounded-full text-sm font-medium">
                           {form.requestType}
                         </span>
                         <span className="text-sm text-gray-600 dark:text-white/70">

@@ -91,7 +91,7 @@ export default async function ApplicationsMobilePage() {
           <ol className="stack-cards">
             {t.steps.map((step, i) => (
               <li key={step.title} className="stack-card" style={{ "--i": i } as React.CSSProperties}>
-                <span className="font-[family-name:var(--font-geist-mono)] text-4xl text-[var(--accent)]">0{i + 1}</span>
+                <span className="font-bold tabular-nums text-4xl text-[var(--accent)]">0{i + 1}</span>
                 <div>
                   <h3 className="text-h2">{step.title}</h3>
                   <p className="text-body-lg text-[var(--muted-foreground)] mt-4 max-w-2xl">{step.description}</p>

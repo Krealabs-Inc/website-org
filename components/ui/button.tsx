@@ -7,16 +7,17 @@ import { cn } from "@/lib/utils"
 /**
  * Button - Krealabs studio
  *
- * Boutons capsule avec relief et flèche dans une pastille, 2 tailles (md/lg), 3 variantes
+ * Charte Pièces : boutons en pilule, aplats sans ombre ni dégradé, 48 px de haut,
+ * 17 px gras. Flèche dans une pastille (le disque). 2 tailles (md/lg), 3 variantes
  * principales (default/secondary/ghost) + 2 spécialisées (destructive/link).
  * Les variantes `outline` et `sm` sont conservées pour la compat des call sites.
  */
 const buttonVariants = cva(
   [
     "studio-button relative inline-flex items-center justify-center gap-3 whitespace-nowrap",
-    "rounded-full border border-transparent font-medium tracking-[-0.01em]",
-    "transition-all duration-200 ease-out",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
+    "rounded-full border-2 border-transparent font-bold tracking-[-0.01em]",
+    "transition-colors duration-[160ms] ease-[cubic-bezier(0.2,0,0,1)]",
+    "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--kl-colza)]",
     "disabled:pointer-events-none disabled:opacity-40",
     "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform",
   ].join(" "),
@@ -25,24 +26,21 @@ const buttonVariants = cva(
       variant: {
         default: [
           "studio-button-primary bg-[var(--accent)] text-[var(--accent-foreground)]",
-          "hover:bg-[var(--accent-hover)] motion-safe:hover:-translate-y-0.5",
-          "active:translate-y-px",
+          "hover:bg-[var(--accent-hover)]",
         ].join(" "),
         secondary: [
-          "studio-button-secondary bg-[var(--surface)] text-[var(--foreground)]",
-          "border border-[var(--border)]",
-          "hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)]",
-          "active:translate-y-px",
+          "studio-button-secondary bg-transparent text-[var(--foreground)]",
+          "border-[var(--foreground)]",
+          "hover:bg-[var(--accent-subtle)]",
         ].join(" "),
         outline: [
-          "studio-button-outline text-[var(--foreground)]",
-          "border border-[var(--border)] bg-[var(--surface)]",
-          "hover:bg-[var(--surface-hover)] hover:border-[var(--accent)]",
-          "active:translate-y-px",
+          "studio-button-outline bg-transparent text-[var(--foreground)]",
+          "border-[var(--foreground)]",
+          "hover:bg-[var(--accent-subtle)]",
         ].join(" "),
         ghost: [
           "bg-transparent text-[var(--foreground)]",
-          "hover:bg-[var(--surface)]",
+          "hover:bg-[var(--accent-subtle)]",
         ].join(" "),
         destructive: [
           "bg-[var(--danger)] text-white",
@@ -50,16 +48,16 @@ const buttonVariants = cva(
           "active:translate-y-px",
         ].join(" "),
         link: [
-          "h-auto p-0 text-[var(--accent)] underline-offset-4",
+          "h-auto p-0 text-[var(--accent-ink)] underline-offset-4",
           "hover:underline",
         ].join(" "),
       },
       size: {
-        default: "h-11 px-5 text-sm",
-        md: "h-11 px-5 text-sm",
-        sm: "h-10 px-4 text-sm",
-        lg: "studio-button-lg h-14 px-7 text-[0.95rem]",
-        xl: "studio-button-lg h-14 px-7 text-[0.95rem]",
+        default: "h-12 px-[26px] text-[1.0625rem]",
+        md: "h-12 px-[26px] text-[1.0625rem]",
+        sm: "h-11 px-5 text-base",
+        lg: "studio-button-lg h-14 px-8 text-[1.0625rem]",
+        xl: "studio-button-lg h-14 px-8 text-[1.0625rem]",
         icon: "h-11 w-11",
       },
     },

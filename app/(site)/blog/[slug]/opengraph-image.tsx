@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "fs/promises";
-import { join } from "path";
+import { loadFonts, OgSymbol } from "@/lib/og-renderers";
 import { getPost } from "@/lib/content/posts";
 
 export const runtime = "nodejs";
@@ -21,26 +20,22 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const author = post?.author.name || "Krealabs";
   const date = post?.date || "";
 
-  const [switzer600, switzer700] = await Promise.all([
-    readFile(join(process.cwd(), "public/fonts/switzer/switzer-600.ttf")),
-    readFile(join(process.cwd(), "public/fonts/switzer/switzer-700.ttf")),
-  ]);
 
-  const accent = "#8F99ED";
+  const accent = "#F4C21B";
 
   return new ImageResponse(
     (
       <div
         style={{
-          background: "#0A0A0A",
+          background: "#173F31",
           width: "100%",
           height: "100%",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          fontFamily: "Switzer",
-          color: "#FAFAFA",
+          fontFamily: "Bricolage",
+          color: "#F7F6F2",
           position: "relative",
         }}
       >
@@ -50,26 +45,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+              "linear-gradient(rgba(247,246,242,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(247,246,242,0.06) 1px, transparent 1px)",
             backgroundSize: "64px 64px",
             display: "flex",
           }}
         />
 
-        {/* Halo accent */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: -250,
-            left: -150,
-            width: 700,
-            height: 700,
-            borderRadius: 9999,
-            background: `radial-gradient(circle, ${accent}40, transparent 70%)`,
-            filter: "blur(100px)",
-            display: "flex",
-          }}
-        />
 
         {/* Header : wordmark + catégorie */}
         <div
@@ -82,17 +63,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div
-              style={{
-                width: 14,
-                height: 14,
-                borderRadius: 9999,
-                background: accent,
-                boxShadow: `0 0 24px ${accent}99`,
-                display: "flex",
-              }}
-            />
-            <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: "-0.02em" }}>
+            <OgSymbol size={40} />
+            <span style={{ fontSize: 38, fontWeight: 800, letterSpacing: "-0.045em" }}>
               krealabs
             </span>
           </div>
@@ -105,7 +77,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               fontSize: 20,
               fontWeight: 700,
               letterSpacing: "0.05em",
-              textTransform: "uppercase",
               display: "flex",
             }}
           >
@@ -117,7 +88,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <div
           style={{
             fontSize: title.length > 60 ? 60 : 72,
-            fontWeight: 700,
+            fontWeight: 800,
             lineHeight: 1.05,
             letterSpacing: "-0.035em",
             position: "relative",
@@ -136,15 +107,15 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             justifyContent: "space-between",
             alignItems: "center",
             fontSize: 22,
-            fontWeight: 600,
+            fontWeight: 700,
             position: "relative",
             zIndex: 1,
             paddingTop: 20,
-            borderTop: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "1px solid rgba(247,246,242,0.2)",
           }}
         >
-          <span style={{ color: "rgba(250,250,250,0.85)" }}>{author}</span>
-          <span style={{ color: "rgba(250,250,250,0.5)" }}>
+          <span style={{ color: "rgba(247,246,242,0.85)" }}>{author}</span>
+          <span style={{ color: "rgba(247,246,242,0.8)" }}>
             {date} · krealabs.fr
           </span>
         </div>
@@ -152,10 +123,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     ),
     {
       ...size,
-      fonts: [
-        { name: "Switzer", data: switzer600, weight: 600, style: "normal" },
-        { name: "Switzer", data: switzer700, weight: 700, style: "normal" },
-      ],
+      fonts: await loadFonts(),
     },
   );
 }
