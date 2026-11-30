@@ -121,7 +121,7 @@ export const blogPosts: BlogPost[] = [
     tags: ["Headless WordPress", "Next.js", "WPGraphQL", "Architecture", "WordPress"],
     content: {
       introduction:
-        "Le headless WordPress est partout dans les discussions techniques de 2026 : on garde WordPress comme back-office d'édition, et on remplace son thème par un frontend Next.js. La promesse est séduisante - performances natives, score Lighthouse au plafond, liberté totale de développement. La réalité est plus nuancée. Chez Krealabs, on a une position rare : on développe des thèmes WordPress sur mesure depuis 2020 ET des applications Next.js en production. On voit donc les deux côtés sans dogmatisme. Ce guide vous dit exactement quand le headless vaut le coup, quand c'est une régression coûteuse, et comment on l'implémente quand c'est justifié.",
+        "Le headless WordPress est partout dans les discussions techniques de 2026 : on garde WordPress comme back-office d'édition, et on remplace son thème par un frontend Next.js. La promesse est séduisante - performances natives, score Lighthouse au plafond, liberté totale de développement. La réalité est plus nuancée. Chez Krealabs, on a une position rare : on développe des thèmes WordPress sur mesure ET des applications Next.js en production. On voit donc les deux côtés sans dogmatisme. Ce guide vous dit exactement quand le headless vaut le coup, quand c'est une régression coûteuse, et comment on l'implémente quand c'est justifié.",
       sections: [
         {
           title: "Qu'est-ce que le headless WordPress, concrètement",
@@ -198,7 +198,7 @@ async function getPost(slug: string) {
     tags: ["WordPress", "CMS", "Stratégie", "Choix techno", "PME"],
     content: {
       introduction:
-        "Si vous suivez la presse tech, vous avez peut-être lu que WordPress était dépassé, lent, ou que tout le monde passait à Next.js. La réalité est différente : en 2026, WordPress propulse toujours 43% des sites web mondiaux, et la majorité de nos clients chez Krealabs sont sur cette stack. Pas par défaut, par choix. Voici, sans langue de bois, pourquoi WordPress reste pertinent pour la plupart des PME, où il échoue, et comment éviter les pièges classiques. Cet article est notre position d'agence, forgée depuis 2020 en livrant des projets WordPress de qualité.",
+        "Si vous suivez la presse tech, vous avez peut-être lu que WordPress était dépassé, lent, ou que tout le monde passait à Next.js. La réalité est différente : en 2026, WordPress propulse toujours 43% des sites web mondiaux, et la majorité de nos clients chez Krealabs sont sur cette stack. Pas par défaut, par choix. Voici, sans langue de bois, pourquoi WordPress reste pertinent pour la plupart des PME, où il échoue, et comment éviter les pièges classiques. Cet article est notre position d'agence, forgée en livrant des projets WordPress de qualité.",
       sections: [
         {
           title: "WordPress en chiffres en 2026",
@@ -350,7 +350,7 @@ RedirectMatch 301 ^/blog/category/([a-z-]+)$ https://exemple.fr/blog/?categorie=
     slug: "woocommerce-vs-shopify-pme",
     title: "WooCommerce vs Shopify : que choisir pour une PME ?",
     excerpt:
-      "Le choix entre WooCommerce et Shopify divise. Pour qui choisir quoi ? Comparatif équilibré sur les coûts réels, la personnalisation, le SEO, le scaling, nourri par nos projets e-commerce depuis 2020.",
+      "Le choix entre WooCommerce et Shopify divise. Pour qui choisir quoi ? Comparatif équilibré sur les coûts réels, la personnalisation, le SEO, le scaling, nourri par nos projets e-commerce.",
     category: "WordPress",
     date: "7 mai 2026",
     readTime: "15 min",
@@ -360,7 +360,7 @@ RedirectMatch 301 ^/blog/category/([a-z-]+)$ https://exemple.fr/blog/?categorie=
     tags: ["WooCommerce", "Shopify", "E-commerce", "Comparatif", "WordPress"],
     content: {
       introduction:
-        "Vous lancez ou refondez une boutique en ligne. Entre WooCommerce (WordPress) et Shopify, le débat fait rage sur Reddit, dans les groupes Facebook e-commerce, et sur les blogs spécialisés. La vérité ? Aucune des deux solutions n'est universellement supérieure. Chacune a son terrain de jeu. Voici notre lecture détaillée : depuis 2020, nous voyons les deux en production chez nos clients normands et au-delà. L'objectif de cet article : vous aider à choisir sereinement selon votre contexte spécifique, sans dogmatisme.",
+        "Vous lancez ou refondez une boutique en ligne. Entre WooCommerce (WordPress) et Shopify, le débat fait rage sur Reddit, dans les groupes Facebook e-commerce, et sur les blogs spécialisés. La vérité ? Aucune des deux solutions n'est universellement supérieure. Chacune a son terrain de jeu. Voici notre lecture détaillée : nous voyons les deux en production chez nos clients normands et au-delà. L'objectif de cet article : vous aider à choisir sereinement selon votre contexte spécifique, sans dogmatisme.",
       sections: [
         {
           title: "Le verdict rapide selon votre profil",
@@ -422,7 +422,7 @@ add_filter('woocommerce_get_price_html', function($price, $product) {
         },
       ],
       conclusion:
-        "Il n'y a pas de mauvais outil entre WooCommerce et Shopify - il y a juste des bons et des mauvais alignements avec votre projet. Si vous hésitez encore, écrivez-nous : on fait un état des lieux gratuit de votre contexte (catalogue, budget, équipe, objectifs SEO) et on vous oriente vers la bonne solution même si ce n'est pas la nôtre. Chez Krealabs, on développe et maintient des boutiques WooCommerce depuis 2020, et on a aussi piloté des migrations Shopify → WooCommerce et inversement. L'expertise se mesure à savoir dire « non, ce n'est pas pour vous » quand c'est le cas.",
+        "Il n'y a pas de mauvais outil entre WooCommerce et Shopify - il y a juste des bons et des mauvais alignements avec votre projet. Si vous hésitez encore, écrivez-nous : on fait un état des lieux gratuit de votre contexte (catalogue, budget, équipe, objectifs SEO) et on vous oriente vers la bonne solution même si ce n'est pas la nôtre. Chez Krealabs, on développe et maintient des boutiques WooCommerce, et on a aussi piloté des migrations Shopify → WooCommerce et inversement. L'expertise se mesure à savoir dire « non, ce n'est pas pour vous » quand c'est le cas.",
     },
   },
   {
@@ -852,7 +852,7 @@ export function LikeButton({ likes, onLike }) {
     slug: "typescript-5-strict-mode",
     title: "TypeScript en mode strict : pourquoi et comment migrer",
     excerpt:
-      "Activer le mode strict de TypeScript intimide. C'est pourtant le meilleur ROI sur la qualité d'une base de code. Méthode de migration progressive sans bloquer l'équipe, et bénéfices mesurés après 5 ans en strict mode chez Krealabs.",
+      "Activer le mode strict de TypeScript intimide. C'est pourtant le meilleur ROI sur la qualité d'une base de code. Méthode de migration progressive sans bloquer l'équipe, et bénéfices observés en strict mode chez Krealabs.",
     category: "Web",
     date: "20 avril 2026",
     readTime: "11 min",
@@ -862,7 +862,7 @@ export function LikeButton({ likes, onLike }) {
     tags: ["TypeScript", "Typage", "Qualité", "Refactoring", "Web", "Strict mode"],
     content: {
       introduction:
-        "Le mode strict de TypeScript active une série de checks (strictNullChecks, noImplicitAny, noUncheckedIndexedAccess, etc.) qui transforment radicalement la fiabilité d'une base de code. Encore faut-il pouvoir migrer un projet existant sans bloquer la livraison de features. Chez Krealabs, tous nos projets sont en strict mode depuis 2020, et on a accompagné une douzaine de clients dans la migration de leur base de code non-stricte. Voici ce qu'on a appris : ce que strict change vraiment, comment migrer progressivement, et les bénéfices mesurables qu'on observe après 1-2 ans.",
+        "Le mode strict de TypeScript active une série de checks (strictNullChecks, noImplicitAny, noUncheckedIndexedAccess, etc.) qui transforment radicalement la fiabilité d'une base de code. Encore faut-il pouvoir migrer un projet existant sans bloquer la livraison de features. Chez Krealabs, tous nos projets sont en strict mode dès le premier jour, et on a accompagné une douzaine de clients dans la migration de leur base de code non-stricte. Voici ce qu'on a appris : ce que strict change vraiment, comment migrer progressivement, et les bénéfices mesurables qu'on observe après 1-2 ans.",
       sections: [
         {
           title: "Ce que strict change vraiment",
@@ -914,7 +914,7 @@ if (first) console.log(first.name) // ✅ OK`,
         {
           title: "Bénéfices mesurés après 1-2 ans",
           content:
-            "Sur les projets clients où on a piloté la migration en 2023-2024, on a mesuré : 1) Réduction de 30 à 50% des bugs de production liés à `undefined` ou `null` (rapport Sentry). 2) Refactorings 3x plus rapides (changer un type propage les erreurs partout, on sait exactement quoi mettre à jour). 3) Onboarding des nouveaux développeurs accéléré (les types servent de documentation vivante). 4) Moins de tests unitaires à écrire pour cas null/undefined (le compilateur les attrape). Coût initial : 2-4 semaines selon la taille du codebase. Retour sur investissement : moins d'un an.",
+            "Sur les projets clients où on a piloté la migration, on a mesuré : 1) Réduction de 30 à 50% des bugs de production liés à `undefined` ou `null` (rapport Sentry). 2) Refactorings 3x plus rapides (changer un type propage les erreurs partout, on sait exactement quoi mettre à jour). 3) Onboarding des nouveaux développeurs accéléré (les types servent de documentation vivante). 4) Moins de tests unitaires à écrire pour cas null/undefined (le compilateur les attrape). Coût initial : 2-4 semaines selon la taille du codebase. Retour sur investissement : moins d'un an.",
         },
         {
           title: "Combiner avec Zod et runtime validation",
@@ -1044,7 +1044,7 @@ const user = UserSchema.parse(req.body) // Throw si invalide
     tags: ["Prisma", "PostgreSQL", "Base de données", "TypeScript", "Web", "ORM"],
     content: {
       introduction:
-        "Pour interagir avec une base PostgreSQL en TypeScript en 2026, plusieurs options existent : Drizzle (gagnant en popularité), Kysely (query builder léger), TypeORM (classique mais dépassé), ou requêtes SQL brutes via postgres.js / node-postgres. Notre choix par défaut depuis 4 ans chez Krealabs : Prisma. Voici pourquoi, ce que la version 6 apporte, et les rares cas où on dévie vers autre chose. Article basé sur plus de 30 projets en production utilisant Prisma comme couche d'accès aux données.",
+        "Pour interagir avec une base PostgreSQL en TypeScript en 2026, plusieurs options existent : Drizzle (gagnant en popularité), Kysely (query builder léger), TypeORM (classique mais dépassé), ou requêtes SQL brutes via postgres.js / node-postgres. Notre choix par défaut chez Krealabs : Prisma. Voici pourquoi, ce que la version 6 apporte, et les rares cas où on dévie vers autre chose. Article basé sur plus de 30 projets en production utilisant Prisma comme couche d'accès aux données.",
       sections: [
         {
           title: "Schema as source of truth",
@@ -1527,7 +1527,7 @@ function processInChunks(items, chunkSize = 50) {
     tags: ["SEO local", "Rouen", "Normandie", "Google Business Profile", "Schema.org", "Avis Google", "Pack local"],
     content: {
       introduction:
-        "Vous tenez un commerce, un cabinet, un atelier ou une PME à Rouen, au Havre, à Caen ou ailleurs en Normandie. Vos clients potentiels tapent \"votre métier + Rouen\" ou simplement \"votre métier près de moi\" sur Google et leur smartphone. Comment faire pour ressortir dans les premiers résultats - voire mieux, dans le pack local (les 3 résultats avec carte qui apparaissent souvent en haut de la SERP) ? Voici la méthode complète que nous appliquons chez Krealabs pour nos clients normands. Article basé sur 5 ans de pratique SEO local, avec des résultats vérifiables sur les fiches Google de nos clients.",
+        "Vous tenez un commerce, un cabinet, un atelier ou une PME à Rouen, au Havre, à Caen ou ailleurs en Normandie. Vos clients potentiels tapent \"votre métier + Rouen\" ou simplement \"votre métier près de moi\" sur Google et leur smartphone. Comment faire pour ressortir dans les premiers résultats - voire mieux, dans le pack local (les 3 résultats avec carte qui apparaissent souvent en haut de la SERP) ? Voici la méthode complète que nous appliquons chez Krealabs pour nos clients normands. Article basé sur notre pratique du SEO local, avec des résultats vérifiables sur les fiches Google de nos clients.",
       sections: [
         {
           title: "Fiche Google Business Profile : la fondation",
@@ -2059,7 +2059,7 @@ updates:
     tags: ["Agence web Rouen", "Choisir agence web", "Normandie", "Sous-traitance", "Maintenance", "SEO local"],
     content: {
       introduction:
-        "Vous tapez « agence web Rouen » et vous tombez sur 30 résultats. Tous promettent la même chose : design moderne, SEO performant, équipe d'experts, technologies de pointe. Comment trier ? Comment savoir si l'agence qui se présente comme « agence digitale rouennaise » est vraiment une équipe locale qui code, ou un commercial qui sous-traite à Madagascar ? À Rouen comme ailleurs, le marché digital concentre des profils très différents : freelances déguisés en agence, revendeurs WordPress qui collent un thème ThemeForest, vraies agences à 8 personnes, studios premium parisiens avec antenne normande. Cet article condense 5 ans d'observations sur le marché normand et donne 7 critères concrets pour faire le tri - peu importe que vous nous choisissiez ou non.",
+        "Vous tapez « agence web Rouen » et vous tombez sur 30 résultats. Tous promettent la même chose : design moderne, SEO performant, équipe d'experts, technologies de pointe. Comment trier ? Comment savoir si l'agence qui se présente comme « agence digitale rouennaise » est vraiment une équipe locale qui code, ou un commercial qui sous-traite à Madagascar ? À Rouen comme ailleurs, le marché digital concentre des profils très différents : freelances déguisés en agence, revendeurs WordPress qui collent un thème ThemeForest, vraies agences à 8 personnes, studios premium parisiens avec antenne normande. Cet article condense nos observations du marché normand et donne 7 critères concrets pour faire le tri - peu importe que vous nous choisissiez ou non.",
       sections: [
         {
           title: "1. Vérifier qui code vraiment (équipe interne vs sous-traitance)",
@@ -2320,7 +2320,7 @@ updates:
     tags: ["Refonte WordPress", "Méthode agence", "Migration SEO", "Thème custom", "Rouen", "WordPress 2026"],
     content: {
       introduction:
-        "Une refonte WordPress en 2026 ne se résume pas à \"changer le design\". À Rouen comme ailleurs, les sites WordPress qui ont 4-6 ans accumulent des problèmes : plugins obsolètes, thème basé sur un page builder bloated, Core Web Vitals médiocres, SEO en perte de vitesse, dette technique invisible. Une refonte sérieuse, c'est une opération chirurgicale en 6 phases qui touche au design, au code, à la stack et au SEO. Cet article décrit la méthode que nous appliquons chez Krealabs depuis 5 ans, après plusieurs dizaines de refontes WordPress pour des PME normandes.",
+        "Une refonte WordPress en 2026 ne se résume pas à \"changer le design\". À Rouen comme ailleurs, les sites WordPress qui ont 4-6 ans accumulent des problèmes : plugins obsolètes, thème basé sur un page builder bloated, Core Web Vitals médiocres, SEO en perte de vitesse, dette technique invisible. Une refonte sérieuse, c'est une opération chirurgicale en 6 phases qui touche au design, au code, à la stack et au SEO. Cet article décrit la méthode que nous appliquons chez Krealabs sur les refontes WordPress de PME normandes.",
       sections: [
         {
           title: "1. Audit initial : qu'est-ce qu'on refait, qu'est-ce qu'on garde ?",
@@ -3132,7 +3132,7 @@ const config = {
         {
           title: "Structure de contenu friendly LLM",
           content:
-            "Les LLMs préfèrent : (1) **Sections claires avec H2/H3** descriptifs (vs articles à structure floue), (2) **Listes à puces et numérotées** (faciles à parser et à citer telles quelles), (3) **Réponses directes à des questions** (un H2 \"Combien coûte un site WordPress à Rouen ?\" suivi d'une réponse claire convertit en citation 5x mieux qu'un paragraphe vague), (4) **Chiffres précis** (un LLM cite plus volontiers \"audit Lighthouse en 3-5 jours\" que \"audit assez rapide\"), (5) **Examples concrets** (cas clients, méthodes). Sur Krealabs, on structure toutes les pages services et articles avec ces patterns depuis 2024.",
+            "Les LLMs préfèrent : (1) **Sections claires avec H2/H3** descriptifs (vs articles à structure floue), (2) **Listes à puces et numérotées** (faciles à parser et à citer telles quelles), (3) **Réponses directes à des questions** (un H2 \"Combien coûte un site WordPress à Rouen ?\" suivi d'une réponse claire convertit en citation 5x mieux qu'un paragraphe vague), (4) **Chiffres précis** (un LLM cite plus volontiers \"audit Lighthouse en 3-5 jours\" que \"audit assez rapide\"), (5) **Examples concrets** (cas clients, méthodes). Sur Krealabs, on structure toutes les pages services et articles avec ces patterns depuis la création de l'agence.",
         },
         {
           title: "Schema.org enrichi : Article, FAQPage, HowTo",
@@ -3142,7 +3142,7 @@ const config = {
         {
           title: "Citations externes : la nouvelle métrique d'autorité",
           content:
-            "Les LLMs accordent plus de poids aux sources fréquemment **citées par d'autres sources fiables**. Stratégies pour augmenter votre autorité : (1) **Articles invités** sur des blogs tech respectés (Paris-Normandie, FrenchWeb), (2) **Publications LinkedIn longues** par les fondateurs (les LLMs scrapent LinkedIn), (3) **Wikipedia** : pages d'entreprise ou wikis spécialisés (sectoriels), (4) **GitHub** : projets open-source visibles, contributions, (5) **Forums spécialisés** : StackOverflow, Reddit, Hacker News si le contenu s'y prête. Krealabs publie depuis 2024 sur LinkedIn (Maxime) : on observe des citations Perplexity issues directement de posts LinkedIn.",
+            "Les LLMs accordent plus de poids aux sources fréquemment **citées par d'autres sources fiables**. Stratégies pour augmenter votre autorité : (1) **Articles invités** sur des blogs tech respectés (Paris-Normandie, FrenchWeb), (2) **Publications LinkedIn longues** par les fondateurs (les LLMs scrapent LinkedIn), (3) **Wikipedia** : pages d'entreprise ou wikis spécialisés (sectoriels), (4) **GitHub** : projets open-source visibles, contributions, (5) **Forums spécialisés** : StackOverflow, Reddit, Hacker News si le contenu s'y prête. Krealabs publie régulièrement sur LinkedIn (Maxime) : on observe des citations Perplexity issues directement de posts LinkedIn.",
         },
         {
           title: "Mesurer la performance AI search",
@@ -3232,7 +3232,7 @@ export default function TabsLayout() {
         {
           title: "Trade-off vs React Navigation classique",
           content:
-            "**Expo Router** gagne sur : DX (file-based, moins de boilerplate), type-safety, deep linking facile, layouts emboîtés, alignement avec Next.js App Router (DX cohérente web + mobile). **React Navigation classique** gagne sur : flexibilité maximale pour les UX exotiques (tabs custom, drawers complexes mixés avec stacks), maturité (5+ ans en prod), communauté plus large, custom transitions plus faciles. **Notre choix Krealabs depuis fin 2024** : 100% Expo Router sur les nouveaux projets. On garde React Navigation pour les anciens projets en maintenance.",
+            "**Expo Router** gagne sur : DX (file-based, moins de boilerplate), type-safety, deep linking facile, layouts emboîtés, alignement avec Next.js App Router (DX cohérente web + mobile). **React Navigation classique** gagne sur : flexibilité maximale pour les UX exotiques (tabs custom, drawers complexes mixés avec stacks), maturité (5+ ans en prod), communauté plus large, custom transitions plus faciles. **Notre choix Krealabs** : 100% Expo Router sur les nouveaux projets. On garde React Navigation pour les anciens projets en maintenance.",
         },
         {
           title: "Verdict après 1 an sur 4 apps clients",
