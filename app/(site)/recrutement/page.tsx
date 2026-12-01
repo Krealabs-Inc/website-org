@@ -76,6 +76,17 @@ export default async function RecrutementPage() {
             <h2 className="text-h2 mb-6">{rich(t.applyTitle)}</h2>
             <p className="text-body text-[var(--muted-foreground)] mb-4 leading-relaxed">{rich(t.applyText1)}</p>
             <p className="text-body text-[var(--muted-foreground)] leading-relaxed">{rich(t.applyText2)}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Button size="lg" asChild>
+                <Link href="/contact">
+                  {t.applyCta}
+                  <ArrowRight />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link href="/studio">{t.applySecondary}</Link>
+              </Button>
+            </div>
           </div>
         </Container>
       </section>
