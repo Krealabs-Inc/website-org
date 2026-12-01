@@ -76,7 +76,7 @@ export function AdminFooter() {
         <div className="mt-8 pt-8 border-t border-gray-200 dark:border-white/10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-gray-600 dark:text-white/70">
-              © {new Date().getFullYear()} Kréalabs. Tous droits réservés.
+              © {new Date().getFullYear()} Krealabs. Tous droits réservés.
             </p>
             <p className="text-xs text-gray-500 dark:text-white/50">
               Dashboard d'administration sécurisé
