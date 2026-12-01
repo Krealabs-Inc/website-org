@@ -83,24 +83,29 @@ export function Footer() {
   // ne les voit qu'en bas de page.
   const inView = useInView(wrapperRef, { margin: "200px 0px" });
 
-  // The reveal (footer pinned behind the page, uncovered as you scroll)
-  // only works when the footer fits in the window; otherwise its top is out
-  // of reach. The footer keeps its natural height and the wrapper reserves
-  // exactly that much room, so there is no empty band above the content.
+  // The reveal: the footer is pinned behind the page, one screen tall, and
+  // uncovered as you scroll, so at the end only the footer is on screen.
+  // It only works when the footer's content fits in the window (otherwise
+  // its top is out of reach): measure the content, pin only if it fits.
+  // Spare height is shared between the blocks (justify-between), so there
+  // is no empty band.
   const footerRef = useRef<HTMLElement>(null);
-  const [footerH, setFooterH] = useState(0);
   const [reveal, setReveal] = useState(false);
   useEffect(() => {
     const f = footerRef.current;
     if (!f) return;
     const check = () => {
-      const h = f.offsetHeight;
-      setFooterH(h);
-      setReveal(window.innerWidth >= 768 && h <= window.innerHeight);
+      let content = 0;
+      for (const el of Array.from(f.children) as HTMLElement[]) {
+        const cs = getComputedStyle(el);
+        if (cs.position !== "absolute" && cs.display !== "none") content += el.offsetHeight;
+      }
+      setReveal(window.innerWidth >= 768 && content <= window.innerHeight);
     };
     const ro = new ResizeObserver(check);
-    ro.observe(f);
+    for (const el of Array.from(f.children)) ro.observe(el);
     window.addEventListener("resize", check);
+    check();
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", check);
@@ -110,13 +115,13 @@ export function Footer() {
   return (
     <div
       ref={wrapperRef}
-      className="relative w-full"
-      style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", height: reveal ? footerH : undefined }}
+      className={`relative w-full ${reveal ? "h-screen" : ""}`}
+      style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
     >
       <footer
         ref={footerRef}
         data-offscreen={inView ? undefined : ""}
-        className={`dark flex w-full flex-col overflow-hidden bg-[var(--background)] text-[var(--foreground)] ${reveal ? "fixed bottom-0 left-0 right-0" : "relative"}`}>
+        className={`dark flex w-full flex-col justify-between overflow-hidden bg-[var(--background)] text-[var(--foreground)] ${reveal ? "fixed bottom-0 left-0 right-0 h-screen" : "relative"}`}>
         {/* Grid mask - visible mobile mais plus discret */}
         <div
           aria-hidden
