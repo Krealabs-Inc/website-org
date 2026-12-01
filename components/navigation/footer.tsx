@@ -344,7 +344,9 @@ export function Footer() {
         <div className="relative z-10 hidden md:block border-t border-[var(--border)]">
           <Container>
             <div className="py-5 md:py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4">
-              <p className="text-caption">
+              {/* The floating search button (search-modal: fixed, left 24px, 48px wide)
+                  sits on this line until the container clears it, around 1400px. */}
+              <p className="text-caption max-[1400px]:pl-14">
                 © {year} Krealabs · Tous droits réservés · Rouen, France ·{" "}
                 <span className="text-[var(--muted-foreground)]">
                   Disponible{" "}
