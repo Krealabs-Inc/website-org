@@ -9,7 +9,7 @@ export default async function Image() {
   return renderPageOg({
     badge: "Recrutement",
     lines: ["Aucun poste ouvert,", "pour le moment."],
-    subtitle: "Candidatures spontanées bienvenues",
+    subtitle: "Aucun poste ouvert pour le moment",
     path: "/recrutement",
   });
 }

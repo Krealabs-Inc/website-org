@@ -28,7 +28,7 @@ export async function generateMetadata({
   if (!entry) return {};
 
   return {
-    title: `${entry.term} : définition · Lexique web Krealabs`,
+    title: `${entry.term} : définition`,
     description: entry.shortDef,
     alternates: { canonical: `${BASE_URL}/lexique/${slug}` },
     openGraph: {

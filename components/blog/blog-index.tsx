@@ -104,6 +104,20 @@ export function BlogIndex({ published, t }: { published: BlogPost[]; t: PageValu
         </Container>
       </section>
 
+      {/* Crawlable links to each section page (the tabs above only filter) */}
+      <section className="pb-16">
+        <Container>
+          <nav aria-label="Pages des rubriques" className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-8">
+            <span className="text-caption mr-2">Toutes les rubriques</span>
+            {CATEGORIES.slice(1).map((cat) => (
+              <Link key={cat} href={`/blog/category/${cat.toLowerCase()}`} className="contact-pill hover:text-[var(--foreground)]">
+                {cat}
+              </Link>
+            ))}
+          </nav>
+        </Container>
+      </section>
+
       <PageCta t={t} />
     </main>
   );

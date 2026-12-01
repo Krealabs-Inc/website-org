@@ -20,6 +20,8 @@ Pour le full-text des articles : https://krealabs.fr/llms-full.txt
 - [Tous les services](https://krealabs.fr/services): Vue d'ensemble.
 - [WordPress sur mesure](https://krealabs.fr/services/wordpress): Spécialité - thèmes custom, ACF, WooCommerce, maintenance.
 - [Développement web custom](https://krealabs.fr/services/developpement-web): Next.js, React, Python, Node.js. Plateformes SaaS et logiciels métier.
+- [Logiciel sur mesure](https://krealabs.fr/services/logiciel-sur-mesure): éditeur de logiciels à Rouen. Logiciel métier, SaaS, portail client, automatisations ; éditeur de KreaStudio et KréIA.
+- [Agence web en Normandie](https://krealabs.fr/agence-web-normandie): sites, applications et logiciels pour les entreprises normandes, avec une page par ville.
 - [Applications mobiles](https://krealabs.fr/services/applications-mobile): React Native iOS + Android.
 - [Design UI/UX](https://krealabs.fr/services/design-uiux): Maquettes Figma, design systems.
 - [Performance & SEO](https://krealabs.fr/services/performance-seo): Audit Core Web Vitals, optimisation, SEO local.

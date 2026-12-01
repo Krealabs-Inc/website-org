@@ -36,7 +36,7 @@ export async function generateMetadata({
       : undefined;
 
   return {
-    title: member.metaTitle,
+    title: { absolute: member.metaTitle },
     description: member.metaDescription,
     alternates: { canonical: `${BASE_URL}/equipe/${slug}` },
     openGraph: {

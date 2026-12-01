@@ -16,7 +16,7 @@ import type { CityWithFaq } from "@/lib/content/local";
  * content perçu par Google si les CityData diffèrent suffisamment (intro,
  * secteurs, landmarks, cityReason).
  */
-export function CityLanding({ city }: { city: CityWithFaq }) {
+export function CityLanding({ city, beforeFaq }: { city: CityWithFaq; beforeFaq?: React.ReactNode }) {
   const baseUrl = "https://krealabs.fr";
   const REASONS = buildReasons(city);
   const LOCAL_SERVICES = buildServices(city);
@@ -199,6 +199,8 @@ export function CityLanding({ city }: { city: CityWithFaq }) {
         </Container>
       </section>
 
+      {beforeFaq}
+
       {/* FAQ LOCALE */}
       {faq.length > 0 && (
         <section className="section-y border-t border-[var(--border)]">
@@ -277,10 +279,10 @@ function buildServices(city: CityData) {
     },
     {
       icon: Code2,
-      title: "Création de site internet custom",
+      title: `Logiciel sur mesure ${city.cityArticle}`,
       description:
-        "Quand WordPress ne suffit pas : Next.js, React, Python, Node.js. Plateformes SaaS, outils métier sur mesure.",
-      href: "/services/developpement-web",
+        "Logiciel métier, portail client, plateforme SaaS : un outil construit pour votre façon de travailler. Nous éditons aussi nos propres logiciels.",
+      href: "/services/logiciel-sur-mesure",
     },
     {
       icon: Smartphone,

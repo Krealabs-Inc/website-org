@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://krealabs.fr'),
 
   title: {
-    default: 'Krealabs - Agence web à Rouen | Sites internet, applications mobiles, logiciels',
+    default: 'Krealabs : agence web et éditeur de logiciels à Rouen',
     template: '%s · Krealabs',
   },
 

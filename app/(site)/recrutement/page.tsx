@@ -11,14 +11,14 @@ import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
 export const metadata: Metadata = {
-  title: "Recrutement - Agence web à Rouen",
+  title: "Recrutement : nous ne recrutons pas",
   description:
-    "Aucun poste ouvert pour le moment chez Krealabs, agence web à Rouen. Développeur, designer ou alternant en Normandie : vous pouvez tout de même nous écrire.",
+    "Krealabs, agence web à Rouen, ne recrute pas pour le moment : ni CDI, ni stage, ni alternance, ni association avec des freelances. Merci de ne pas envoyer de candidature spontanée.",
   alternates: { canonical: "https://krealabs.fr/recrutement" },
   openGraph: {
     title: "Recrutement - Krealabs, agence web Rouen",
     description:
-      "Aucun poste ouvert pour le moment. Vous pouvez tout de même nous écrire.",
+      "Nous ne recrutons pas pour le moment, ni salariés ni freelances.",
     url: "https://krealabs.fr/recrutement",
     type: "website",
   },
@@ -39,10 +39,10 @@ export default async function RecrutementPage() {
               <p className="text-body-lg text-[var(--muted-foreground)] mt-6 max-w-xl">{t.intro}</p>
               <div className="mt-10 flex flex-wrap items-center gap-3">
                 <Button size="lg" asChild>
-                  <a href="mailto:contact@krealabs.fr?subject=Candidature%20spontan%C3%A9e">
+                  <Link href="/contact">
                     {t.cta}
                     <ArrowRight />
-                  </a>
+                  </Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
                   <Link href="/equipe">{t.secondary}</Link>
@@ -53,7 +53,7 @@ export default async function RecrutementPage() {
         </Container>
       </section>
 
-      {/* WHAT YOU WOULD FIND */}
+      {/* WHAT WE DON'T DO */}
       <section className="section-y border-t border-[var(--border)]">
         <Container>
           <p className="text-caption mb-8">{t.pointsIntro}</p>
@@ -68,7 +68,7 @@ export default async function RecrutementPage() {
         </Container>
       </section>
 
-      {/* CANDIDATURE SPONTANÉE */}
+      {/* FOR COMPANIES */}
       <section className="section-y border-t border-[var(--border)]">
         <Container size="narrow">
           <div className="max-w-3xl">

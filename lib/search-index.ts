@@ -45,7 +45,7 @@ const STATIC_PAGES: SearchItem[] = [
   { url: "/equipe", title: "L'équipe", excerpt: "Les associés de Krealabs, agence digitale à Rouen.", category: "Page" },
   { url: "/expertise", title: "Expertise & savoir-faire", excerpt: "Compétences techniques et secteurs accompagnés.", category: "Page" },
   { url: "/clients", title: "Réalisations", excerpt: "ILIASS, Main Verte, Pas de Série, Méli-Mélo Studio, Traversia, le concept MBE Bihorel et Ardoise.", category: "Page" },
-  { url: "/recrutement", title: "Recrutement", excerpt: "Aucun poste ouvert pour le moment, candidatures spontanées possibles.", category: "Page" },
+  { url: "/recrutement", title: "Recrutement", excerpt: "Nous ne recrutons pas pour le moment, ni salariés ni freelances.", category: "Page" },
   { url: "/faq", title: "FAQ", excerpt: "Questions fréquentes : délais, méthode, tarifs.", category: "Page" },
   { url: "/contact", title: "Contact", excerpt: "Formulaire de demande et coordonnées.", category: "Page" },
   { url: "/changelog", title: "Changelog", excerpt: "Évolutions et nouveautés du site.", category: "Page" },
@@ -59,6 +59,8 @@ const STATIC_PAGES: SearchItem[] = [
 const SERVICES: SearchItem[] = [
   { url: "/services", title: "Tous nos services", excerpt: "Vue d'ensemble des prestations.", category: "Service" },
   { url: "/services/wordpress", title: "WordPress sur mesure", excerpt: "Spécialité Krealabs : thèmes custom, WooCommerce, refonte.", category: "Service" },
+  { url: "/services/logiciel-sur-mesure", title: "Logiciel sur mesure", excerpt: "Éditeur de logiciels à Rouen : logiciel métier, SaaS, portail client, automatisations.", category: "Service" },
+  { url: "/agence-web-normandie", title: "Agence web en Normandie", excerpt: "Sites, applications et logiciels pour les entreprises normandes, ville par ville.", category: "Page" },
   { url: "/services/developpement-web", title: "Développement web custom", excerpt: "Next.js, React, Python. Plateformes SaaS et outils métier.", category: "Service" },
   { url: "/services/applications-mobile", title: "Applications mobiles", excerpt: "React Native iOS + Android.", category: "Service" },
   { url: "/services/design-uiux", title: "Design UI/UX", excerpt: "Maquettes Figma, design systems.", category: "Service" },

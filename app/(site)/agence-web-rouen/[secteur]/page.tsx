@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SectorSitemap } from "@/components/local/sector-sitemap";
+import { SectorLinks } from "@/components/local/sector-links";
 import { ServiceCta } from "@/components/services/service-cta";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { FAQSchema } from "@/components/seo/faq-schema";
@@ -47,7 +48,8 @@ export default async function AgenceWebRouenSecteurPage({
   params,
 }: PageProps) {
   const { secteur } = await params;
-  const data: SectorData | undefined = (await getSectors())[secteur];
+  const sectors = await getSectors();
+  const data: SectorData | undefined = sectors[secteur];
   if (!data) notFound();
 
   const baseUrl = "https://krealabs.fr";
@@ -181,6 +183,17 @@ export default async function AgenceWebRouenSecteurPage({
           </div>
         </Container>
       </section>
+
+      <SectorLinks
+        sectors={sectors}
+        current={data.slug}
+        eyebrow="Autres métiers"
+        title={
+          <>
+            Nous accompagnons aussi <em>ces activités</em> à Rouen.
+          </>
+        }
+      />
 
       <ServiceCta
         title={

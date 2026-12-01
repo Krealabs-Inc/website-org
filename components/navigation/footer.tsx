@@ -14,6 +14,7 @@ const nav = {
   services: [
     { name: "WordPress", href: "/services/wordpress" },
     { name: "Développement web", href: "/services/developpement-web" },
+    { name: "Logiciel sur mesure", href: "/services/logiciel-sur-mesure" },
     { name: "Applications mobile", href: "/services/applications-mobile" },
     { name: "Design UI/UX", href: "/services/design-uiux" },
     { name: "Performance & SEO", href: "/services/performance-seo" },
@@ -25,6 +26,8 @@ const nav = {
     { name: "React", href: "/technologies/react" },
   ],
   agence: [
+    { name: "Agence web Rouen", href: "/agence-web-rouen" },
+    { name: "Agence web Normandie", href: "/agence-web-normandie" },
     { name: "Notre histoire", href: "/notre-histoire" },
     { name: "L'équipe", href: "/equipe" },
     { name: "Expertise & savoir-faire", href: "/expertise" },

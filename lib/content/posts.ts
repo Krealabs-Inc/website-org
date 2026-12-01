@@ -89,7 +89,9 @@ const MIN_ARTICLES_PER_TAG = 3;
  */
 export async function getIndexableTagSlugs(): Promise<string[]> {
   const counter = new Map<string, number>();
-  for (const post of await getAllPosts()) {
+  // Published only: a tag counted with scheduled articles would be listed in
+  // the sitemap while its page is still thin (noindex) or empty (404).
+  for (const post of await getPublishedPosts()) {
     for (const tag of post.tags) {
       const slug = slugifyTag(tag);
       if (slug) counter.set(slug, (counter.get(slug) ?? 0) + 1);

@@ -47,6 +47,13 @@ export default async function ContactPage() {
                     <span>France entière</span>
                   </li>
                 </ul>
+                <p className="text-body-sm text-[var(--muted-foreground)] mt-4">
+                  Candidature ou proposition de collaboration freelance ? Nous ne recrutons pas pour le moment,{" "}
+                  <Link href="/recrutement" className="underline underline-offset-4 hover:text-[var(--foreground)]">
+                    tout est expliqué ici
+                  </Link>
+                  .
+                </p>
               </div>
 
               <div>

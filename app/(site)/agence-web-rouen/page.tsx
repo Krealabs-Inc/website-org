@@ -1,7 +1,8 @@
 import { Metadata } from "next";
 
 import { CityLanding } from "@/components/local/city-landing";
-import { getCity } from "@/lib/content/local";
+import { SectorLinks } from "@/components/local/sector-links";
+import { getCity, getSectors } from "@/lib/content/local";
 
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -45,14 +46,26 @@ const rouenBranchSchema = {
 };
 
 export default async function AgenceWebRouenPage() {
-  const city = await getCity("rouen");
+  const [city, sectors] = await Promise.all([getCity("rouen"), getSectors()]);
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(rouenBranchSchema) }}
       />
-      <CityLanding city={city} />
+      <CityLanding
+        city={city}
+        beforeFaq={
+          <SectorLinks
+            sectors={sectors}
+            title={
+              <>
+                Un site pensé pour <em>votre métier</em>.
+              </>
+            }
+          />
+        }
+      />
     </>
   );
 }

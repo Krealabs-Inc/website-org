@@ -13,7 +13,7 @@ import { ShareButton } from "@/components/blog/share-button";
 import { MarkdownText } from "@/components/blog/markdown-text";
 import { ArticleReader } from "@/components/blog/article-reader";
 import { frenchDateToISO, isPostPublished } from "@/lib/blog-data";
-import { getPost, getPublishedPosts } from "@/lib/content/posts";
+import { getIndexableTagSlugs, getPost, getPublishedPosts, slugifyTag } from "@/lib/content/posts";
 import { getTeam } from "@/lib/content/team";
 
 const SITE_URL = "https://krealabs.fr";
@@ -110,6 +110,7 @@ export default async function BlogPostPage({
 
   // 404 si l'article n'existe pas OU s'il n'est pas encore publié
   if (!post || !isPostPublished(post)) notFound();
+  const indexableTags = new Set(await getIndexableTagSlugs());
 
   const publishedPosts = (await getPublishedPosts());
   const author = (await getTeam()).find((m) => m.name === post.author.name);
@@ -205,7 +206,9 @@ export default async function BlogPostPage({
 
           <div className="space-y-6">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge>{post.category}</Badge>
+              <Link href={`/blog/category/${post.category.toLowerCase()}`}>
+                <Badge>{post.category}</Badge>
+              </Link>
               {post.featured && <Badge variant="default">À la une</Badge>}
             </div>
 
@@ -319,11 +322,19 @@ export default async function BlogPostPage({
           {/* Tags */}
           <div className="mt-12 pt-8 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
             <Tag className="size-4 text-[var(--muted-foreground)]" />
-            {post.tags.map((tag) => (
-              <Badge key={tag} variant="secondary">
-                {tag}
-              </Badge>
-            ))}
+            {post.tags.map((tag) =>
+              indexableTags.has(slugifyTag(tag)) ? (
+                <Link key={tag} href={`/blog/tag/${slugifyTag(tag)}`}>
+                  <Badge variant="secondary" className="hover:border-[var(--foreground)]">
+                    {tag}
+                  </Badge>
+                </Link>
+              ) : (
+                <Badge key={tag} variant="secondary">
+                  {tag}
+                </Badge>
+              ),
+            )}
           </div>
 
           {/* Author card */}

@@ -1462,6 +1462,9 @@ fieldset:disabled .calc-option { cursor: default; opacity: 0.5; }
 .city-service:hover .text-h3 { color: var(--accent); }
 .city-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .city-tags li { padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: 99px; font-size: 14px; }
+.city-tags-links li { padding: 0; }
+.city-tags-links a { display: block; padding: 8px 14px; border-radius: 99px; transition: background-color 160ms, color 160ms; }
+.city-tags-links a:hover { background: var(--foreground); color: var(--background); }
 .city-card { align-self: start; padding: 28px; border: 1px solid var(--border-strong); border-radius: 0; background: var(--surface); }
 .city-card dl { display: grid; gap: 16px; margin-top: 18px; }
 .city-card dt { font-size: 12px; color: var(--muted-foreground); }
