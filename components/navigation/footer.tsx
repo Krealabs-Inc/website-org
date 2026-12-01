@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
@@ -83,15 +83,45 @@ export function Footer() {
   // ne les voit qu'en bas de page.
   const inView = useInView(wrapperRef, { margin: "200px 0px" });
 
+  // The reveal (footer pinned behind the page, one screen tall) only works
+  // when the footer fits in the window; otherwise its bottom is cut off.
+  // Measure it in normal flow, and pin it only if it fits.
+  const footerRef = useRef<HTMLElement>(null);
+  const [reveal, setReveal] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = () => {
+      setReveal(false);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const f = footerRef.current;
+        if (f) setReveal(window.innerWidth >= 768 && f.offsetHeight <= window.innerHeight);
+      });
+    };
+    const onResize = () => {
+      clearTimeout(timer);
+      timer = setTimeout(check, 150);
+    };
+    check();
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
   return (
     <div
       ref={wrapperRef}
-      className="relative w-full md:h-screen md:min-h-[760px]"
+      className={`relative w-full ${reveal ? "h-screen" : ""}`}
       style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
     >
       <footer
+        ref={footerRef}
         data-offscreen={inView ? undefined : ""}
-        className="dark relative md:fixed md:bottom-0 md:left-0 md:right-0 flex w-full flex-col overflow-hidden bg-[var(--background)] text-[var(--foreground)] md:h-screen md:min-h-[760px]">
+        className={`dark relative flex w-full flex-col overflow-hidden bg-[var(--background)] text-[var(--foreground)] ${reveal ? "fixed bottom-0 left-0 right-0 h-screen" : ""}`}>
         {/* Grid mask - visible mobile mais plus discret */}
         <div
           aria-hidden
