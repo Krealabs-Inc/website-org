@@ -2367,7 +2367,7 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 }
 
 /* ---------- Témoignages ---------- */
-.kp-quote { font-size: clamp(28px, 3.2vw, 52px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; }
+.kp-quote { font-size: clamp(20px, 1.6vw, 25px); font-weight: 500; letter-spacing: -0.012em; line-height: 1.42; text-wrap: pretty; }
 .kp-quote-photo {
   width: 64px;
   height: 64px;
