@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { useInView } from "framer-motion";
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
@@ -60,22 +60,14 @@ const social = [
  * au clip-path qui crée un nouveau contexte de clipping. Au scroll, la
  * page glisse "par-dessus" le footer fixe → effet de carte révélée.
  *
- * Animations : parallax du wordmark XXL. Charte Pièces : fond bocage
- * (classe dark = registre expressif), aucun halo ni scintillement en boucle.
+ * Fond Encre, logotype géant en filigrane (à plat, ton sur ton) dans
+ * l'espace libre au-dessus de la barre du bas. Aucun halo ni boucle.
  * Lenis (smooth scroll global) s'intègre nativement avec ce pattern.
  */
 export function Footer() {
   const year = new Date().getFullYear();
   const wrapperRef = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ["start end", "end end"],
-  });
-
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], ["12vh", "0vh"]);
-  const wordmarkScale = useTransform(scrollYProgress, [0, 1], [0.82, 1]);
-  const wordmarkOpacity = useTransform(scrollYProgress, [0, 0.45], [0, 1]);
 
   // Le footer est fixed derrière toute la page sur desktop : sans pause,
   // l'aurora et les étoiles s'animent pendant tout le scroll alors qu'on
@@ -97,7 +89,9 @@ export function Footer() {
       let content = 0;
       for (const el of Array.from(f.children) as HTMLElement[]) {
         const cs = getComputedStyle(el);
-        if (cs.position !== "absolute" && cs.display !== "none") content += el.offsetHeight;
+        if (cs.position === "absolute" || cs.display === "none") continue;
+        // The watermark block stretches to fill a pinned footer: count its minimum.
+        content += el.dataset.spacer !== undefined ? parseFloat(cs.minHeight) || 0 : el.offsetHeight;
       }
       setReveal(window.innerWidth >= 768 && content <= window.innerHeight);
     };
@@ -121,30 +115,12 @@ export function Footer() {
         ref={footerRef}
         data-offscreen={inView ? undefined : ""}
         className={`dark kl-encre flex w-full flex-col justify-between overflow-hidden bg-[var(--background)] text-[var(--foreground)] ${reveal ? "fixed bottom-0 left-0 right-0 h-screen" : "relative"}`}>
-        {/* Giant wordmark - desktop only (parallax + stroke + gradient clip).
-            Caché sur mobile : pas de curtain reveal donc l'effet n'a pas
-            de sens, et le 26vw écrasait/masquait le contenu lisible. */}
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-[6vh] left-1/2 z-0 -translate-x-1/2 select-none whitespace-nowrap font-black tracking-[-0.05em] hidden md:block"
-          style={{
-            y: wordmarkY,
-            scale: wordmarkScale,
-            opacity: wordmarkOpacity,
-            fontSize: "26vw",
-            lineHeight: 0.75,
-            // Watermark: flat, tone on tone (no outline, no gradient).
-            color: "color-mix(in srgb, var(--kl-lin) 5%, transparent)",
-          }}
-        >
-          krealabs
-        </motion.div>
 
         <MobileFooter year={year} />
 
         {/* Newsletter signup ribbon: one line, so the whole footer fits one screen */}
-        <Container className="relative z-10 hidden md:block pt-10 lg:pt-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center pb-8 border-b border-[var(--border)]">
+        <Container className="relative z-10 hidden md:block pt-12 lg:pt-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center pb-10 border-b border-[var(--border)]">
             <div className="lg:col-span-5">
               <p className="kp-label mb-3">Newsletter</p>
               <h3 className="text-h3">
@@ -163,9 +139,9 @@ export function Footer() {
 
         {/* Main content - brand + link columns */}
         <Container className="relative z-10 hidden md:flex flex-col">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 py-10 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 pt-12 pb-8 lg:pt-14 lg:pb-10">
             {/* Brand block */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="lg:col-span-5 space-y-8">
               <Link
                 href="/"
                 className="inline-flex items-center"
@@ -243,10 +219,10 @@ export function Footer() {
             </div>
 
             {/* Link columns */}
-            <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
-              <div className="space-y-4">
+            <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-10">
+              <div className="space-y-5">
                 <p className="kp-label">Services</p>
-                <ul className="space-y-2">
+                <ul className="space-y-3">
                   {nav.services.map((l) => (
                     <li key={l.name}>
                       <Link
@@ -260,9 +236,9 @@ export function Footer() {
                 </ul>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <p className="kp-label">Technologies</p>
-                <ul className="space-y-2">
+                <ul className="space-y-3">
                   {nav.technologies.map((l) => (
                     <li key={l.name}>
                       <Link
@@ -276,9 +252,9 @@ export function Footer() {
                 </ul>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <p className="kp-label">Agence</p>
-                <ul className="space-y-2">
+                <ul className="space-y-3">
                   {nav.agence.map((l) => (
                     <li key={l.name}>
                       <Link
@@ -294,6 +270,18 @@ export function Footer() {
             </div>
           </div>
         </Container>
+
+        {/* Giant logotype, flat and tone on tone, filling the free space above
+            the bottom bar (desktop only). In the flow, with a minimum height,
+            so the fit check above counts it. */}
+        <div aria-hidden data-spacer className="relative hidden min-h-[88px] flex-1 overflow-hidden md:block">
+          <span
+            className="pointer-events-none absolute inset-x-0 -bottom-[0.18em] select-none text-center font-extrabold leading-[0.8] tracking-[-0.055em] whitespace-nowrap"
+            style={{ fontSize: "clamp(160px, 21.5vw, 420px)", color: "color-mix(in srgb, var(--kl-lin) 8%, transparent)" }}
+          >
+            krealabs
+          </span>
+        </div>
 
         {/* Bottom bar */}
         <div className="relative z-10 hidden md:block border-t border-[var(--border)]">

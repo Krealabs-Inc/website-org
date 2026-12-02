@@ -2193,7 +2193,6 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
   gap: 16px clamp(28px, 4vw, 64px);
 }
 .kp-hero-logos img {
-  height: 40px;
   width: auto;
   filter: grayscale(1) contrast(1.25) brightness(0.85);
   mix-blend-mode: multiply;
@@ -2201,7 +2200,6 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
   transition: opacity 300ms ease;
 }
 .kp-hero-logos img:hover { opacity: 1; }
-.kp-hero-logos .kp-wordmark { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--kl-gris); }
 @media (max-width: 1023px) {
   .kp-hero { padding-top: 72px; }
   .kp-hero-scene { height: 17svh; min-height: 0; }
