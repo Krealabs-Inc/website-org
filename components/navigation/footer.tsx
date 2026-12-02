@@ -64,6 +64,9 @@ const social = [
  * l'espace libre au-dessus de la barre du bas. Aucun halo ni boucle.
  * Lenis (smooth scroll global) s'intègre nativement avec ce pattern.
  */
+/** Height of the scrolled, opaque menu (h-16 + 1 px border). */
+const NAV_H = 65;
+
 export function Footer() {
   const year = new Date().getFullYear();
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -86,7 +89,9 @@ export function Footer() {
     const f = footerRef.current;
     if (!f) return;
     const check = () => {
-      let content = 0;
+      // The fixed menu (64 px + its border once scrolled) stays on top of a
+      // pinned footer: reserve its height so nothing slides under it.
+      let content = NAV_H;
       for (const el of Array.from(f.children) as HTMLElement[]) {
         const cs = getComputedStyle(el);
         if (cs.position === "absolute" || cs.display === "none") continue;
@@ -114,6 +119,7 @@ export function Footer() {
       <footer
         ref={footerRef}
         data-offscreen={inView ? undefined : ""}
+        style={reveal ? { paddingTop: NAV_H } : undefined}
         className={`dark kl-encre flex w-full flex-col justify-between overflow-hidden bg-[var(--background)] text-[var(--foreground)] ${reveal ? "fixed bottom-0 left-0 right-0 h-screen" : "relative"}`}>
 
         <MobileFooter year={year} />
@@ -274,10 +280,11 @@ export function Footer() {
         {/* Giant logotype, flat and tone on tone, filling the free space above
             the bottom bar (desktop only). In the flow, with a minimum height,
             so the fit check above counts it. */}
-        <div aria-hidden data-spacer className="relative hidden min-h-[88px] flex-1 overflow-hidden md:block">
+        <div aria-hidden data-spacer className="relative hidden min-h-[64px] flex-1 overflow-hidden md:block [container-type:size]">
           <span
             className="pointer-events-none absolute inset-x-0 -bottom-[0.18em] select-none text-center font-extrabold leading-[0.8] tracking-[-0.055em] whitespace-nowrap"
-            style={{ fontSize: "clamp(160px, 21.5vw, 420px)", color: "color-mix(in srgb, var(--kl-lin) 8%, transparent)" }}
+            // Sized to the free band (container units): letters are only ever cut at the bottom.
+            style={{ fontSize: "min(21.5vw, 175cqh, 420px)", color: "color-mix(in srgb, var(--kl-lin) 8%, transparent)" }}
           >
             krealabs
           </span>
