@@ -112,6 +112,9 @@ const nextConfig: NextConfig = {
   experimental: {
     // The root layout lives in the (site) route group: a 404 for unmatched URLs.
     globalNotFound: true,
+    // CSS arrives inside the HTML: no render-blocking stylesheet requests
+    // (first paint and LCP, most visible on phones).
+    inlineCss: true,
   },
   async redirects() {
     return [

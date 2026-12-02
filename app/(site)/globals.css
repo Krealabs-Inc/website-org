@@ -815,7 +815,7 @@ body {
 .promise-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (min-width: 768px) { .promise-card { padding: 40px; } }
 
-/* Scroll reveal. Locomotive Scroll (ScrollProvider) adds .is-inview to
+/* Scroll reveal. ScrollProvider (an IntersectionObserver) adds .is-inview to
    [data-scroll] elements; the hidden state only applies once JS has set
    html.has-scroll-fx and motion is allowed, so content is never stuck
    invisible. Strong ease-out, opacity + transform only. */
@@ -2184,8 +2184,60 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 }
 .kp-hero-main { flex: 1; display: flex; align-items: center; }
 /* The headline also scales with the screen height, so the sentence and both buttons stay in the first screen. */
-.kp-hero .kp-h1 { font-size: clamp(56px, min(9vw, 15.5svh), 144px); }
-.kp-hero-scene { position: relative; height: 100%; min-height: 220px; }
+.kp-hero .kp-h1 { font-size: clamp(46px, min(7.4vw, 12svh), 112px); line-height: 0.92; color: var(--kl-bocage); }
+
+/* Hero symbol: the logo's three pieces, flat, exact geometry (100 × 100:
+   square 46, disc 46, quarter disc radius 46, 8 gap). The empty fourth
+   case links to the free mockup; on its hover the pieces step aside. */
+.kp-pieces {
+  position: relative;
+  width: min(100%, 66svh, 600px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.kp-piece {
+  position: absolute;
+  width: 46%;
+  height: 46%;
+  transition: transform 600ms var(--kl-ease-out);
+}
+.kp-piece--square { left: 0; top: 0; background: var(--kl-bocage); }
+.kp-piece--disc { left: 54%; top: 0; background: var(--kl-citron); border-radius: 50%; }
+.kp-piece--quarter { left: 0; top: 54%; background: var(--kl-rose); border-radius: 0 100% 0 0; }
+.kp-piece--slot {
+  left: 54%;
+  top: 54%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(14px, 1.6vw, 24px);
+  border: 2px dashed var(--kl-bocage);
+  color: var(--kl-bocage);
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 700;
+  line-height: 1.2;
+  box-sizing: border-box;
+  text-decoration: none;
+  transition: transform 600ms var(--kl-ease-out), background-color 300ms ease, border-color 300ms ease;
+}
+.kp-piece--slot svg { align-self: flex-end; transition: transform 400ms var(--kl-ease-out); }
+.kp-piece--slot:hover, .kp-piece--slot:focus-visible { background: var(--kl-prairie); border-style: solid; }
+.kp-piece--slot:hover svg { transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .kp-pieces:has(.kp-piece--slot:hover) .kp-piece--square { transform: translate(-3%, -3%); }
+  .kp-pieces:has(.kp-piece--slot:hover) .kp-piece--disc { transform: translate(3%, -3%); }
+  .kp-pieces:has(.kp-piece--slot:hover) .kp-piece--quarter { transform: translate(-3%, 3%); }
+  /* Entrance: the pieces settle into the symbol (transform only: the page paints at once). */
+  .kp-piece { animation: kp-settle 900ms var(--kl-ease) backwards; }
+  .kp-piece--square { --from: -22px, -22px; animation-delay: 80ms; }
+  .kp-piece--disc { --from: 22px, -22px; animation-delay: 180ms; }
+  .kp-piece--quarter { --from: -22px, 22px; animation-delay: 280ms; }
+  .kp-piece--slot { --from: 22px, 22px; animation-delay: 380ms; }
+}
+@keyframes kp-settle { from { transform: translate3d(var(--from, 0, 24px), 0) scale(0.9); } }
+@media (max-width: 1023px) {
+  .kp-pieces { width: min(100%, 340px); margin-inline: 0; }
+}
 .kp-hero-logos {
   display: flex;
   flex-wrap: wrap;
@@ -2202,7 +2254,6 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 .kp-hero-logos img:hover { opacity: 1; }
 @media (max-width: 1023px) {
   .kp-hero { padding-top: 72px; }
-  .kp-hero-scene { height: 17svh; min-height: 0; }
 }
 
 /* ---------- Études de cas ---------- */
@@ -2320,7 +2371,7 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 
 /* ---------- Méthode ---------- */
 .kp-method-track { position: relative; height: 2px; background: var(--border-strong); }
-.kp-method-fill { position: absolute; inset: 0; background: var(--kl-encre); transform-origin: left; }
+.kp-method-fill { position: absolute; inset: 0; background: var(--kl-encre); transform-origin: left; transform: scaleX(0); transition: transform 240ms var(--kl-ease-out); }
 .kp-method-step { padding-top: 28px; transition: color 400ms ease; }
 /* Steps not reached yet: solid Gris (AA on Ivoire), never faded text. */
 .kp-method-step[data-active="false"] { color: var(--kl-gris); }
@@ -2402,3 +2453,9 @@ a:hover .kp-portrait img { transform: scale(1.03); }
 
 /* Footer watermark: the word is generated content, not text in the page. */
 .kl-watermark::before { content: attr(data-word); }
+
+/* Cookie banner entrance (CSS only). */
+@keyframes cookie-enter { from { transform: translateY(60px); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-enter { animation: cookie-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+}

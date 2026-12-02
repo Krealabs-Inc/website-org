@@ -14,8 +14,8 @@ import type { SearchItem } from "@/lib/search-index";
  * Fuse.js pour fuzzy match sur title, excerpt, keywords.
  * Index pré-compilé au build, pas de fetch supplémentaire.
  */
-export function SearchModal() {
-  const [open, setOpen] = useState(false);
+export function SearchModal({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
-import { useInView } from "framer-motion";
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
@@ -72,10 +71,6 @@ export function Footer() {
   const wrapperRef = useRef<HTMLDivElement>(null);
 
 
-  // Le footer est fixed derrière toute la page sur desktop : sans pause,
-  // l'aurora et les étoiles s'animent pendant tout le scroll alors qu'on
-  // ne les voit qu'en bas de page.
-  const inView = useInView(wrapperRef, { margin: "200px 0px" });
 
   // The reveal: the footer is pinned behind the page, one screen tall, and
   // uncovered as you scroll, so at the end only the footer is on screen.
@@ -118,7 +113,6 @@ export function Footer() {
     >
       <footer
         ref={footerRef}
-        data-offscreen={inView ? undefined : ""}
         style={reveal ? { paddingTop: NAV_H } : undefined}
         className={`dark kl-encre flex w-full flex-col justify-between overflow-hidden bg-[var(--background)] text-[var(--foreground)] ${reveal ? "fixed bottom-0 left-0 right-0 h-screen" : "relative"}`}>
 

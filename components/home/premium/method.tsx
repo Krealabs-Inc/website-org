@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import { useCallback, useRef, useState } from "react";
 
 import { SectionLabel } from "./fill";
+import { useScrollProgress } from "./use-scroll-progress";
 
 /**
  * 05 — Méthode: four steps on one horizontal track. Nothing is pinned: the
@@ -11,12 +11,16 @@ import { SectionLabel } from "./fill";
  */
 export function KpMethod({ title, steps }: { title: string; steps: { title: string; description: string }[] }) {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.6"] });
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  const fill = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setStep(Math.min(steps.length - 1, Math.max(0, Math.floor(p * steps.length))));
-  });
+  const onProgress = useCallback(
+    (p: number) => {
+      if (fill.current) fill.current.style.transform = `scaleX(${p.toFixed(3)})`;
+      setStep(Math.min(steps.length - 1, Math.floor(p * steps.length)));
+    },
+    [steps.length],
+  );
+  useScrollProgress(ref, onProgress, { start: 0.75, end: 0.6 });
 
   return (
     <section ref={ref} id="methode" className="kp-section" aria-labelledby="kp-method-title">
@@ -36,7 +40,7 @@ export function KpMethod({ title, steps }: { title: string; steps: { title: stri
 
         <div className="mt-[clamp(56px,6vw,104px)]">
           <div className="kp-method-track hidden md:block" aria-hidden>
-            <motion.div className="kp-method-fill" style={{ scaleX: fill }} />
+            <div ref={fill} className="kp-method-fill" />
           </div>
           <ol className="grid gap-10 md:grid-cols-4 md:gap-[clamp(16px,2vw,32px)]">
             {steps.map((s, i) => (

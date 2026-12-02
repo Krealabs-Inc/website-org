@@ -1,14 +1,10 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { useRef } from "react";
-import { ArrowRight } from "lucide-react";
-import { useScroll } from "motion/react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { GlassLayer } from "@/components/patterns/glass";
 import { rich } from "@/components/ui/rich";
+import { NearView } from "./near-view";
 
 export type KpHeroTexts = {
   kpHeroLabel: string;
@@ -16,50 +12,82 @@ export type KpHeroTexts = {
   kpHeroText: string;
   kpHeroCta: string;
   kpHeroSecondary: string;
+  kpHeroNote: string;
+  kpHeroSlot: string;
   kpLogosLabel: string;
 };
 
 // `show`: display height in px, set per logo so wide and compact marks weigh the same.
 const LOGOS = [
-  { src: "/assets/clients/LOGO_UNILASALLE.png", alt: "UniLaSalle", w: 1339, h: 640, show: 52 },
-  { src: "/assets/clients/logo-main-vert.png", alt: "Main Verte", w: 1920, h: 739, show: 50 },
-  { src: "/assets/clients/logo-traversia-officiel.png", alt: "Traversia", w: 539, h: 264, show: 50 },
-  { src: "/assets/clients/logo-pas-de-serie.png", alt: "Pas de Série", w: 546, h: 346, show: 48 },
-  { src: "/assets/clients/logo-meli-melo-texte.png", alt: "Méli-Mélo Studio", w: 560, h: 366, show: 52 },
+  {
+    src: "/assets/clients/LOGO_UNILASALLE.png",
+    alt: "UniLaSalle",
+    w: 1339,
+    h: 640,
+    show: 52,
+  },
+  {
+    src: "/assets/clients/logo-main-vert.png",
+    alt: "Main Verte",
+    w: 1920,
+    h: 739,
+    show: 50,
+  },
+  {
+    src: "/assets/clients/logo-traversia-officiel.png",
+    alt: "Traversia",
+    w: 539,
+    h: 264,
+    show: 50,
+  },
+  {
+    src: "/assets/clients/logo-pas-de-serie.png",
+    alt: "Pas de Série",
+    w: 546,
+    h: 346,
+    show: 48,
+  },
+  {
+    src: "/assets/clients/logo-meli-melo-texte.png",
+    alt: "Méli-Mélo Studio",
+    w: 560,
+    h: 366,
+    show: 52,
+  },
 ];
 
-/** The three pieces, still and flat, shown until the 3D scene has its first frame. */
-function PiecesStill() {
+/**
+ * The Krealabs symbol, drawn large and flat with the logo's exact geometry
+ * (100 × 100 grid: square 46, disc 46, quarter disc of radius 46, an 8 gap).
+ * Its empty fourth case is the invitation: a link to the free mockup. On
+ * hover the three pieces step aside to make room. Pure CSS, no image.
+ */
+function HeroPieces({ slot }: { slot: string }) {
   return (
-    <svg viewBox="-2.2 -2.1 4.4 4.2" className="size-full" preserveAspectRatio="xMidYMid meet">
-      <rect x="-2.2" y="-1.45" width="1" height="1" fill="#173F31" transform="rotate(-28 -1.7 -0.95)" />
-      <ellipse cx="1.55" cy="-1.25" rx="0.5" ry="0.36" fill="#F4C21B" transform="rotate(14 1.55 -1.25)" />
-      <path d="M0 0 H1 A1 1 0 0 0 0 -1 Z" fill="#F2B8C6" transform="translate(-0.1 1.6) rotate(-20) scale(0.9)" />
-    </svg>
+    <div className="kp-pieces">
+      <span aria-hidden className="kp-piece kp-piece--square" />
+      <span aria-hidden className="kp-piece kp-piece--disc" />
+      <span aria-hidden className="kp-piece kp-piece--quarter" />
+      <Link href="/studio" className="kp-piece kp-piece--slot">
+        <span>{slot}</span>
+        <ArrowUpRight aria-hidden className="size-5" />
+      </Link>
+    </div>
   );
 }
 
 /**
- * Home hero: massive headline on the left, the three 3D pieces in their own
- * column on the right (they cannot reach the text), one sentence and two
- * buttons in the first screen, client logos at the bottom.
+ * Home hero (from the brand canvas, « Site web › Accueil »): the headline,
+ * one sentence, two buttons and a reassurance line on the left; the symbol
+ * on the right. Client logos at the bottom.
  */
 export function KpHero({ t }: { t: KpHeroTexts }) {
-  const ref = useRef<HTMLElement>(null);
-  // Pieces lock into the logo as the hero scrolls away.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-
   return (
-    <section ref={ref} className="kp-hero" aria-labelledby="kp-hero-title">
+    <section className="kp-hero" aria-labelledby="kp-hero-title">
       <div className="kp-hero-main">
-        <div className="kp-wrap kp-grid w-full items-center gap-y-6">
-          {/* Scene first in the DOM order on phones (above the title), right column on desktop. */}
-          <div className="kp-hero-scene col-span-12 lg:order-2 lg:col-span-5 lg:h-[min(62svh,640px)]" aria-hidden>
-            <GlassLayer shape="knot" layout="contained" progress={scrollYProgress} observe={ref} fallback={<PiecesStill />} />
-          </div>
-
+        <div className="kp-wrap kp-grid w-full items-center gap-y-12">
           {/* CSS entrance (no JS wait): the headline is the LCP and must paint at once. */}
-          <div className="kp-rise col-span-12 lg:order-1 lg:col-span-7">
+          <div className="kp-rise col-span-12 lg:col-span-7">
             <p className="kp-label mb-6 lg:mb-10">{t.kpHeroLabel}</p>
             <h1 id="kp-hero-title" className="kp-h1">
               {rich(t.kpHeroTitle, "kp-accent")}
@@ -76,6 +104,12 @@ export function KpHero({ t }: { t: KpHeroTexts }) {
                 <Link href="/studio">{t.kpHeroSecondary}</Link>
               </Button>
             </div>
+            <p className="kp-caption kp-muted mt-5">{t.kpHeroNote}</p>
+          </div>
+
+          {/* Below the buttons on phones, right columns on desktop. */}
+          <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+            <HeroPieces slot={t.kpHeroSlot} />
           </div>
         </div>
       </div>
@@ -86,7 +120,22 @@ export function KpHero({ t }: { t: KpHeroTexts }) {
           <ul className="kp-hero-logos">
             {LOGOS.map((l) => (
               <li key={l.alt}>
-                <Image src={l.src} alt={l.alt} width={l.w} height={l.h} sizes="200px" loading="eager" style={{ height: l.show }} />
+                {/* Height and width reserved: the logo arrives near the screen without shifting anything. */}
+                <NearView
+                  style={{
+                    height: l.show,
+                    width: Math.round((l.show * l.w) / l.h),
+                  }}
+                >
+                  <Image
+                    src={l.src}
+                    alt={l.alt}
+                    width={l.w}
+                    height={l.h}
+                    sizes="160px"
+                    style={{ height: l.show }}
+                  />
+                </NearView>
               </li>
             ))}
           </ul>

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { motion, useScroll, useTransform } from "motion/react";
 
 import { Fill, SectionLabel } from "./fill";
+import { NearView } from "./near-view";
+import { useScrollProgress } from "./use-scroll-progress";
 
 export type KpCase = {
   slug: string;
@@ -28,11 +29,14 @@ function useCaseCursor() {
   // Touch screens fire pointerenter too: only show the cursor for a mouse.
   const setOn = (v: boolean) => setShown(v && fine.current);
   useEffect(() => {
-    fine.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    fine.current = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
     if (!fine.current) return;
     const move = (e: PointerEvent) => {
       const el = dot.current;
-      if (el) el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      if (el)
+        el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
@@ -40,12 +44,22 @@ function useCaseCursor() {
   return { dot, on, setOn };
 }
 
-function CaseStage({ c, index, onHover }: { c: KpCase; index: number; onHover: (v: boolean) => void }) {
+function CaseStage({
+  c,
+  onHover,
+}: {
+  c: KpCase;
+  onHover: (v: boolean) => void;
+}) {
   const ref = useRef<HTMLAnchorElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  // Parallax kept under 8 % of the frame. Reduced motion: cancelled in CSS,
-  // so the server and client render the same markup.
-  const y = useTransform(scrollYProgress, [0, 1], ["-3.5%", "3.5%"]);
+  const media = useRef<HTMLDivElement>(null);
+  // Parallax kept under 8 % of the frame (-3.5 % → 3.5 %). Reduced motion:
+  // cancelled in CSS.
+  const move = useCallback((p: number) => {
+    if (media.current)
+      media.current.style.transform = `translate3d(0, ${(p * 7 - 3.5).toFixed(2)}%, 0)`;
+  }, []);
+  useScrollProgress(ref, move);
 
   return (
     <Link
@@ -57,43 +71,66 @@ function CaseStage({ c, index, onHover }: { c: KpCase; index: number; onHover: (
       aria-label={`Voir le projet ${c.name}`}
     >
       <div className="kp-case-stage">
-        <motion.div className="kp-case-media" style={{ y }}>
+        <div ref={media} className="kp-case-media">
           <div className="kp-case-zoom">
             <div className="kp-case-desktop">
-              <Image
-                src={`/projects/${c.slug}-desktop.webp`}
-                alt={`Page d’accueil du site ${c.name} sur ordinateur`}
-                width={2400}
-                height={1500}
-                sizes="(min-width: 1024px) 70vw, 90vw"
-                priority={index === 0}
-              />
+              <NearView className="size-full">
+                <Image
+                  src={`/projects/${c.slug}-desktop.webp`}
+                  alt={`Page d’accueil du site ${c.name} sur ordinateur`}
+                  width={2400}
+                  height={1500}
+                  sizes="(min-width: 1024px) 70vw, 90vw"
+                />
+              </NearView>
             </div>
             <div className="kp-case-mobile">
-              <Image
-                src={`/projects/${c.slug}-mobile.webp`}
-                alt={`Le site ${c.name} sur téléphone`}
-                width={780}
-                height={1688}
-                sizes="(min-width: 1024px) 20vw, 24vw"
-              />
+              <NearView className="size-full">
+                <Image
+                  src={`/projects/${c.slug}-mobile.webp`}
+                  alt={`Le site ${c.name} sur téléphone`}
+                  width={780}
+                  height={1688}
+                  sizes="(min-width: 1024px) 20vw, 24vw"
+                />
+              </NearView>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </Link>
   );
 }
 
 /** 01 — Réalisations: three case studies in large format, right after the hero. */
-export function KpCases({ title, more, cases, others }: { title: string; more: string; cases: KpCase[]; others: { slug: string; name: string }[] }) {
+export function KpCases({
+  title,
+  more,
+  cases,
+  others,
+}: {
+  title: string;
+  more: string;
+  cases: KpCase[];
+  others: { slug: string; name: string }[];
+}) {
   const { dot, on, setOn } = useCaseCursor();
 
   return (
-    <section id="realisations" className="kp-section !pt-[clamp(72px,8vw,140px)]" aria-labelledby="kp-work-title">
+    <section
+      id="realisations"
+      className="kp-section !pt-[clamp(72px,8vw,140px)]"
+      aria-labelledby="kp-work-title"
+    >
       <div className="kp-wrap">
-        <div className="kp-grid mb-[clamp(48px,6vw,96px)] items-end gap-y-6" data-scroll data-reveal="up">
-          <SectionLabel n="01" className="col-span-12 lg:col-span-3">Réalisations</SectionLabel>
+        <div
+          className="kp-grid mb-[clamp(48px,6vw,96px)] items-end gap-y-6"
+          data-scroll
+          data-reveal="up"
+        >
+          <SectionLabel n="01" className="col-span-12 lg:col-span-3">
+            Réalisations
+          </SectionLabel>
           <h2 id="kp-work-title" className="kp-h2 col-span-12 lg:col-span-9">
             {title}
           </h2>
@@ -102,15 +139,26 @@ export function KpCases({ title, more, cases, others }: { title: string; more: s
         <ol className="space-y-[clamp(96px,11vw,200px)]">
           {cases.map((c, i) => (
             <li key={c.slug}>
-              <CaseStage c={c} index={i} onHover={setOn} />
-              <div className="kp-grid mt-8 gap-y-8 lg:mt-10" data-scroll data-reveal="stagger">
+              <CaseStage c={c} onHover={setOn} />
+              <div
+                className="kp-grid mt-8 gap-y-8 lg:mt-10"
+                data-scroll
+                data-reveal="stagger"
+              >
                 <div className="col-span-12 md:col-span-6 lg:col-span-4">
                   <p className="kp-label kp-muted">
                     {String(i + 1).padStart(2, "0")} · {c.sector}
                   </p>
-                  <h3 className="kp-h2 mt-4 !text-[clamp(36px,3.6vw,60px)]">{c.name}</h3>
+                  <h3 className="kp-h2 mt-4 !text-[clamp(36px,3.6vw,60px)]">
+                    {c.name}
+                  </h3>
                   {c.url ? (
-                    <a href={c.url} target="_blank" rel="noopener noreferrer" className="kp-link kp-caption mt-2">
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="kp-link kp-caption mt-2"
+                    >
                       {c.domain}
                       <ArrowUpRight className="size-4" aria-hidden />
                       <span className="sr-only"> (nouvel onglet)</span>
@@ -118,7 +166,9 @@ export function KpCases({ title, more, cases, others }: { title: string; more: s
                   ) : null}
                 </div>
                 <dl className="kp-case-meta col-span-12 md:col-span-6 lg:col-span-4">
-                  <dt className="kp-label kp-muted">Ce qu’on a fait · {c.format}</dt>
+                  <dt className="kp-label kp-muted">
+                    Ce qu’on a fait · {c.format}
+                  </dt>
                   <dd className="kp-body">{c.work}</dd>
                 </dl>
                 <dl className="kp-case-meta col-span-12 lg:col-span-4">
@@ -146,7 +196,10 @@ export function KpCases({ title, more, cases, others }: { title: string; more: s
             Aussi en ligne :{" "}
             {others.map((o, i) => (
               <span key={o.slug}>
-                <Link href={`/clients#${o.slug}`} className="kp-link !min-h-0 !inline">
+                <Link
+                  href={`/clients#${o.slug}`}
+                  className="kp-link !min-h-0 !inline"
+                >
                   {o.name}
                 </Link>
                 {i < others.length - 1 ? ", " : "."}

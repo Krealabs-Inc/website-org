@@ -4,11 +4,11 @@ import { fontVariables } from "@/lib/fonts";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/navigation/footer";
-import { Toaster } from "sonner";
+import { LazyToaster } from "@/components/providers/lazy-toaster";
 import { WebSiteSchema } from "@/components/seo/website-schema";
 import { ScrollProvider } from "@/components/animations/scroll-provider";
 import { CookieConsent } from "@/components/legal/cookie-consent";
-import { SearchModal } from "@/components/search/search-modal";
+import { SearchLauncher } from "@/components/search/search-launcher";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -138,9 +138,9 @@ export default function RootLayout({
             <Navbar />
             <div id="main-content">{children}</div>
             <Footer />
-            <Toaster position="top-right" richColors />
+            <LazyToaster />
             <CookieConsent />
-            <SearchModal />
+            <SearchLauncher />
           </ScrollProvider>
         </ThemeProvider>
       </body>

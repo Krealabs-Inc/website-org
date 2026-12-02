@@ -18,7 +18,7 @@ interface MotionRevealProps {
 /**
  * Révèle son contenu quand il entre à l'écran (une seule fois).
  *
- * Purement déclaratif : Locomotive Scroll (ScrollProvider) pose la classe
+ * Purement déclaratif : ScrollProvider (IntersectionObserver) pose la classe
  * `is-inview` sur les éléments [data-scroll], et le CSS (globals.css,
  * section "Scroll reveal") fait le reste. Composant serveur, aucun JS
  * propre : sans JavaScript ou avec prefers-reduced-motion, le contenu est
