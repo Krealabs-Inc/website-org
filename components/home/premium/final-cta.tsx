@@ -15,8 +15,6 @@ export function KpFinalCta({ title, button, studio, n = "08" }: { title: string;
         <h2 id="kp-cta-title" className="kp-display mt-10">
           {title}
         </h2>
-        <div className="kp-grid items-end gap-y-10">
-          <div className="col-span-12 lg:col-span-7">
         <a href={`mailto:${EMAIL}`} className="kp-cta-mail mt-[clamp(40px,5vw,80px)] inline-block">
           {EMAIL}
         </a>
@@ -31,10 +29,6 @@ export function KpFinalCta({ title, button, studio, n = "08" }: { title: string;
             {studio}
             <ArrowRight className="size-5" aria-hidden />
           </Link>
-        </div>
-          </div>
-          {/* 3D slot: the three pieces return and lock into the logo. */}
-          <div data-three="cta" className="kp-cta-scene kp-grab col-span-12 lg:col-span-5" aria-hidden />
         </div>
       </div>
     </section>

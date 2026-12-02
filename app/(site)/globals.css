@@ -2185,13 +2185,7 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 .kp-hero-main { flex: 1; display: flex; align-items: center; }
 /* The headline also scales with the screen height, so the sentence and both buttons stay in the first screen. */
 .kp-hero .kp-h1 { font-size: clamp(56px, min(9vw, 15.5svh), 144px); }
-.kp-hero-scene { position: relative; height: min(72svh, 720px); margin-right: calc(var(--kl-gutter) * -1); }
-/* 3D slots: the flat stand-in fades out once the scene has drawn. */
-.kp-2d { transition: opacity 600ms var(--kl-ease); }
-[data-three-ready] .kp-2d, [data-three-ready].kp-2d { opacity: 0; }
-.kp-grab { cursor: grab; touch-action: pan-y; }
-.kp-grab:active { cursor: grabbing; }
-.kp-cta-scene { height: clamp(300px, 40vw, 560px); }
+.kp-hero-scene { position: relative; height: 100%; min-height: 220px; }
 .kp-hero-logos {
   display: flex;
   flex-wrap: wrap;
@@ -2208,7 +2202,7 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 .kp-hero-logos img:hover { opacity: 1; }
 @media (max-width: 1023px) {
   .kp-hero { padding-top: 72px; }
-  .kp-hero-scene { height: 17svh; min-height: 0; margin-right: 0; }
+  .kp-hero-scene { height: 17svh; min-height: 0; }
 }
 
 /* ---------- Études de cas ---------- */
@@ -2369,7 +2363,7 @@ a:hover .kp-portrait img { transform: scale(1.03); }
 /* ---------- CTA final ---------- */
 .kp-cta { min-height: 92svh; display: flex; align-items: center; }
 .kp-cta-mail {
-  font-size: clamp(28px, 4.6vw, 84px);
+  font-size: clamp(28px, 5.4vw, 96px);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.05;
