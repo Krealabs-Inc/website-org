@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+import { DeviceStage } from "./device-stage";
 import { Fill, SectionLabel } from "./fill";
 import { NearView } from "./near-view";
 import { useScrollProgress } from "./use-scroll-progress";
@@ -112,7 +114,7 @@ export function KpCases({
   title: string;
   more: string;
   cases: KpCase[];
-  others: { slug: string; name: string }[];
+  others: { slug: string; name: string; sector: string }[];
 }) {
   const { dot, on, setOn } = useCaseCursor();
 
@@ -191,25 +193,42 @@ export function KpCases({
           ))}
         </ol>
 
-        <div className="mt-[clamp(72px,8vw,140px)] flex flex-col gap-4 border-t border-[var(--kl-encre)] pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="kp-body">
-            Aussi en ligne :{" "}
-            {others.map((o, i) => (
-              <span key={o.slug}>
+        {/* The other sites in line, smaller, same visual language: no rule, no text list. */}
+        <div className="mt-[clamp(112px,12vw,200px)]">
+          <p className="kp-label kp-muted">Également en ligne</p>
+          <ul className="kp-grid mt-8 gap-y-14">
+            {others.map((o) => (
+              <li key={o.slug} className="col-span-12 md:col-span-6">
                 <Link
                   href={`/clients#${o.slug}`}
-                  className="kp-link !min-h-0 !inline"
+                  className="kp-case group block"
                 >
-                  {o.name}
+                  <DeviceStage
+                    slug={o.slug}
+                    name={o.name}
+                    className="kp-plain !aspect-[16/11]"
+                  />
+                  <div className="mt-6 flex items-baseline justify-between gap-6">
+                    <h3 className="kp-h3">{o.name}</h3>
+                    <span className="kp-label kp-muted text-right">
+                      {o.sector}
+                    </span>
+                  </div>
                 </Link>
-                {i < others.length - 1 ? ", " : "."}
-              </span>
+              </li>
             ))}
-          </p>
-          <Link href="/clients" className="kp-link kp-body">
-            {more}
-            <ArrowRight className="size-5" aria-hidden />
-          </Link>
+          </ul>
+          <Button
+            size="lg"
+            variant="outline"
+            className="mt-[clamp(56px,6vw,96px)]"
+            asChild
+          >
+            <Link href="/clients">
+              {more}
+              <ArrowRight aria-hidden />
+            </Link>
+          </Button>
         </div>
       </div>
 

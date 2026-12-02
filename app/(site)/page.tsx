@@ -34,7 +34,7 @@ export default async function HomePage() {
   });
   const others = OTHERS.flatMap((slug) => {
     const p = PROJECTS.find((x) => x.slug === slug);
-    return p ? [{ slug: p.slug, name: p.name }] : [];
+    return p ? [{ slug: p.slug, name: p.name, sector: p.sector }] : [];
   });
 
   // Testimonials only show once real quotes are in the CMS; numbering follows.

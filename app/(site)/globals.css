@@ -2120,6 +2120,8 @@ fieldset:disabled .calc-option { cursor: default; opacity: 0.5; }
 .kp-caption { font-size: 15px; line-height: 1.5; }
 .kp-muted { color: var(--kl-gris); }
 .kp-bocage .kp-muted { color: var(--kl-prairie); }
+/* Gris is borderline on Prairie: a darker shade keeps small labels AA. */
+.kp-prairie .kp-muted { color: #434B45; }
 
 /* Le seul mot accentué de la page : un trait Citron sous le mot. */
 .kp-accent {
