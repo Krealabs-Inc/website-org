@@ -1,13 +1,12 @@
 import { Metadata } from "next";
 import { FAQSchema } from "@/components/seo/faq-schema";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { rich } from "@/components/ui/rich";
 import { getPageTexts } from "@/lib/content/pages";
 import { FAQ_PAGE } from "@/lib/page-texts/faq-page";
 import { PageCta } from "@/components/services/page-cta";
 import { FaqSearch } from "@/components/faq/faq-search";
 import { getFaqGroups } from "@/lib/content/faq";
+import { EM_PLAIN, InnerHero } from "../legal/_components/inner";
 
 export const metadata: Metadata = {
   title: "FAQ - Questions fréquentes",
@@ -30,16 +29,13 @@ export default async function FaqPage() {
   const allItems = groups.flatMap((g) => g.items);
 
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp">
       <FAQSchema items={allItems} speakable />
 
-      {/* HERO */}
-      <section className="pt-32 pb-24 md:pt-40">
-        <Container size="narrow">
-          <Eyebrow dot className="mb-8">{t.eyebrow}</Eyebrow>
-          <h1 className="text-h1 md:text-display mb-10">{rich(t.title)}</h1>
-          <FaqSearch groups={groups} />
-        </Container>
+      <InnerHero label={t.eyebrow} title={rich(t.title, EM_PLAIN)} className="!pb-[clamp(40px,4vw,64px)]" />
+
+      <section className="pb-[clamp(96px,10vw,176px)]" aria-label="Questions et réponses">
+        <FaqSearch groups={groups} />
       </section>
 
       <PageCta t={t} />

@@ -3,8 +3,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 
 // A fictional request log, the way it tends to look in a shared sheet.
 const ROWS = [
@@ -81,12 +79,13 @@ function Stage({ stage, index, progress }: { stage: (typeof STAGES)[number]; ind
     [0.42, 0.68],
     [0.68, 1.01],
   ][index];
-  const opacity = useTransform(progress, (p) => (p >= bounds[0] && p < bounds[1] ? 1 : 0.3));
+  // Stages not current: solid darker Gris (AA on Prairie), never faded text.
+  const color = useTransform(progress, (p) => (p >= bounds[0] && p < bounds[1] ? "#111412" : "#434B45"));
   return (
-    <motion.li style={{ opacity }}>
-      <span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--accent)]">{stage.label}</span>
-      <h3 className="text-h4 mt-1">{stage.title}</h3>
-      <p className="text-body-sm text-[var(--muted-foreground)] mt-1">{stage.text}</p>
+    <motion.li style={{ color }} className="border-t border-[var(--kl-encre)] pt-4">
+      <span className="kp-label">{stage.label}</span>
+      <h3 className="kp-h3 mt-2 !text-[clamp(20px,1.7vw,26px)]">{stage.title}</h3>
+      <p className="kp-body mt-1 !text-[17px]">{stage.text}</p>
     </motion.li>
   );
 }
@@ -94,26 +93,30 @@ function Stage({ stage, index, progress }: { stage: (typeof STAGES)[number]; ind
 /**
  * Web development signature: a messy shared spreadsheet empties row by
  * row while the same requests come back as clean cards, then the
- * dashboard settles on top. Pinned and scroll-driven; reduced motion
- * shows the finished dashboard with the three stages listed.
+ * dashboard settles on top. Driven by the scroll as the window crosses
+ * the screen (nothing pinned); reduced motion shows the finished dashboard
+ * with the three stages listed.
  */
-export function SheetToDashboard() {
+export function SheetToDashboard({ n = "02" }: { n?: string }) {
   const reduced = useReducedMotion() ?? false;
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "center 0.4"] });
   const progress = useTransform(scrollYProgress, (p) => (reduced ? 1 : p));
   const sheetOpacity = useTransform(progress, [0.42, 0.47], [1, 0]);
   const tableTitle = useTransform(progress, (p): string => (p < 0.47 ? "suivi-demandes-v4-FINAL.xlsx" : "Tableau de bord · Demandes"));
 
   return (
-    <section ref={ref} className={`relative border-t border-[var(--border)] ${reduced ? "" : "h-[320vh]"}`}>
-      <div className={reduced ? "section-y" : "sticky top-0 flex h-screen items-center overflow-hidden"}>
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <Eyebrow number="02" className="mb-6">Avant / après</Eyebrow>
-              <h2 className="text-h1">
-                Du tableur à <em>l’outil.</em>
+    <section className="kp-section kp-prairie" aria-labelledby="sheet-title">
+      <div className="kp-wrap">
+          <div className="kp-grid items-center gap-y-12">
+            <div className="col-span-12 lg:col-span-4">
+              <p className="kp-label">
+                <span>{n}</span>
+                <span aria-hidden>—</span>
+                <span>Avant / après</span>
+              </p>
+              <h2 id="sheet-title" className="kp-h2 mt-8">
+                Du tableur à l’outil.
               </h2>
               <ol className="mt-10 space-y-6">
                 {STAGES.map((s, i) => (
@@ -121,8 +124,8 @@ export function SheetToDashboard() {
                 ))}
               </ol>
             </div>
-            <div className="lg:col-span-8">
-              <div className="dash-window">
+            <div className="col-span-12 lg:col-span-8">
+              <div ref={ref} className="dash-window">
                 <div className="dash-window-bar">
                   <motion.span className="font-[family-name:var(--font-geist-mono)] text-xs text-[var(--muted-foreground)]">
                     {tableTitle}
@@ -156,10 +159,9 @@ export function SheetToDashboard() {
                   </div>
                 </div>
               </div>
-              <p className="text-caption mt-3">Exemple fictif : données inventées pour l’illustration.</p>
+              <p className="kp-caption mt-3">Exemple fictif : données inventées pour l’illustration.</p>
             </div>
           </div>
-        </Container>
       </div>
     </section>
   );

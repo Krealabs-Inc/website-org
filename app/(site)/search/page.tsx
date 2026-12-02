@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search as SearchIcon, ArrowUpRight } from "lucide-react";
+import { Search as SearchIcon, ArrowRight, ArrowUpRight } from "lucide-react";
 import Fuse from "fuse.js";
 
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { InnerHero } from "../legal/_components/inner";
 import { getSearchIndex, type SearchItem } from "@/lib/search-index";
 
 // SSR-only : route SEO pour SearchAction schema (sitelinks search box).
@@ -33,91 +32,69 @@ export default async function SearchPage({ searchParams }: PageProps) {
   const grouped = groupByCategory(results);
 
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)] pt-32 pb-24 min-h-screen">
-      <Container>
-        <header className="max-w-3xl mb-12">
-          <Eyebrow dot className="mb-6">
-            Recherche
-          </Eyebrow>
-          <h1 className="text-display">
-            {query ? (
-              <>
-                Résultats pour <em>« {query} »</em>
-              </>
-            ) : (
-              <>
-                Cherchez <em>quelque chose</em>.
-              </>
-            )}
-          </h1>
-          {query && (
-            <p className="text-body-lg text-[var(--muted-foreground)] mt-6">
-              {results.length === 0
-                ? "Aucun résultat. Essayez un autre terme ou parcourez les sections ci-dessous."
-                : `${results.length} résultat${results.length > 1 ? "s" : ""} trouvé${results.length > 1 ? "s" : ""}.`}
-            </p>
-          )}
-        </header>
-
+    <main className="kp min-h-screen">
+      <InnerHero
+        label="Recherche"
+        size="md"
+        className="!pb-[clamp(48px,5vw,80px)]"
+        title={query ? <>Résultats pour « {query} »</> : <>Cherchez quelque chose.</>}
+        intro={
+          query
+            ? results.length === 0
+              ? "Aucun résultat. Essayez un autre terme ou parcourez les sections ci-dessous."
+              : `${results.length} résultat${results.length > 1 ? "s" : ""} trouvé${results.length > 1 ? "s" : ""}.`
+            : undefined
+        }
+      >
         {/* Form (GET pour rester crawlable) */}
-        <form
-          action="/search"
-          method="get"
-          className="mb-12 flex gap-2 max-w-2xl"
-          role="search"
-        >
-          <label className="sr-only" htmlFor="search-input">
+        <form action="/search" method="get" className="mt-12 max-w-[960px]" role="search">
+          <label className="ki-field-label mb-3" htmlFor="search-input">
             Rechercher
           </label>
-          <div className="relative flex-1">
-            <SearchIcon
-              className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-[var(--muted-foreground)]"
-              aria-hidden
-            />
-            <input
-              id="search-input"
-              name="q"
-              type="search"
-              defaultValue={query}
-              placeholder="Wordpress, Next.js, Rouen, SEO..."
-              className="w-full pl-11 pr-4 py-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] text-body focus:outline-none focus:border-[var(--accent)] transition-colors"
-            />
+          <div className="ki-search">
+            <span className="relative block flex-1">
+              <SearchIcon className="pointer-events-none absolute left-5 top-1/2 size-6 -translate-y-1/2 text-[var(--kl-bocage)]" aria-hidden />
+              <input
+                id="search-input"
+                name="q"
+                type="search"
+                defaultValue={query}
+                placeholder="Wordpress, Next.js, Rouen, SEO..."
+                className="ki-input w-full !h-16 !pl-14 !text-[clamp(18px,1.6vw,22px)]"
+              />
+            </span>
+            <Button type="submit" size="lg" className="!h-16">
+              Chercher
+              <ArrowRight aria-hidden />
+            </Button>
           </div>
-          <button
-            type="submit"
-            className="px-5 py-3 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] font-medium hover:bg-[var(--accent)]/90 transition-colors"
-          >
-            Chercher
-          </button>
         </form>
+      </InnerHero>
 
+      <div className="kp-wrap pb-[clamp(96px,10vw,176px)]">
         {/* Results */}
         {query && grouped.length > 0 && (
-          <div className="space-y-12">
-            {grouped.map(([category, items]) => (
-              <section key={category}>
-                <h2 className="text-h4 mb-5 flex items-baseline gap-3">
-                  <span>{category}</span>
-                  <span className="text-caption text-[var(--muted-foreground)]">
+          <div className="space-y-[clamp(64px,7vw,112px)]">
+            {grouped.map(([category, items], gi) => (
+              <section key={category} className="kp-grid gap-y-6" aria-labelledby={`search-g-${gi}`}>
+                <div className="col-span-12 lg:col-span-3">
+                  <h2 id={`search-g-${gi}`} className="kp-h3">
+                    {category}
+                  </h2>
+                  <p className="kp-caption kp-muted mt-2">
                     {items.length} résultat{items.length > 1 ? "s" : ""}
-                  </span>
-                </h2>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[var(--border)] border border-[var(--border)] rounded-[var(--radius)] overflow-hidden">
-                  {items.map((item) => (
-                    <li key={item.url} className="bg-[var(--background)]">
-                      <Link
-                        href={item.url}
-                        className="group flex items-start justify-between gap-4 p-5 hover:bg-[var(--surface-hover)] transition-colors"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <p className="text-body font-medium mb-1 group-hover:text-[var(--accent)] transition-colors">
-                            {item.title}
-                          </p>
-                          <p className="text-body-sm text-[var(--muted-foreground)] line-clamp-2">
-                            {item.excerpt}
-                          </p>
-                        </div>
-                        <ArrowUpRight className="size-4 text-[var(--muted-foreground)] shrink-0 mt-1 group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </p>
+                </div>
+                <ul className="ki-rows col-span-12 lg:col-span-9">
+                  {items.map((item, i) => (
+                    <li key={item.url}>
+                      <Link href={item.url} className="ki-row !py-6">
+                        <span className="kp-label self-start pt-[0.5em]">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="min-w-0">
+                          <span className="ki-row-name ki-row-name--sm block !text-[clamp(22px,2vw,30px)]">{item.title}</span>
+                          <span className="kp-body mt-2 line-clamp-2 block max-w-[68ch]">{item.excerpt}</span>
+                        </span>
+                        <ArrowUpRight className="size-6" aria-hidden />
                       </Link>
                     </li>
                   ))}
@@ -129,28 +106,26 @@ export default async function SearchPage({ searchParams }: PageProps) {
 
         {/* Fallback / suggestions when no query */}
         {!query && (
-          <section className="space-y-8">
-            <p className="text-body text-[var(--muted-foreground)] max-w-2xl">
-              Vous pouvez aussi parcourir directement les sections du site :
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-3xl">
-              {SUGGESTIONS.map((s) => (
-                <Link
-                  key={s.href}
-                  href={s.href}
-                  className="group flex items-center justify-between p-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] transition-colors"
-                >
-                  <span className="flex items-center gap-3">
-                    <Badge variant="outline">{s.badge}</Badge>
-                    <span className="text-body-sm font-medium">{s.label}</span>
-                  </span>
-                  <ArrowUpRight className="size-4 text-[var(--muted-foreground)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </Link>
-              ))}
+          <section className="kp-grid gap-y-6" aria-labelledby="search-browse">
+            <div className="col-span-12 lg:col-span-3">
+              <p id="search-browse" className="kp-body">
+                Vous pouvez aussi parcourir directement les sections du site :
+              </p>
             </div>
+            <ul className="ki-rows col-span-12 lg:col-span-9">
+              {SUGGESTIONS.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} className="ki-row !grid-cols-[6.5rem_minmax(0,1fr)_auto] !py-6">
+                    <span className="kp-label">{s.badge}</span>
+                    <span className="ki-row-name ki-row-name--sm">{s.label}</span>
+                    <ArrowUpRight className="size-6" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
-      </Container>
+      </div>
     </main>
   );
 }

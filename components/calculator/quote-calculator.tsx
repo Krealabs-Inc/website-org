@@ -6,7 +6,6 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { cn } from "@/lib/utils";
 import {
   PROJECT_TYPES,
@@ -79,12 +78,14 @@ export function QuoteCalculator() {
   const pct = Math.round((urgencyMeta.multiplier - 1) * 100);
 
   return (
-    <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+    <div className="kp-grid gap-y-16">
       {/* ===== Choices ===== */}
-      <div className="space-y-14 lg:col-span-7">
+      <div className="col-span-12 space-y-[clamp(56px,6vw,96px)] lg:col-span-7">
         <fieldset>
-          <legend className="mb-6">
-            <Eyebrow number="01">Votre projet</Eyebrow>
+          <legend className="kp-label mb-8">
+            <span>02</span>
+            <span aria-hidden>—</span>
+            <span>Votre projet</span>
           </legend>
           <div className="calc-options">
             {PROJECT_TYPES.map((p) => (
@@ -101,8 +102,8 @@ export function QuoteCalculator() {
                 />
                 <span className="calc-mark is-radio" aria-hidden />
                 <span className="min-w-0">
-                  <span className="block font-medium">{p.label}</span>
-                  <span className="block text-body-sm text-[var(--muted-foreground)] mt-1">{p.shortDescription}</span>
+                  <span className="ki-opt-title block">{p.label}</span>
+                  <span className="ki-opt-text mt-1 block">{p.shortDescription}</span>
                 </span>
                 <span className="calc-price">dès {formatPrice(p.baseRange[0])}</span>
               </label>
@@ -111,13 +112,15 @@ export function QuoteCalculator() {
         </fieldset>
 
         <fieldset disabled={!projectType}>
-          <legend className="mb-6">
-            <Eyebrow number="02">Options</Eyebrow>
+          <legend className="kp-label mb-8">
+            <span>03</span>
+            <span aria-hidden>—</span>
+            <span>Options</span>
           </legend>
           {!projectType ? (
-            <p className="text-body-sm text-[var(--muted-foreground)]">Choisissez d’abord votre projet : les options possibles en dépendent.</p>
+            <p className="kp-body">Choisissez d’abord votre projet : les options possibles en dépendent.</p>
           ) : applicable.length === 0 ? (
-            <p className="text-body-sm text-[var(--muted-foreground)]">Pas d’option à ajouter pour ce type de projet.</p>
+            <p className="kp-body">Pas d’option à ajouter pour ce type de projet.</p>
           ) : (
             <div className="calc-options">
               {applicable.map((f) => {
@@ -129,8 +132,8 @@ export function QuoteCalculator() {
                       {on && <Check className="size-3" />}
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-medium">{f.label}</span>
-                      <span className="block text-body-sm text-[var(--muted-foreground)] mt-1">{f.description}</span>
+                      <span className="ki-opt-title block">{f.label}</span>
+                      <span className="ki-opt-text mt-1 block">{f.description}</span>
                     </span>
                     <span className="calc-price">+{formatPrice(f.costRange[0])}</span>
                   </label>
@@ -141,15 +144,17 @@ export function QuoteCalculator() {
         </fieldset>
 
         <fieldset>
-          <legend className="mb-6">
-            <Eyebrow number="03">Votre délai</Eyebrow>
+          <legend className="kp-label mb-8">
+            <span>04</span>
+            <span aria-hidden>—</span>
+            <span>Votre délai</span>
           </legend>
           <div className="calc-segments">
             {(Object.keys(URGENCY_MULTIPLIERS) as Urgency[]).map((u) => (
               <label key={u} className={cn("calc-segment", urgency === u && "is-on")}>
                 <input type="radio" name="urgency" className="sr-only" checked={urgency === u} onChange={() => setUrgency(u)} />
-                <span className="font-medium">{URGENCY_MULTIPLIERS[u].label}</span>
-                <span className="text-body-sm text-[var(--muted-foreground)]">{URGENCY_MULTIPLIERS[u].description}</span>
+                <span className="ki-opt-title">{URGENCY_MULTIPLIERS[u].label}</span>
+                <span className="ki-opt-text">{URGENCY_MULTIPLIERS[u].description}</span>
               </label>
             ))}
           </div>
@@ -157,9 +162,8 @@ export function QuoteCalculator() {
       </div>
 
       {/* ===== The receipt ===== */}
-      <div className="lg:col-span-5">
+      <div className="col-span-12 lg:col-span-5 lg:col-start-8">
         <div className="lg:sticky lg:top-28">
-          <div className="rcpt-slot" aria-hidden />
           <div className="rcpt" aria-live="polite">
             <p className="rcpt-brand">KREALABS</p>
             <p className="rcpt-sub">Ticket d’estimation · Rouen, Normandie</p>
@@ -204,28 +208,36 @@ export function QuoteCalculator() {
             )}
             <p className="rcpt-rule" aria-hidden />
             <p className="rcpt-note">Estimation indicative, pas un devis. Prix ferme après un premier rendez-vous offert.</p>
-            <p className="rcpt-barcode" aria-hidden />
           </div>
 
           {/* Send the ticket */}
           {estimate &&
             (submitted ? (
               <div className="calc-sent" role="status">
-                <Check className="size-5 text-[var(--accent)]" />
-                <p className="text-body-sm">
+                <Check className="size-6 shrink-0 text-[var(--kl-bocage)]" aria-hidden />
+                <p className="kp-body">
                   Envoyé à <strong className="font-medium">{contact.email}</strong>. On revient vers vous sous 24h ouvrées.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="calc-send">
-                <p className="font-medium">Recevoir ce ticket par email</p>
+                <p className="kp-h3">Recevoir ce ticket par email</p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <Input required autoComplete="name" placeholder="Prénom et nom" aria-label="Prénom et nom" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
-                  <Input required type="email" autoComplete="email" placeholder="votre@email.fr" aria-label="Email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
+                  <label className="ki-field-label">
+                    Prénom et nom
+                    <Input className="ki-input" required autoComplete="name" placeholder="Jean Dupont" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
+                  </label>
+                  <label className="ki-field-label">
+                    Email
+                    <Input className="ki-input" required type="email" autoComplete="email" placeholder="votre@email.fr" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
+                  </label>
                 </div>
-                <Textarea rows={2} placeholder="Un mot sur votre contexte (optionnel)" aria-label="Message (optionnel)" value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} />
-                {submitError && <p className="text-caption text-[color:rgba(239,68,68,0.9)]">{submitError}</p>}
-                <Button type="submit" disabled={submitting} className="w-full">
+                <label className="ki-field-label">
+                  <span>Message <span className="ki-optional">(optionnel)</span></span>
+                  <Textarea className="ki-input !min-h-[112px]" rows={3} placeholder="Un mot sur votre contexte" value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} />
+                </label>
+                {submitError && <p role="alert" className="kp-caption font-semibold text-[#A3261B]">{submitError}</p>}
+                <Button type="submit" size="lg" disabled={submitting} className="w-full">
                   {submitting ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />
@@ -238,7 +250,7 @@ export function QuoteCalculator() {
                     </>
                   )}
                 </Button>
-                <p className="text-caption">
+                <p className="kp-caption kp-muted">
                   Vos données servent uniquement à vous répondre.{" "}
                   <a href="/legal/politique-confidentialite" className="underline underline-offset-2">
                     Confidentialité

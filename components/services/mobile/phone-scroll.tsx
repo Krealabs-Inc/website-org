@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useState, type ReactNode } from "react";
 
-import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
 
 interface Feature {
@@ -88,80 +86,49 @@ function Screen({ index }: { index: number }) {
 }
 
 /**
- * Mobile apps signature: a phone pinned in the middle of the screen whose
- * display changes with each feature as you scroll; the feature's text on
- * the left, the list of features on the right. Small screens and reduced
- * motion get the screens and texts as a simple list.
+ * Mobile apps signature: a phone whose display shows the chosen feature;
+ * the features as numbered lines beside it (pointer, focus or tap picks
+ * one). Nothing pinned, the same on every screen size.
  */
-export function PhoneScroll({ heading, features }: { heading: ReactNode; features: Feature[] }) {
-  const reduced = useReducedMotion() ?? false;
-  const ref = useRef<HTMLElement>(null);
+export function PhoneScroll({ n = "02", label, heading, features }: { n?: string; label: string; heading: ReactNode; features: Feature[] }) {
   const [active, setActive] = useState(0);
-  const [wide, setWide] = useState(true);
-  useEffect(() => {
-    // A pinned phone plus its text does not fit a phone's own screen.
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const update = () => setWide(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setActive(Math.min(features.length - 1, Math.floor(p * features.length)));
-  });
-
-  if (reduced || !wide) {
-    return (
-      <section ref={ref} className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="mb-12 max-w-3xl">{heading}</div>
-          <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+  return (
+    <section className="kp-section kp-prairie" aria-labelledby="phone-title">
+      <div className="kp-wrap">
+        <div className="kp-grid mb-[clamp(48px,6vw,96px)] gap-y-6">
+          <p className="kp-label col-span-12 lg:col-span-3 lg:pt-4">
+            <span>{n}</span>
+            <span aria-hidden>—</span>
+            <span>{label}</span>
+          </p>
+          <div className="col-span-12 lg:col-span-9">{heading}</div>
+        </div>
+        <div className="kp-grid items-center gap-y-12">
+          <div className="col-span-12 flex justify-center md:col-span-5 lg:col-span-4" aria-hidden>
+            <div className="ph-device">
+              <div key={active} className="ph-swap">
+                <Screen index={active} />
+              </div>
+            </div>
+          </div>
+          <ol className="kps-phone-list col-span-12 md:col-span-7 lg:col-span-7 lg:col-start-6">
             {features.map((f, i) => (
               <li key={f.title}>
-                <div className="ph-device ph-device-sm">
-                  <Screen index={i} />
-                </div>
-                <h3 className="text-h4 mt-6">{f.title}</h3>
-                <p className="text-body-sm text-[var(--muted-foreground)] mt-2">{f.description}</p>
+                <button
+                  type="button"
+                  aria-pressed={i === active}
+                  onClick={() => setActive(i)}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
+                  onFocus={() => setActive(i)}
+                >
+                  <span className="kp-label pt-2">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="kps-phone-name">{f.title}</span>
+                  <span className={cn("kp-body col-start-2", i !== active && "max-lg:hidden")}>{f.description}</span>
+                </button>
               </li>
             ))}
           </ol>
-        </Container>
-      </section>
-    );
-  }
-
-  const feature = features[active];
-  return (
-    <section ref={ref} className="relative border-t border-[var(--border)]" style={{ height: `${100 + features.length * 55}vh` }}>
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-        <Container>
-          <div className="mb-8 max-w-2xl">{heading}</div>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_auto_1fr]">
-            <div className="order-2 lg:order-1">
-              <p className="font-bold tabular-nums text-sm text-[var(--accent)]">
-                0{active + 1} / 0{features.length}
-              </p>
-              <h3 key={feature.title} className="ph-caption text-h2 mt-3">{feature.title}</h3>
-              <p className="text-body-lg text-[var(--muted-foreground)] mt-4 max-w-md">{feature.description}</p>
-            </div>
-            <div className="order-1 lg:order-2 flex justify-center">
-              <div className="ph-device">
-                <div key={active} className="ph-swap">
-                  <Screen index={active} />
-                </div>
-              </div>
-            </div>
-            <ol className="order-3 hidden lg:grid gap-3 justify-self-end">
-              {features.map((f, i) => (
-                <li key={f.title} className={cn("ph-index", i === active && "is-active")}>
-                  {f.title}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
+        </div>
       </div>
     </section>
   );

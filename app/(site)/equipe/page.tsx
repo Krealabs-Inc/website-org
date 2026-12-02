@@ -1,10 +1,9 @@
 import { Metadata } from "next";
 
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { PersonSchema } from "@/components/seo/person-schema";
 import { AmbientVideo } from "@/components/media/ambient-video";
-import { TeamWall } from "@/components/team/team-wall";
+import { TeamPortraits } from "@/components/team/team-portraits";
+import { SectionLabel } from "@/components/home/premium/fill";
 import { PageCta } from "@/components/services/page-cta";
 import { rich } from "@/components/ui/rich";
 import { getPageTexts } from "@/lib/content/pages";
@@ -12,6 +11,9 @@ import { TEAM_PAGE } from "@/lib/page-texts/team-page";
 import { UPCOMING_TEAM } from "@/lib/team";
 import { getTeam } from "@/lib/content/team";
 import { withTeamCount, withTeamCountAll } from "@/lib/team-count";
+
+/** Inner pages carry no accented word: emphasis from the CMS renders as plain text. */
+const plain = (text: string) => rich(text, "[font-weight:inherit]");
 
 export async function generateMetadata(): Promise<Metadata> {
   const n = (await getTeam()).length;
@@ -39,7 +41,7 @@ export default async function EquipePage() {
   const baseUrl = "https://krealabs.fr";
 
   return (
-    <main className="team-page bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp">
       <PersonSchema persons={team.map((member) => ({
         name: member.name,
         jobTitle: member.role,
@@ -50,65 +52,89 @@ export default async function EquipePage() {
         knowsAbout: member.knowsAbout,
       }))} />
 
-      {/* HERO: the wall of the partners */}
-      <div id="collectif" className="scroll-mt-28">
-        <TeamWall members={team} title={t.title} band={t.band} />
-      </div>
-      {UPCOMING_TEAM.length > 0 && (
-        <Container>
-          <div className="team-pending">
-            {UPCOMING_TEAM.map((member) => (
-              <div key={member.initials} className="editorial-note">
-                <p className="text-h4">{member.name}</p>
-                <p className="text-body-sm mt-2">{member.role}</p>
-                <p className="text-body-sm text-[var(--muted-foreground)] mt-3">{member.teaser}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      )}
-
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-4" data-scroll data-reveal="up">
-              <Eyebrow className="mb-6">{t.whyEyebrow}</Eyebrow>
-              <h2 className="text-h1">{rich(t.whyTitle)}</h2>
-              <p className="text-body text-[var(--muted-foreground)] mt-6">{t.whyText}</p>
+      {/* HERO: the title, the facts, then the faces */}
+      <section id="collectif" className="scroll-mt-28 pt-32 pb-[var(--kl-section)] md:pt-40" aria-labelledby="team-title">
+        <div className="kp-wrap">
+          <div className="kp-grid items-end gap-y-10">
+            <div className="col-span-12 lg:col-span-8 kp-rise">
+              <SectionLabel n="01">Équipe</SectionLabel>
+              <h1 id="team-title" className="kp-h1 mt-8">{plain(t.title)}</h1>
             </div>
-            <div className="lg:col-span-8" data-scroll data-reveal="up" style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>
-              <AmbientVideo
-                src="/videos/grosse-agence.mp4"
-                poster="/videos/grosse-agence.jpg"
-                label="Animation : une demande qui se déforme d’intermédiaire en intermédiaire, puis livrée telle quelle chez Krealabs"
-                transcript={withTeamCount("Dans une grande agence, votre demande passe de main en main. La cliente demande un bouton bleu ; le message passe par le commercial, le chef de projet, le directeur de compte, le comité de validation, la direction artistique et le prestataire, et devient un carrousel rose animé, livré le trimestre prochain. Plus il y a d’intermédiaires, plus le message se perd. Chez Krealabs, {n} associé{s} : vous parlez directement à ceux qui codent. La cliente demande un bouton bleu, c’est noté, et le bouton bleu est livré comme demandé.", team.length)}
-              />
-            </div>
+            <dl className="col-span-12 grid grid-cols-2 gap-x-6 gap-y-8 lg:col-span-4">
+              {t.band.map((b) => (
+                <div key={b.label} className="border-t border-[var(--kl-encre)] pt-4">
+                  <dt className="sr-only">{b.label}</dt>
+                  <dd>
+                    <span className="block text-[clamp(36px,3.6vw,56px)] font-extrabold leading-none tracking-[-0.04em] tabular-nums">{b.value}</span>
+                    <span className="kp-caption mt-2 block" aria-hidden>{b.label}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </Container>
+          <div className="mt-[clamp(64px,7vw,120px)]">
+            <TeamPortraits members={team} priority />
+          </div>
+          {UPCOMING_TEAM.length > 0 && (
+            <ul className="kp-grid mt-16 gap-y-10">
+              {UPCOMING_TEAM.map((member) => (
+                <li key={member.initials} className="col-span-12 border-t border-[var(--kl-encre)] pt-5 md:col-span-6 lg:col-span-4">
+                  <p className="kp-h3">{member.name}</p>
+                  <p className="kp-caption mt-2">{member.role}</p>
+                  <p className="kp-body mt-3">{member.teaser}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
 
-      <section className="team-manifesto">
-        <Container>
-          <div className="team-manifesto-heading">
-            <Eyebrow>{t.valuesEyebrow}</Eyebrow>
-            <h2 className="text-h1">{rich(t.valuesTitle)}</h2>
+      {/* WHY: on a Bocage band, the film beside the promise */}
+      <section className="kp-bocage kl-expressif kp-section" aria-labelledby="team-why-title">
+        <div className="kp-wrap kp-grid items-center gap-y-12">
+          <div className="col-span-12 lg:col-span-4" data-scroll data-reveal="up">
+            <SectionLabel n="02">{t.whyEyebrow}</SectionLabel>
+            <h2 id="team-why-title" className="kp-h2 mt-8">{plain(t.whyTitle)}</h2>
+            <p className="kp-body mt-8">{t.whyText}</p>
           </div>
-          <p className="text-body-lg text-[var(--muted-foreground)] max-w-2xl mt-8">{t.valuesText}</p>
-          <div className="team-values">
+          <div className="col-span-12 lg:col-span-7 lg:col-start-6" data-scroll data-reveal="up">
+            <AmbientVideo
+              src="/videos/grosse-agence.mp4"
+              poster="/videos/grosse-agence.jpg"
+              label="Animation : une demande qui se déforme d’intermédiaire en intermédiaire, puis livrée telle quelle chez Krealabs"
+              transcript={withTeamCount("Dans une grande agence, votre demande passe de main en main. La cliente demande un bouton bleu ; le message passe par le commercial, le chef de projet, le directeur de compte, le comité de validation, la direction artistique et le prestataire, et devient un carrousel rose animé, livré le trimestre prochain. Plus il y a d’intermédiaires, plus le message se perd. Chez Krealabs, {n} associé{s} : vous parlez directement à ceux qui codent. La cliente demande un bouton bleu, c’est noté, et le bouton bleu est livré comme demandé.", team.length)}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* VALUES: an editorial numbered list */}
+      <section className="kp-section" aria-labelledby="team-values-title">
+        <div className="kp-wrap">
+          <div className="kp-grid items-end gap-y-8" data-scroll data-reveal="up">
+            <div className="col-span-12 lg:col-span-7">
+              <SectionLabel n="03">{t.valuesEyebrow}</SectionLabel>
+              <h2 id="team-values-title" className="kp-h2 mt-8">{plain(t.valuesTitle)}</h2>
+            </div>
+            <p className="kp-body col-span-12 lg:col-span-4 lg:col-start-9">{t.valuesText}</p>
+          </div>
+          <ol className="mt-[clamp(56px,6vw,104px)] border-t border-[var(--kl-encre)]" data-scroll data-reveal="stagger">
             {t.values.map((value, index) => (
-              <article key={value.title}>
-                <span className="text-caption">0{index + 1} / {value.label}</span>
-                <h3 className="text-h3 mt-6 mb-4">{value.title}</h3>
-                <p className="text-body-sm text-[var(--muted-foreground)]">{value.description}</p>
-              </article>
+              <li key={value.title} className="kp-grid gap-y-3 border-b border-[var(--kl-encre)] py-[clamp(28px,3vw,48px)]">
+                <p className="kp-label col-span-12 lg:col-span-3">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span aria-hidden>—</span>
+                  <span>{value.label}</span>
+                </p>
+                <h3 className="col-span-12 text-[clamp(30px,3.6vw,56px)] font-bold leading-[1.02] tracking-[-0.035em] lg:col-span-5">{value.title}</h3>
+                <p className="kp-body col-span-12 lg:col-span-4">{value.description}</p>
+              </li>
             ))}
-          </div>
-        </Container>
+          </ol>
+        </div>
       </section>
 
       <PageCta t={t} />
     </main>
   );
 }
-

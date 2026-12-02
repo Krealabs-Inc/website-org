@@ -74,7 +74,7 @@ export function LoadRace() {
         ))}
       </div>
       <div className="mt-4 flex items-center justify-between gap-4">
-        <p className="text-caption">Illustration : temps de chargement indicatifs.</p>
+        <p className="kp-caption kp-muted">Illustration : temps de chargement indicatifs.</p>
         {!reduced && (
           <button
             type="button"
@@ -82,9 +82,9 @@ export function LoadRace() {
               setT(0);
               setRun((r) => r + 1);
             }}
-            className="inline-flex items-center gap-2 text-body-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+            className="kp-link kp-caption"
           >
-            <RotateCcw className="size-3.5" />
+            <RotateCcw className="size-3.5" aria-hidden />
             Rejouer
           </button>
         )}

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { NumberedFaq } from "@/app/(site)/legal/_components/inner";
 
 interface Group {
   title: string;
@@ -59,53 +60,73 @@ export function FaqSearch({ groups }: { groups: Group[] }) {
 
   return (
     <div>
-      <label className="faq-search">
-        <Search className="size-6 shrink-0 text-[var(--accent)]" aria-hidden />
-        <span className="sr-only">Rechercher dans les questions</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Posez votre question : délais, prix, WordPress…" autoComplete="off" />
-      </label>
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        {[null, ...groups.map((g) => g.title)].map((t) => (
-          <button key={t ?? "all"} type="button" aria-pressed={group === t} onClick={() => setGroup(t)} className={cn("faq-chip", group === t && "is-on")}>
-            {t ?? "Tout"}
-          </button>
-        ))}
-        <p className="ml-auto text-caption" aria-live="polite">
-          {count} réponse{count > 1 ? "s" : ""}
-        </p>
+      <div className="kp-wrap">
+        <label className="ki-faq-search">
+          <span className="ki-field-label">Rechercher dans les questions</span>
+          <span className="relative block">
+            <Search className="pointer-events-none absolute left-5 top-1/2 size-6 -translate-y-1/2 text-[var(--kl-bocage)]" aria-hidden />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Posez votre question : délais, prix, WordPress…"
+              autoComplete="off"
+              className="ki-input w-full !h-16 !pl-14 !text-[clamp(18px,1.6vw,22px)]"
+            />
+          </span>
+        </label>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          {[null, ...groups.map((g) => g.title)].map((t) => (
+            <button key={t ?? "all"} type="button" aria-pressed={group === t} onClick={() => setGroup(t)} className={cn("ki-choice ki-choice--sm", group === t && "is-selected")}>
+              {t ?? "Tout"}
+            </button>
+          ))}
+          <p className="kp-label ml-auto" aria-live="polite">
+            {count} réponse{count > 1 ? "s" : ""}
+          </p>
+        </div>
       </div>
 
       {count === 0 ? (
-        <div className="faq-empty">
-          <p className="text-h3">Pas encore de réponse à cette question.</p>
-          <p className="text-body text-[var(--muted-foreground)] mt-3">Posez-la nous directement : nous vous répondons sous 24h ouvrées.</p>
-          <Link href="/contact?type=contact" className="mt-6 inline-flex items-center gap-2 text-body font-medium text-[var(--accent)]">
-            Poser ma question
-            <ArrowRight className="size-4" />
-          </Link>
+        <div className="kp-wrap mt-[clamp(56px,6vw,96px)]">
+          <div className="ki-rule pt-8">
+            <p className="kp-h3">Pas encore de réponse à cette question.</p>
+            <p className="kp-body mt-4">Posez-la nous directement : nous vous répondons sous 24h ouvrées.</p>
+            <Link href="/contact?type=contact" className="kp-link kp-body mt-4">
+              Poser ma question
+              <ArrowRight className="size-5" aria-hidden />
+            </Link>
+          </div>
         </div>
       ) : (
-        <div className="mt-10 space-y-12">
-          {results.map((g) => (
-            <section key={g.title}>
-              <p className="text-caption mb-3">{g.title}</p>
-              <div className="faq-list">
-                {g.items.map((it) => (
-                  <details key={it.question} open={searching || undefined} className="faq-item">
-                    <summary>
-                      <span>
-                        <Highlight text={it.question} words={words} />
-                      </span>
-                      <span aria-hidden className="faq-plus">+</span>
-                    </summary>
-                    <p>
-                      <Highlight text={it.answer} words={words} />
+        <div className="mt-[clamp(72px,8vw,136px)] space-y-[clamp(72px,8vw,136px)]">
+          {results.map((g) => {
+            const n = groups.findIndex((x) => x.title === g.title) + 2;
+            return (
+              <section key={g.title} className="kp-wrap kp-grid gap-y-8" aria-labelledby={`faq-g-${n}`}>
+                <div className="col-span-12 lg:col-span-3">
+                  <div className="lg:sticky lg:top-28">
+                    <p className="kp-label">
+                      <span>{String(n).padStart(2, "0")}</span>
                     </p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          ))}
+                    <h2 id={`faq-g-${n}`} className="kp-h3 mt-4">
+                      {g.title}
+                    </h2>
+                  </div>
+                </div>
+                <div className="col-span-12 lg:col-span-9">
+                  <NumberedFaq
+                    open={searching}
+                    items={g.items.map((it) => ({
+                      key: it.question,
+                      question: <Highlight text={it.question} words={words} />,
+                      answer: <Highlight text={it.answer} words={words} />,
+                    }))}
+                  />
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
     </div>

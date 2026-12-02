@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useReducedMotion } from "motion/react";
 
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
@@ -17,20 +15,6 @@ const MENU = ["Tableau de bord", "Pages", "Articles", "Produits", "Médias"];
 const OLD_TITLE = "Bienvenue";
 const NEW_TITLE = "Ouvert le dimanche matin";
 const SWATCHES = ["#173F31", "#F4C21B", "#F2B8C6", "#2E6B53", "#DCE5D8", "#111412"];
-
-/** Progress (0 → 1) within the current step. */
-function useSteps(sectionRef: React.RefObject<HTMLElement | null>) {
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const [state, setState] = useState({ step: 0, local: 0 });
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const scaled = Math.min(STEPS.length - 0.0001, Math.max(0, p * STEPS.length));
-    setState({ step: Math.floor(scaled), local: scaled - Math.floor(scaled) });
-  });
-  return state;
-}
-
-/** Steps fully done (for the final, static composition). */
-const DONE = { step: STEPS.length - 1, local: 1 };
 
 function Admin({ step, local }: { step: number; local: number }) {
   const typed = step > 0 ? NEW_TITLE : NEW_TITLE.slice(0, Math.round(NEW_TITLE.length * Math.min(1, local / 0.7)));
@@ -148,83 +132,96 @@ function Preview({ step, local }: { step: number; local: number }) {
   );
 }
 
+/** Duration of one edit, played when its step is chosen. */
+const PLAY_MS = 1800;
+
 /**
  * The WordPress signature section: the admin on the left, the site on the
- * right. Scrolling performs four everyday edits and the site follows each
- * one. Pinned on large screens; small screens and reduced motion get the
- * steps as a list beside the finished site.
+ * right. Choosing one of four everyday edits plays it in the admin and the
+ * site follows; they play one after the other the first time the section
+ * comes into view. Nothing is pinned. Reduced motion: each edit shows done.
  */
-export function LiveEdit() {
+export function LiveEdit({ n = "02" }: { n?: string }) {
   const reduced = useReducedMotion() ?? false;
-  const sectionRef = useRef<HTMLElement>(null);
-  const [wide, setWide] = useState(true);
-  const live = useSteps(sectionRef);
+  const ref = useRef<HTMLElement>(null);
+  const [state, setState] = useState({ step: 0, local: 0 });
+  const [auto, setAuto] = useState(true);
+  const [started, setStarted] = useState(false);
+  // Bumped on each choice, so choosing the current step again replays it.
+  const [run, setRun] = useState(0);
 
+  // Start the first time the section is well in view.
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const update = () => setWide(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        setStarted(true);
+        io.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
-  const heading = (
-    <>
-      <Eyebrow className="mb-5">À vous la main</Eyebrow>
-      <h2 className="text-h1">
-        Vous modifiez, <em>votre site suit.</em>
-      </h2>
-    </>
-  );
+  // Play the current step from 0 to 1, then (in auto mode) the next one.
+  useEffect(() => {
+    if (!started || reduced) return;
+    let raf = 0;
+    let next = 0;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const local = Math.min(1, (now - t0) / PLAY_MS);
+      setState((s) => ({ step: s.step, local }));
+      if (local < 1) raf = requestAnimationFrame(tick);
+      else if (auto && state.step < STEPS.length - 1) {
+        next = window.setTimeout(() => setState({ step: state.step + 1, local: 0 }), 900);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(next);
+    };
+  }, [started, state.step, auto, reduced, run]);
 
-  if (reduced || !wide) {
-    return (
-      <section ref={sectionRef} className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="mb-12">{heading}</div>
-          <div className="grid gap-10 lg:grid-cols-2">
-            <ol className="space-y-6">
-              {STEPS.map((s, i) => (
-                <li key={s.title}>
-                  <span className="text-caption">0{i + 1}</span>
-                  <h3 className="text-h4 mt-2">{s.title}</h3>
-                  <p className="text-body-sm text-[var(--muted-foreground)] mt-1">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-            <Preview {...DONE} />
-          </div>
-        </Container>
-      </section>
-    );
-  }
+  const choose = (i: number) => {
+    setAuto(false);
+    setStarted(true);
+    setRun((r) => r + 1);
+    setState({ step: i, local: 0 });
+  };
 
-  const current = STEPS[live.step];
   return (
-    <section ref={sectionRef} className="relative h-[420vh] border-t border-[var(--border)]">
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        <Container>
-          <div className="mb-8 flex items-end justify-between gap-10">
-            <div>{heading}</div>
-            <div className="max-w-sm text-right">
-              <p className="font-[family-name:var(--font-geist-mono)] text-sm text-[var(--accent)]">
-                0{live.step + 1} / 0{STEPS.length}
-              </p>
-              <p className="text-h4 mt-2">{current.title}</p>
-              <p className="text-body-sm text-[var(--muted-foreground)] mt-1">{current.text}</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-6">
-            <Admin {...live} />
-            <Preview {...live} />
-          </div>
-          <div className="mt-6 h-px bg-[var(--border-strong)]">
-            <div
-              className="h-full origin-left bg-[var(--accent)]"
-              style={{ transform: `scaleX(${(live.step + live.local) / STEPS.length})` }}
-            />
-          </div>
-        </Container>
+    <section ref={ref} className="kp-section kp-prairie" aria-labelledby="live-edit-title">
+      <div className="kp-wrap kp-grid gap-y-12">
+        <div className="col-span-12 lg:col-span-4">
+          <p className="kp-label">
+            <span>{n}</span>
+            <span aria-hidden>—</span>
+            <span>À vous la main</span>
+          </p>
+          <h2 id="live-edit-title" className="kp-h2 mt-8">
+            Vous modifiez, votre site suit.
+          </h2>
+          <ol className="kps-steps-nav mt-12">
+            {STEPS.map((s, i) => (
+              <li key={s.title}>
+                <button type="button" aria-pressed={i === state.step} onClick={() => choose(i)}>
+                  <span className="kp-label pt-1">0{i + 1}</span>
+                  <span className="kp-h3 !text-[clamp(20px,1.7vw,26px)]">{s.title}</span>
+                  <span className="kp-body col-start-2 !text-[17px]">{s.text}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="col-span-12 grid gap-4 md:grid-cols-2 lg:col-span-8" aria-hidden>
+          <Admin step={state.step} local={reduced ? 1 : state.local} />
+          <Preview step={state.step} local={reduced ? 1 : state.local} />
+        </div>
       </div>
     </section>
   );

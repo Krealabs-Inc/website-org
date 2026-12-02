@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, ArrowRight, X } from "lucide-react";
+import { OPEN_SEARCH_EVENT } from "./open-search";
 import Fuse from "fuse.js";
 
 import { cn } from "@/lib/utils";
@@ -13,8 +14,8 @@ import type { SearchItem } from "@/lib/search-index";
  * Fuse.js pour fuzzy match sur title, excerpt, keywords.
  * Index pré-compilé au build, pas de fetch supplémentaire.
  */
-export function SearchModal() {
-  const [open, setOpen] = useState(false);
+export function SearchModal({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -65,6 +66,13 @@ export function SearchModal() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  // Ouverture depuis le bouton du menu (pas de bouton flottant).
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_SEARCH_EVENT, onOpen);
+  }, []);
+
   // Focus auto sur l'input quand ouvert
   useEffect(() => {
     if (open && inputRef.current) {
@@ -100,17 +108,7 @@ export function SearchModal() {
     return Array.from(map.entries());
   }, [results]);
 
-  if (!open) {
-    return (
-      <button
-        onClick={() => setOpen(true)}
-        aria-label="Rechercher (Cmd+K)"
-        className="fixed bottom-6 left-6 z-[40] size-12 rounded-full bg-[var(--accent)] text-[var(--accent-foreground)] hover:bg-[var(--accent)]/90 transition-colors items-center justify-center hidden md:flex"
-      >
-        <Search className="size-5" />
-      </button>
-    );
-  }
+  if (!open) return null;
 
   return (
     <div

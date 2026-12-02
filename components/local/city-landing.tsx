@@ -1,10 +1,7 @@
-import Link from "next/link";
-import { ArrowRight, Building2, Code2, Smartphone, Search } from "lucide-react";
+import { Building2, Code2, Smartphone, Search } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { CityMap } from "@/components/local/city-map";
+import { LocalFaq, LocalHeading, LocalHero, LocalIndex, LocalList, LocalRows, SectionLabel } from "@/components/local/premium";
+import { getCities } from "@/lib/content/local";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { ServiceCta } from "@/components/services/service-cta";
 import type { CityData } from "@/lib/cities";
@@ -16,7 +13,10 @@ import type { CityWithFaq } from "@/lib/content/local";
  * content perçu par Google si les CityData diffèrent suffisamment (intro,
  * secteurs, landmarks, cityReason).
  */
-export function CityLanding({ city, beforeFaq }: { city: CityWithFaq; beforeFaq?: React.ReactNode }) {
+export async function CityLanding({ city, beforeFaq }: { city: CityWithFaq; beforeFaq?: React.ReactNode }) {
+  const others = Object.values(await getCities())
+    .filter((c) => c.slug !== city.slug)
+    .sort((a, b) => a.distanceFromRouen - b.distanceFromRouen);
   const baseUrl = "https://krealabs.fr";
   const REASONS = buildReasons(city);
   const LOCAL_SERVICES = buildServices(city);
@@ -52,7 +52,7 @@ export function CityLanding({ city, beforeFaq }: { city: CityWithFaq; beforeFaq?
       : null;
 
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp kpl">
       <BreadcrumbSchema
         items={[
           { name: "Accueil", url: baseUrl },
@@ -70,176 +70,126 @@ export function CityLanding({ city, beforeFaq }: { city: CityWithFaq; beforeFaq?
         />
       )}
 
-      {/* HERO: the town on the map of the places we serve */}
-      <section className="pt-32 pb-20 md:pt-40 md:pb-24">
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <Eyebrow dot className="mb-8">
-                {city.name} {city.postalCode} · {city.department}
-              </Eyebrow>
-              <h1 className="text-h1 md:text-display">
-                Agence web <em>{city.cityArticle}</em>, au service de la {city.region}.
-              </h1>
-              <p className="text-body-lg text-[var(--muted-foreground)] mt-8">{city.heroIntro}</p>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Button size="lg" asChild>
-                  <Link href="/contact">
-                    Parler de mon projet
-                    <ArrowRight />
-                  </Link>
-                </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <Link href="/equipe">Rencontrer l’équipe</Link>
-                </Button>
+      {/* HERO: title, one sentence, two buttons; the town's references underneath */}
+      <LocalHero
+        label={`${city.name} ${city.postalCode} · ${city.department}`}
+        title={<>Agence web {city.cityArticle}, au service de la {city.region}.</>}
+        text={city.heroIntro}
+        primary={{ label: "Parler de mon projet", href: "/contact" }}
+        secondary={{ label: "Rencontrer l’équipe", href: "/equipe" }}
+        piece="quarter"
+        after={
+          city.landmarks.length > 0 ? (
+            <div className="kp-wrap mt-[clamp(56px,7vw,112px)]">
+              <div className="flex flex-col gap-3 border-t border-[var(--border-strong)] pt-6 md:flex-row md:items-baseline md:gap-12">
+                <p className="kp-label shrink-0">Repères</p>
+                <ul className="kpl-landmarks kp-caption" aria-label={`Repères ${city.cityPossessive}`}>
+                  {city.landmarks.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
               </div>
             </div>
-            <div className="lg:col-span-6">
-              <CityMap city={city} />
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* LANDMARKS: the town's own references, scrolling by */}
-      {city.landmarks.length > 0 && (
-        <div className="city-ticker" aria-label={`Repères ${city.cityPossessive}`}>
-          <ul>
-            {[...city.landmarks, ...city.landmarks].map((l, i) => (
-              <li key={i} aria-hidden={i >= city.landmarks.length}>
-                {l}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+          ) : null
+        }
+      />
 
       {/* WHY LOCAL */}
-      <section className="section-y">
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <Eyebrow number="01" className="mb-6">Proximité</Eyebrow>
-              <h2 className="text-h1 mb-6">
-                Pourquoi une <em>agence locale</em> ?
-              </h2>
-              <p className="text-body text-[var(--muted-foreground)]">{city.cityReason}</p>
-            </div>
-            <ol className="city-reasons lg:col-span-7">
-              {REASONS.map((r, i) => (
-                <li key={r.title}>
-                  <span className="font-bold tabular-nums text-xs text-[var(--accent)]">0{i + 1}</span>
-                  <div>
-                    <h3 className="text-h4">{r.title}</h3>
-                    <p className="text-body-sm text-[var(--muted-foreground)] mt-2">{r.description}</p>
-                  </div>
+      <section className="kp-section !pt-[clamp(72px,8vw,140px)]" aria-labelledby="kpl-why-title">
+        <div className="kp-wrap">
+          <LocalHeading n="01" label="Proximité" id="kpl-why-title" title="Pourquoi une agence locale ?">
+            <p className="kp-body mt-8 max-w-[62ch]">{city.cityReason}</p>
+          </LocalHeading>
+          <LocalList items={REASONS} />
+        </div>
+      </section>
+
+      {/* SERVICES: a Bocage band */}
+      <section className="kp-bocage kl-expressif kp-section" aria-labelledby="kpl-services-title">
+        <div className="kp-wrap">
+          <LocalHeading n="02" label={`Nos services ${city.cityArticle}`} id="kpl-services-title" title="Ce que nous construisons pour vous." />
+          <LocalRows items={LOCAL_SERVICES} />
+        </div>
+      </section>
+
+      {/* SECTORS + PRACTICAL */}
+      <section className="kp-prairie kp-section" aria-labelledby="kpl-sectors-title">
+        <div className="kp-wrap kp-grid gap-y-16">
+          <div className="col-span-12 lg:col-span-7">
+            <SectionLabel n="03">Secteurs</SectionLabel>
+            <h2 id="kpl-sectors-title" className="kp-h2 mt-8">
+              Des entreprises {city.adjectivePlural} de tous secteurs.
+            </h2>
+            <ul className="mt-[clamp(40px,4vw,64px)] grid gap-x-8 border-t border-[var(--kl-encre)] sm:grid-cols-2" data-scroll data-reveal="stagger">
+              {city.topSectors.map((sector, i) => (
+                <li key={sector} className="flex items-baseline gap-4 border-b border-[var(--kl-encre)] py-4">
+                  <span aria-hidden className="kp-label kp-muted w-8 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="kp-h3 !text-[clamp(20px,1.6vw,24px)]">{sector}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
-        </Container>
-      </section>
-
-      {/* SERVICES */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <Eyebrow number="02" className="mb-6">Nos services {city.cityArticle}</Eyebrow>
-          <h2 className="text-h1 mb-12">
-            Ce que nous <em>construisons</em> pour vous.
-          </h2>
-          <ul className="city-services">
-            {LOCAL_SERVICES.map((s) => (
-              <li key={s.title}>
-                <Link href={s.href} className="city-service group">
-                  <span className="text-h3">{s.title}</span>
-                  <span className="text-body-sm text-[var(--muted-foreground)]">{s.description}</span>
-                  <ArrowRight className="size-5 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* SECTORS + PRACTICAL: tags beside a business card */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <Eyebrow number="03" className="mb-6">Secteurs</Eyebrow>
-              <h2 className="text-h2">
-                Des entreprises <em>{city.adjectivePlural}</em> de tous secteurs.
-              </h2>
-              <ul className="city-tags mt-8">
-                {city.topSectors.map((sector) => (
-                  <li key={sector}>{sector}</li>
-                ))}
-              </ul>
-            </div>
-            <aside className="city-card lg:col-span-5">
-              <p className="text-caption">En pratique</p>
-              <dl>
-                <div>
-                  <dt>Localisation</dt>
-                  <dd>
-                    {city.name} {city.postalCode} · {city.metropole}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Rendez-vous</dt>
-                  <dd>{city.distanceFromRouen === 0 ? "À Rouen, en visio ou chez vous" : `${city.cityArticle.replace(/^à /, "À ").replace(/^au /, "Au ")}, en visio ou à Rouen`}</dd>
-                </div>
-                <div>
-                  <dt>Réponse</dt>
-                  <dd>Sous 24h ouvrées</dd>
-                </div>
-              </dl>
-            </aside>
-          </div>
-        </Container>
+          <aside className="col-span-12 lg:col-span-4 lg:col-start-9" aria-labelledby="kpl-practical-title">
+            <p id="kpl-practical-title" className="kp-label">En pratique</p>
+            <dl className="mt-8 border-t border-[var(--kl-encre)]">
+              <div className="border-b border-[var(--kl-encre)] py-5">
+                <dt className="kp-label kp-muted">Localisation</dt>
+                <dd className="kp-body mt-2 font-semibold">
+                  {city.name} {city.postalCode} · {city.metropole}
+                </dd>
+              </div>
+              <div className="border-b border-[var(--kl-encre)] py-5">
+                <dt className="kp-label kp-muted">Rendez-vous</dt>
+                <dd className="kp-body mt-2 font-semibold">{city.distanceFromRouen === 0 ? "À Rouen, en visio ou chez vous" : `${city.cityArticle.replace(/^à /, "À ").replace(/^au /, "Au ")}, en visio ou à Rouen`}</dd>
+              </div>
+              <div className="border-b border-[var(--kl-encre)] py-5">
+                <dt className="kp-label kp-muted">Réponse</dt>
+                <dd className="kp-body mt-2 font-semibold">Sous 24h ouvrées</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
       </section>
 
       {beforeFaq}
 
       {/* FAQ LOCALE */}
       {faq.length > 0 && (
-        <section className="section-y border-t border-[var(--border)]">
-          <Container size="narrow">
-            <Eyebrow number="04" className="mb-6">Questions fréquentes</Eyebrow>
-            <h2 className="text-h1 mb-10">
-              Une <em>agence web {city.cityArticle}</em>, en pratique.
-            </h2>
-            <div className="border-y border-[var(--border)]">
-              {faq.map((f) => (
-                <details
-                  key={f.question}
-                  className="group border-b border-[var(--border)] last:border-b-0 py-5"
-                >
-                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-body font-medium [&::-webkit-details-marker]:hidden">
-                    {f.question}
-                    <span
-                      aria-hidden
-                      className="shrink-0 text-h4 leading-none text-[var(--accent)] transition-transform group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="text-body-sm text-[var(--muted-foreground)] mt-3 leading-relaxed">
-                    {f.answer}
-                  </p>
-                </details>
-              ))}
+        <section className="kp-section" aria-labelledby="kpl-faq-title">
+          <div className="kp-wrap">
+            <LocalHeading n="04" label="Questions fréquentes" id="kpl-faq-title" title={`Une agence web ${city.cityArticle}, en pratique.`} />
+            <div className="kp-grid">
+              <div className="col-span-12 lg:col-span-9 lg:col-start-4">
+                <LocalFaq items={faq} />
+              </div>
             </div>
-          </Container>
+          </div>
         </section>
       )}
 
+      {/* THE OTHER TOWNS WE SERVE (formerly on the map) */}
+      <section className="kp-section !pt-0" aria-labelledby="kpl-towns-label">
+        <div className="kp-wrap">
+          <div className="flex flex-col gap-3 border-t border-[var(--border-strong)] pt-6 md:flex-row md:items-baseline md:justify-between">
+            <p id="kpl-towns-label" className="kp-label">Les villes que nous accompagnons</p>
+            <p className="kp-caption kp-muted">
+              {city.geo.lat.toFixed(4)}° N · {Math.abs(city.geo.lng).toFixed(4)}° {city.geo.lng < 0 ? "O" : "E"} · {city.distanceFromRouen === 0 ? "Notre base" : `${city.distanceFromRouen} km de Rouen`}
+            </p>
+          </div>
+          <div className="mt-8">
+            <LocalIndex
+              items={others.map((c) => ({
+                href: c.path,
+                name: c.slug === "rouen" ? "Rouen · notre base" : c.name.replace("-en-Cotentin", ""),
+                meta: c.distanceFromRouen === 0 ? undefined : `${c.distanceFromRouen} km de Rouen`,
+              }))}
+            />
+          </div>
+        </div>
+      </section>
+
       <ServiceCta
-        title={
-          <>
-            Démarrons votre projet <em>local</em>.
-          </>
-        }
+        title="Démarrons votre projet local."
         description={`Vous êtes basés ${city.cityArticle} ou en ${city.region} ? Premier rendez-vous offert pour discuter de votre projet - en présentiel ou en visio, comme vous préférez.`}
         primaryLabel="Prendre rendez-vous"
       />

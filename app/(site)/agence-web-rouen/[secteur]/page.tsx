@@ -1,18 +1,17 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { SectorSitemap } from "@/components/local/sector-sitemap";
+import { LocalFaq, LocalHeading, LocalHero, LocalList, SectionLabel } from "@/components/local/premium";
 import { SectorLinks } from "@/components/local/sector-links";
 import { ServiceCta } from "@/components/services/service-cta";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { FAQSchema } from "@/components/seo/faq-schema";
 import type { SectorData } from "@/lib/sectors";
 import { getSectors } from "@/lib/content/local";
+
+import "../premium-local.css";
 
 interface PageProps {
   params: Promise<{ secteur: string }>;
@@ -55,7 +54,7 @@ export default async function AgenceWebRouenSecteurPage({
   const baseUrl = "https://krealabs.fr";
 
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp kpl">
       <BreadcrumbSchema
         items={[
           { name: "Accueil", url: baseUrl },
@@ -73,134 +72,84 @@ export default async function AgenceWebRouenSecteurPage({
         }))}
       />
 
-      {/* HERO: the site we would build for this trade */}
-      <section className="pt-32 pb-20 md:pt-40 md:pb-28">
-        <Container>
-          <Link
-            href="/agence-web-rouen"
-            className="inline-flex items-center gap-2 text-body-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors mb-10"
-          >
-            <ArrowLeft className="size-3.5" />
-            Agence web à Rouen
-          </Link>
-          <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <Eyebrow dot className="mb-8">Rouen 76000 · {data.namePlural}</Eyebrow>
-              <h1 className="text-h1 md:text-display">
-                Agence web pour <em>{data.namePlural}</em> à Rouen et en Normandie.
-              </h1>
-              <p className="text-body-lg text-[var(--muted-foreground)] mt-8">{data.intro}</p>
-              <div className="mt-10">
-                <Button size="lg" asChild>
-                  <Link href="/contact">
-                    Parler de mon projet
-                    <ArrowRight />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <SectorSitemap name={data.name} pages={data.features.map((f) => f.title)} />
-            </div>
-          </div>
-        </Container>
+      {/* HERO: title and buttons in the first screen */}
+      <LocalHero
+        back={{ label: "Agence web à Rouen", href: "/agence-web-rouen" }}
+        label={`Rouen 76000 · ${data.namePlural}`}
+        title={<>Agence web pour {data.namePlural} à Rouen et en Normandie.</>}
+        primary={{ label: "Parler de mon projet", href: "/contact" }}
+        secondary={{ label: "Voir nos réalisations", href: "/clients" }}
+        piece="square"
+      />
+
+      {/* INTRO: the long lead, set as an editorial column */}
+      <section className="pb-[clamp(72px,8vw,140px)]">
+        <div className="kp-wrap kp-grid">
+          <p className="kp-body col-span-12 max-w-[68ch] !text-[clamp(19px,1.4vw,22px)] lg:col-span-8 lg:col-start-4">{data.intro}</p>
+        </div>
       </section>
 
-      {/* CHALLENGES: cards to swipe through */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Eyebrow number="01" className="mb-6">Vos enjeux</Eyebrow>
-              <h2 className="text-h1">
-                Ce qui compte pour les <em>{data.namePlural}</em>.
-              </h2>
-            </div>
-            <p className="text-caption">Faites défiler →</p>
-          </div>
-        </Container>
-        <ol className="sector-swipe" tabIndex={0} aria-label="Enjeux du secteur">
-          {data.challenges.map((c, i) => (
-            <li key={c.title}>
-              <span className="font-bold tabular-nums text-xs text-[var(--accent)]">Enjeu 0{i + 1}</span>
-              <h3 className="text-h3 mt-4">{c.title}</h3>
-              <p className="text-body text-[var(--muted-foreground)] mt-4">{c.description}</p>
-            </li>
-          ))}
-        </ol>
+      {/* CHALLENGES: a Bocage band, numbered */}
+      <section className="kp-bocage kl-expressif kp-section" aria-labelledby="kpl-challenges-title">
+        <div className="kp-wrap">
+          <LocalHeading n="01" label="Vos enjeux" id="kpl-challenges-title" title={<>Ce qui compte pour les {data.namePlural}.</>} />
+          <LocalList items={data.challenges} />
+        </div>
       </section>
 
-      {/* FEATURES: the pages of the plan, explained */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <Eyebrow number="02" className="mb-6">Ce que nous proposons</Eyebrow>
-              <h2 className="text-h1">
-                Un site <em>pensé pour votre métier</em>.
-              </h2>
-            </div>
-            <dl className="sector-features lg:col-span-8">
-              {data.features.map((f) => (
-                <div key={f.title}>
-                  <dt className="text-h4">{f.title}</dt>
-                  <dd className="text-body-sm text-[var(--muted-foreground)]">{f.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Container>
+      {/* FEATURES: what the site would hold */}
+      <section className="kp-section" aria-labelledby="kpl-features-title">
+        <div className="kp-wrap">
+          <LocalHeading n="02" label="Ce que nous proposons" id="kpl-features-title" title="Un site pensé pour votre métier." />
+          <LocalList as="dl" items={data.features} />
+        </div>
       </section>
 
       {/* STACK: a recommendation, written as one */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container size="narrow">
-          <Eyebrow number="03" className="mb-6">Notre recommandation</Eyebrow>
-          <blockquote className="sector-quote">{data.recommendedStack}</blockquote>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/services/wordpress" className="contact-pill hover:text-[var(--foreground)]">Notre offre WordPress</Link>
-            <Link href="/services/developpement-web" className="contact-pill hover:text-[var(--foreground)]">Développement sur mesure</Link>
-            <Link href="/services/performance-seo" className="contact-pill hover:text-[var(--foreground)]">Performance &amp; SEO</Link>
+      <section className="kp-prairie kp-section" aria-labelledby="kpl-stack-label">
+        <div className="kp-wrap kp-grid gap-y-10">
+          <SectionLabel n="03" className="col-span-12 lg:col-span-3 lg:pt-3">
+            <span id="kpl-stack-label">Notre recommandation</span>
+          </SectionLabel>
+          <div className="col-span-12 lg:col-span-9">
+            <blockquote className="kpl-quote">{data.recommendedStack}</blockquote>
+            <ul className="mt-10 flex flex-col gap-x-10 gap-y-1 sm:flex-row sm:flex-wrap">
+              <li>
+                <Link href="/services/wordpress" className="kp-link kp-body">Notre offre WordPress<ArrowRight className="size-4" aria-hidden /></Link>
+              </li>
+              <li>
+                <Link href="/services/developpement-web" className="kp-link kp-body">Développement sur mesure<ArrowRight className="size-4" aria-hidden /></Link>
+              </li>
+              <li>
+                <Link href="/services/performance-seo" className="kp-link kp-body">Performance &amp; SEO<ArrowRight className="size-4" aria-hidden /></Link>
+              </li>
+            </ul>
           </div>
-        </Container>
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container size="narrow">
-          <Eyebrow number="04" className="mb-6">Questions fréquentes</Eyebrow>
-          <h2 className="text-h1 mb-10">Vos questions, {data.namePlural}.</h2>
-          <div className="border-y border-[var(--border)]">
-            {data.faq.map((q) => (
-              <details key={q.question} className="group border-b border-[var(--border)] last:border-b-0 py-5">
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-body font-medium [&::-webkit-details-marker]:hidden">
-                  {q.question}
-                  <span aria-hidden className="shrink-0 text-h4 leading-none text-[var(--accent)] transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="text-body-sm text-[var(--muted-foreground)] mt-3 leading-relaxed">{q.answer}</p>
-              </details>
-            ))}
+      <section className="kp-section" aria-labelledby="kpl-faq-title">
+        <div className="kp-wrap">
+          <LocalHeading n="04" label="Questions fréquentes" id="kpl-faq-title" title={<>Vos questions, {data.namePlural}.</>} />
+          <div className="kp-grid">
+            <div className="col-span-12 lg:col-span-9 lg:col-start-4">
+              <LocalFaq items={data.faq} />
+            </div>
           </div>
-        </Container>
+        </div>
       </section>
 
       <SectorLinks
         sectors={sectors}
         current={data.slug}
         eyebrow="Autres métiers"
-        title={
-          <>
-            Nous accompagnons aussi <em>ces activités</em> à Rouen.
-          </>
-        }
+        tone="prairie"
+        title="Nous accompagnons aussi ces activités à Rouen."
       />
 
       <ServiceCta
-        title={
-          <>
-            Démarrons votre <em>projet {data.name}</em>.
-          </>
-        }
+        title={`Démarrons votre projet ${data.name}.`}
         description={`Vous êtes ${data.name === "e-commerce" ? "porteur d'un projet e-commerce" : `gérant ${data.nameLabeled === "les e-commerces" ? "d'un e-commerce" : "d'" + data.nameLabeled.replace("les ", "")}`} à Rouen ou en Normandie ? Premier rendez-vous offert pour cadrer votre projet - en présentiel ou en visio.`}
         primaryLabel="Prendre rendez-vous"
       />

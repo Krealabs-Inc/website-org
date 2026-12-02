@@ -1,19 +1,24 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { rich } from "@/components/ui/rich";
 import { SectorLinks } from "@/components/local/sector-links";
-import { ProjectSelection } from "@/components/projects/project-selection";
-import { ServiceFAQ } from "@/components/services/service-faq";
+import { LocalFaq, LocalHeading, LocalHero, LocalIndex, LocalRows } from "@/components/local/premium";
+import { DeviceStage } from "@/components/home/premium/device-stage";
+import { FAQSchema } from "@/components/seo/faq-schema";
+import { getProjects } from "@/lib/content/projects";
 import { PageCta } from "@/components/services/page-cta";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { getCities, getSectors } from "@/lib/content/local";
 import { getPageTexts } from "@/lib/content/pages";
 import { NORMANDY } from "@/lib/page-texts/normandy";
+
+import "../agence-web-rouen/premium-local.css";
+
+/** Projects shown (same selection as before, in the projects list order); all three have real captures in public/projects. */
+const WORK = ["traversia", "pas-de-serie", "main-verte"];
 
 const BASE = "https://krealabs.fr";
 const URL = `${BASE}/agence-web-normandie`;
@@ -32,7 +37,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AgenceWebNormandiePage() {
-  const [t, cities, sectors] = await Promise.all([getPageTexts(NORMANDY), getCities(), getSectors()]);
+  const [t, cities, sectors, projects] = await Promise.all([getPageTexts(NORMANDY), getCities(), getSectors(), getProjects()]);
+  const work = projects.filter((p) => WORK.includes(p.slug));
   const list = Object.values(cities).sort((a, b) => a.distanceFromRouen - b.distanceFromRouen);
 
   const serviceSchema = {
@@ -50,84 +56,99 @@ export default async function AgenceWebNormandiePage() {
   };
 
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp kpl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <BreadcrumbSchema items={[{ name: "Accueil", url: BASE }, { name: "Agence web Normandie", url: URL }]} />
 
       {/* HERO */}
-      <section className="pt-32 pb-20 md:pt-40 md:pb-24">
-        <Container>
-          <div className="max-w-4xl">
-            <Eyebrow number="01" dot className="mb-8">{t.heroEyebrow}</Eyebrow>
-            <h1 className="text-display">{rich(t.heroTitle)}</h1>
-            <p className="text-body-lg text-[var(--muted-foreground)] mt-8 max-w-2xl">{t.heroText}</p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Button size="lg" asChild>
-                <Link href="/contact">
-                  {t.ctaPrimary}
-                  <ArrowRight />
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/clients">Voir nos réalisations</Link>
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <LocalHero
+        label={<>01 — {t.heroEyebrow}</>}
+        title={rich(t.heroTitle)}
+        text={t.heroText}
+        primary={{ label: t.ctaPrimary, href: "/contact" }}
+        secondary={{ label: "Voir nos réalisations", href: "/clients" }}
+        piece="disc"
+      />
 
       {/* CITIES: one door per town page */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="mb-12 max-w-3xl">
-            <Eyebrow number="02" className="mb-6">{t.citiesEyebrow}</Eyebrow>
-            <h2 className="text-h1">{rich(t.citiesTitle)}</h2>
-            <p className="text-body text-[var(--muted-foreground)] mt-6">{t.citiesText}</p>
+      <section className="kp-prairie kp-section" aria-labelledby="kpl-cities-title">
+        <div className="kp-wrap">
+          <LocalHeading n="02" label={t.citiesEyebrow} id="kpl-cities-title" title={rich(t.citiesTitle)}>
+            <p className="kp-body mt-8 max-w-[62ch]">{t.citiesText}</p>
+          </LocalHeading>
+          <LocalIndex
+            items={list.map((c) => ({
+              href: c.path,
+              name: `Agence web ${c.cityArticle}`,
+              meta: `${c.department} · ${c.distanceFromRouen === 0 ? "notre base" : `${c.distanceFromRouen} km de Rouen`}`,
+            }))}
+          />
+        </div>
+      </section>
+
+      {/* SERVICES: a Bocage band */}
+      <section className="kp-bocage kl-expressif kp-section" aria-labelledby="kpl-services-title">
+        <div className="kp-wrap">
+          <LocalHeading n="03" label={t.servicesEyebrow} id="kpl-services-title" title={rich(t.servicesTitle)} />
+          <LocalRows items={t.services} />
+        </div>
+      </section>
+
+      <SectorLinks sectors={sectors} title="Un site pensé pour votre métier." />
+
+      {/* WORK: real captures of the sites */}
+      <section id="realisations" className="kp-section !pt-0" aria-labelledby="kpl-work-title">
+        <div className="kp-wrap">
+          <div className="kp-grid mb-[clamp(48px,6vw,96px)] items-end gap-y-6 border-t border-[var(--kl-encre)] pt-[clamp(72px,8vw,140px)]" data-scroll data-reveal="up">
+            <p className="kp-label col-span-12 lg:col-span-3 lg:self-start lg:pt-4">{t.projectsEyebrow}</p>
+            <div className="col-span-12 lg:col-span-9">
+              <h2 id="kpl-work-title" className="kp-h2">
+                {rich(t.projectsTitle)}
+              </h2>
+            </div>
           </div>
-          <ul className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((c) => (
-              <li key={c.slug} className="bg-[var(--background)]">
-                <Link href={c.path} className="group flex h-full items-start justify-between gap-4 p-6 transition-colors hover:bg-[var(--surface)]">
-                  <span>
-                    <span className="block text-h4">Agence web {c.cityArticle}</span>
-                    <span className="mt-1 block text-body-sm text-[var(--muted-foreground)] tabular-nums">
-                      {c.department} · {c.distanceFromRouen === 0 ? "notre base" : `${c.distanceFromRouen} km de Rouen`}
-                    </span>
-                  </span>
-                  <ArrowUpRight className="size-5 shrink-0 text-[var(--accent)]" aria-hidden />
+          <ul className="kp-grid gap-y-16">
+            {work.map((p, i) => (
+              <li key={p.slug} className={i === 0 ? "col-span-12" : "col-span-12 md:col-span-6"}>
+                <Link href={`/clients#${p.slug}`} className="kp-case group block">
+                  <DeviceStage
+                    slug={p.slug}
+                    name={p.name}
+                    className={`kp-plain ${i === 0 ? "" : "!aspect-[16/11]"}`}
+                    sizes={i === 0 ? "(min-width: 1024px) 85vw, 90vw" : "(min-width: 768px) 45vw, 90vw"}
+                  />
+                  <div className="mt-6 grid gap-3 lg:grid-cols-12 lg:gap-x-8">
+                    <p className="kp-label lg:col-span-12">
+                      {String(i + 1).padStart(2, "0")} · {p.sector} · {p.format}
+                    </p>
+                    <h3 className={i === 0 ? "kp-h2 !text-[clamp(36px,3.6vw,60px)] lg:col-span-5" : "kp-h3 lg:col-span-12"}>{p.name}</h3>
+                    <p className={`kp-body ${i === 0 ? "lg:col-span-6 lg:col-start-7" : "lg:col-span-12"}`}>{p.summary}</p>
+                  </div>
                 </Link>
               </li>
             ))}
           </ul>
-        </Container>
+          <Button size="lg" variant="outline" className="mt-[clamp(56px,6vw,96px)]" asChild>
+            <Link href="/clients">
+              Voir toutes les réalisations
+              <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </div>
       </section>
 
-      {/* SERVICES */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="mb-12 max-w-3xl">
-            <Eyebrow number="03" className="mb-6">{t.servicesEyebrow}</Eyebrow>
-            <h2 className="text-h1">{rich(t.servicesTitle)}</h2>
+      {/* FAQ (the FAQPage schema is emitted here, as ServiceFAQ did) */}
+      <FAQSchema items={t.faq} />
+      <section className="kp-prairie kp-section" aria-labelledby="kpl-faq-title">
+        <div className="kp-wrap">
+          <LocalHeading n="04" label="Questions fréquentes" id="kpl-faq-title" title={rich(t.faqTitle)} />
+          <div className="kp-grid">
+            <div className="col-span-12 lg:col-span-9 lg:col-start-4">
+              <LocalFaq items={t.faq} />
+            </div>
           </div>
-          <ul className="border-t border-[var(--border-strong)]">
-            {t.services.map((s) => (
-              <li key={s.href} className="border-b border-[var(--border)]">
-                <Link href={s.href} className="group grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:items-baseline">
-                  <span className="text-h3 md:col-span-5 group-hover:underline decoration-[var(--kl-colza)] underline-offset-8">{s.title}</span>
-                  <span className="text-body-sm text-[var(--muted-foreground)] md:col-span-6">{s.description}</span>
-                  <ArrowRight className="hidden size-5 justify-self-end text-[var(--accent)] md:block md:col-span-1" aria-hidden />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
+        </div>
       </section>
-
-      <SectorLinks sectors={sectors} title={<>Un site pensé pour <em>votre métier</em>.</>} />
-
-      <ProjectSelection slugs={["traversia", "pas-de-serie", "main-verte"]} eyebrow={t.projectsEyebrow} title={rich(t.projectsTitle)} />
-
-      <ServiceFAQ title={rich(t.faqTitle)} items={t.faq} />
 
       <PageCta t={t} />
     </main>

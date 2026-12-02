@@ -25,6 +25,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  // Code blocks only: not worth a preload on every page.
+  preload: false,
 });
 
 /** Font CSS variables, applied on <html> by every root layout. */

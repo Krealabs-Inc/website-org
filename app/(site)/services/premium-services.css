@@ -1,0 +1,120 @@
+/* ===================================================================
+   SERVICES & TECHNOLOGIES — premium (2026-12)
+   Inner pages in the home page's language (kp-* classes, globals.css).
+   Everything is scoped under .kps: global stylesheets stay loaded
+   between routes, so nothing here may leak to other pages.
+   =================================================================== */
+
+/* Inner pages: no accented word. Emphasis in a title keeps its weight. */
+.kps h1 em, .kps h2 em, .kps h3 em { font-weight: inherit; color: inherit; }
+
+/* Hero title of the inner pages: scales with the screen height too, so the
+   sentence and both buttons stay in the first screen. */
+.kps-hero-title { font-size: clamp(44px, min(6.6vw, 11svh), 104px); line-height: 0.95; color: var(--kl-bocage); }
+
+/* ---------- Editorial numbered list ---------- */
+.kps-list { border-top: 1px solid var(--kl-encre); }
+.kps-list > li { padding-block: clamp(28px, 3vw, 48px); border-bottom: 1px solid var(--kl-encre); row-gap: 12px; }
+.kps-list--compact > li { padding-block: clamp(18px, 1.8vw, 28px); }
+.kp-bocage .kps-list, .kp-bocage .kps-list > li { border-color: rgba(247, 246, 242, 0.3); }
+
+/* Large linked rows (services index, technologies): the home's service lines. */
+.kps-rows { border-top: 1px solid var(--kl-encre); }
+.kps-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 16px;
+  padding-block: clamp(24px, 2.8vw, 44px);
+  border-bottom: 1px solid var(--kl-encre);
+}
+.kps-row-name {
+  display: block;
+  font-size: clamp(32px, 4.4vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  transition: transform 400ms var(--kl-ease-out);
+}
+.kps-row > svg { margin-top: 0.4em; transition: transform 400ms var(--kl-ease-out); }
+.kps-row:hover .kps-row-name, .kps-row:focus-visible .kps-row-name { transform: translateX(12px); }
+.kps-row:hover > svg, .kps-row:focus-visible > svg { transform: rotate(-45deg); }
+.kps-rows:hover .kps-row:not(:hover) .kps-row-name { color: var(--kl-gris); }
+@media (min-width: 1024px) {
+  .kps-row { grid-template-columns: 3.5rem minmax(0, 7fr) minmax(0, 5fr) auto; column-gap: clamp(16px, 2vw, 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kps-row-name, .kps-row > svg { transition: none; }
+}
+
+/* Columns with a rule on top (method steps, commitments, sectors). */
+.kps-cols > li { border-top: 1px solid var(--kl-encre); padding-top: 24px; }
+.kp-bocage .kps-cols > li { border-color: rgba(247, 246, 242, 0.3); }
+
+/* ---------- Demos: flat frames, sharp corners, no soft shadows ---------- */
+.kps .wp-editor, .kps .wp-pane, .kps .dash-window, .kps .serp, .kps .race-lane, .kps .ba, .kps .demo-window {
+  border: 1px solid var(--kl-encre);
+  border-radius: 0;
+  background: var(--kl-ivoire);
+  box-shadow: none;
+}
+.kps .wp-editor-publish, .kps .wp-button, .kps .wp-site-badge, .kps .dash-chip, .kps .ph-pill, .kps .ph-store-cta,
+.kps .serp-search, .kps .ba-label, .kps .ba-button, .kps .report-metric {
+  border-radius: 2px;
+}
+.kps .wp-site-photo.has-photo { background: var(--kl-bocage); }
+.kps .serp-row.is-first { box-shadow: inset 0 0 0 1px var(--accent); }
+.kps .ba-knob { box-shadow: none; }
+.kps .ph-lock { background: var(--kl-bocage); }
+.kps .ph-notif { backdrop-filter: none; background: rgba(247, 246, 242, 0.14); }
+.kps .ph-device { box-shadow: none; }
+.kps .wp-admin-menu { background: var(--kl-encre); color: #C9CEC7; }
+
+/* Live editing demo (WordPress): step buttons. */
+.kps-steps-nav button {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 4px 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 16px 0;
+  border-top: 1px solid currentColor;
+  text-align: left;
+  transition: color 200ms ease;
+}
+.kps-steps-nav li:last-child button { border-bottom: 1px solid currentColor; }
+.kps-steps-nav button[aria-pressed="false"] { color: #434B45; }
+.kps-steps-nav button:focus-visible { outline: 3px solid var(--kl-bocage); outline-offset: 2px; }
+
+/* Mobile demo: features as selectable lines beside the phone. */
+.kps-phone-list button {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 6px 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 18px 0;
+  border-top: 1px solid var(--kl-encre);
+  text-align: left;
+}
+.kps-phone-list li:last-child button { border-bottom: 1px solid var(--kl-encre); }
+.kps-phone-list button[aria-pressed="false"] .kps-phone-name { color: #434B45; }
+.kps-phone-list button:focus-visible { outline: 3px solid var(--kl-bocage); outline-offset: 2px; }
+.kps-phone-name { font-size: clamp(22px, 2vw, 30px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; transition: color 200ms ease; }
+
+/* Technologies map: flat, square nodes. */
+.kps .tmap-node { border-radius: 2px; border-color: var(--kl-encre); background: var(--kl-ivoire); box-shadow: none; }
+.kps .tmap-edge line { stroke: rgba(17, 20, 18, 0.35); }
+.kps .tmap-edge text { fill: #434B45; }
+
+/* Design comparison: the finished mock drawn flat (no gradients, no soft shadows). */
+.kps .is-final .ba-image { background: #7fa784; }
+.kps .is-final .ba-card { box-shadow: none; border: 1px solid #e6ddd2; }
+.kps .is-final .ba-card:nth-child(1) .ba-card-img { background: #e9a3b2; }
+.kps .is-final .ba-card:nth-child(2) .ba-card-img { background: #f3c77a; }
+.kps .is-final .ba-card:nth-child(3) .ba-card-img { background: #a7c4a0; }
+
+/* Technology demos: flat, square, readable captions. */
+.kps .demo-caption { font-size: 15px; line-height: 1.5; color: var(--kl-gris); }
+.kps .dr-node .dr-node-base { fill: var(--kl-ivoire); stroke: none; animation: none; }
+.kps .drn-phone { border-radius: 18px; }

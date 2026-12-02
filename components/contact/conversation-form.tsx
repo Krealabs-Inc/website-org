@@ -188,11 +188,11 @@ export function ConversationForm() {
         <span className="chat-done-icon">
           <Check className="size-6" />
         </span>
-        <p className="text-h2 mt-6">Merci {sentName}, c’est envoyé.</p>
-        <p className="text-body-lg text-[var(--muted-foreground)] mt-4 max-w-md">
+        <p className="kp-h2 mt-8">Merci {sentName}, c’est envoyé.</p>
+        <p className="kp-body mt-6 max-w-[48ch]">
           Vous recevez un premier retour sous 24h ouvrées, à l’adresse que vous nous avez donnée.
         </p>
-        <Button variant="outline" className="mt-8" onClick={() => setStatus("idle")}>
+        <Button variant="outline" size="lg" className="mt-10" onClick={() => setStatus("idle")}>
           Envoyer une autre demande
         </Button>
       </div>
@@ -212,7 +212,7 @@ export function ConversationForm() {
           <div className="chat-a">
             <span>{answer(id, d)}</span>
             <button type="button" className="chat-edit" onClick={() => setAt(i)} aria-label={`Modifier : ${question(id, d)}`}>
-              <Pencil className="size-3.5" />
+              <Pencil className="size-4" />
             </button>
           </div>
         </div>
@@ -229,7 +229,7 @@ export function ConversationForm() {
                 key={t.id}
                 type="button"
                 data-choice
-                className={cn("chat-choice", d.requestType === t.id && "is-selected")}
+                className={cn("chat-choice ki-choice", d.requestType === t.id && "is-selected")}
                 onClick={() => choose("requestType", t.id)}
               >
                 {t.label}
@@ -245,7 +245,7 @@ export function ConversationForm() {
                 key={p.label}
                 type="button"
                 data-choice
-                className={cn("chat-choice", p.id !== "" && d.pricingOption === p.id && "is-selected")}
+                className={cn("chat-choice ki-choice", p.id !== "" && d.pricingOption === p.id && "is-selected")}
                 onClick={() => choose("pricingOption", p.id)}
               >
                 {p.label}
@@ -257,11 +257,11 @@ export function ConversationForm() {
         {step === "message" && (
           <div className="chat-fields">
             {d.requestType === "devis" && (
-              <p className="text-body-sm text-[var(--muted-foreground)]">
+              <p className="ki-help">
                 Le contexte, ce que vous voulez obtenir, ce que le projet doit faire, vos contraintes (délai, budget même approximatif). Pas besoin de tout savoir : partagez ce que vous avez.
               </p>
             )}
-            <label className="sr-only" htmlFor="c-message">Votre message</label>
+            <label className="ki-field-label" htmlFor="c-message">Votre message</label>
             <Textarea
               id="c-message"
               required
@@ -270,32 +270,34 @@ export function ConversationForm() {
               value={d.message}
               onChange={(e) => update("message", e.target.value)}
               placeholder="Quelques lignes suffisent…"
+              className="ki-input"
             />
           </div>
         )}
 
         {step === "name" && (
           <div className="chat-fields md:grid-cols-2">
-            <label className="chat-label">
+            <label className="ki-field-label">
               Nom complet
-              <Input required autoComplete="name" value={d.name} onChange={(e) => update("name", e.target.value)} placeholder="Jean Dupont" />
+              <Input className="ki-input" required autoComplete="name" value={d.name} onChange={(e) => update("name", e.target.value)} placeholder="Jean Dupont" />
             </label>
-            <label className="chat-label">
-              Entreprise <span className="text-[var(--subtle-foreground)]">(optionnel)</span>
-              <Input autoComplete="organization" value={d.company} onChange={(e) => update("company", e.target.value)} placeholder="Acme SAS" />
+            <label className="ki-field-label">
+              <span>Entreprise <span className="ki-optional">(optionnel)</span></span>
+              <Input className="ki-input" autoComplete="organization" value={d.company} onChange={(e) => update("company", e.target.value)} placeholder="Acme SAS" />
             </label>
           </div>
         )}
 
         {step === "reach" && (
           <div className="chat-fields md:grid-cols-2">
-            <label className="chat-label">
+            <label className="ki-field-label">
               Email
-              <Input required type="email" autoComplete="email" value={d.email} onChange={(e) => update("email", e.target.value)} placeholder="jean@entreprise.fr" />
+              <Input className="ki-input" required type="email" autoComplete="email" value={d.email} onChange={(e) => update("email", e.target.value)} placeholder="jean@entreprise.fr" />
             </label>
-            <label className="chat-label">
-              Téléphone {d.callbackRequested !== "yes" && <span className="text-[var(--subtle-foreground)]">(optionnel)</span>}
+            <label className="ki-field-label">
+              <span>Téléphone {d.callbackRequested !== "yes" && <span className="ki-optional">(optionnel)</span>}</span>
               <Input
+                className="ki-input"
                 type="tel"
                 autoComplete="tel"
                 required={d.callbackRequested === "yes"}
@@ -304,27 +306,26 @@ export function ConversationForm() {
                 placeholder="06 12 34 56 78"
               />
             </label>
-            <label className="flex w-fit cursor-pointer items-center gap-2.5 text-body-sm md:col-span-2">
+            <label className="ki-check md:col-span-2">
               <input
                 type="checkbox"
-                className="size-4 accent-[var(--accent)]"
                 checked={d.callbackRequested === "yes"}
                 onChange={(e) => update("callbackRequested", e.target.checked ? "yes" : "")}
               />
               Je préfère être rappelé(e)
-              {d.callbackRequested === "yes" && <span className="text-[var(--muted-foreground)]">· sous 1h ouvrée, lun–ven 9h–18h</span>}
+              {d.callbackRequested === "yes" && <span className="kp-muted">· sous 1h ouvrée, lun–ven 9h–18h</span>}
             </label>
           </div>
         )}
 
         {step === "send" && (
-          <p className="text-body text-[var(--muted-foreground)]">
+          <p className="kp-body max-w-[56ch]">
             Relisez vos réponses ci-dessus si besoin. Vous recevez un premier retour sous 24h ouvrées.
           </p>
         )}
 
         {step !== "type" && step !== "project" && (
-          <div className="mt-6 flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button type="submit" size="lg" disabled={status === "loading"}>
               {step === "send"
                 ? status === "loading"
@@ -338,7 +339,7 @@ export function ConversationForm() {
               {status !== "loading" && <ArrowRight />}
             </Button>
             {step === "send" && (
-              <p className="text-caption">En envoyant, vous acceptez d’être contacté par Krealabs.</p>
+              <p className="kp-caption kp-muted">En envoyant, vous acceptez d’être contacté par Krealabs.</p>
             )}
           </div>
         )}

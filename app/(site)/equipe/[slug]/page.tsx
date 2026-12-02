@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
-import { Container } from "@/components/ui/container";
+import { TeamPortraits } from "@/components/team/team-portraits";
 import { ServiceCta } from "@/components/services/service-cta";
 import { PersonSchema } from "@/components/seo/person-schema";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
@@ -72,7 +72,7 @@ export default async function AuthorPage({ params }: PageProps) {
   const index = team.findIndex((m) => m.slug === slug);
 
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp">
       <PersonSchema
         persons={[
           {
@@ -94,128 +94,124 @@ export default async function AuthorPage({ params }: PageProps) {
         ]}
       />
 
-      {/* PORTRAIT: an interview-style spread */}
-      <section className="pt-28 md:pt-32">
-        <Container>
-          <Link
-            href="/equipe"
-            className="inline-flex items-center gap-2 text-body-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-8 transition-colors"
-          >
-            <ArrowLeft className="size-4" />
+      {/* PORTRAIT: an editorial profile, the portrait beside the words */}
+      <section className="pt-28 pb-[var(--kl-section)] md:pt-32" aria-labelledby="profile-name">
+        <div className="kp-wrap">
+          <Link href="/equipe" className="kp-link kp-caption mb-10">
+            <ArrowLeft className="size-4" aria-hidden />
             L’équipe
           </Link>
-          <div className="profile-head">
-            <h1 className="profile-name">{member.name}</h1>
-            <p className="profile-role">
-              {member.role}
-              <span>
+          <div className="kp-grid items-end gap-y-8 kp-rise">
+            <p className="kp-label col-span-12">
+              <span className="shrink-0 whitespace-nowrap">
                 {String(index + 1).padStart(2, "0")} / {String(team.length).padStart(2, "0")}
               </span>
+              <span aria-hidden className="shrink-0">—</span>
+              <span>{member.role}</span>
             </p>
+            <h1 id="profile-name" className="kp-h1 col-span-12">{member.name}</h1>
           </div>
-          <div className="profile-spread">
-            <div className="profile-photo">
-              {member.photo ? (
-                <Image src={member.photo} alt={`Portrait de ${member.name}`} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
-              ) : (
-                <span className="team-portrait-initials">{member.initials}</span>
-              )}
+          <div className="kp-grid mt-[clamp(48px,6vw,96px)] items-start gap-y-12">
+            <div className="col-span-12 md:col-span-6 lg:col-span-5">
+              <div className="kp-portrait">
+                {member.photo ? (
+                  <Image src={member.photo} alt={`Portrait de ${member.name}`} fill priority sizes="(min-width: 1024px) 38vw, (min-width: 768px) 48vw, 90vw" />
+                ) : (
+                  <span className="absolute inset-0 grid place-items-center text-[clamp(56px,8vw,120px)] font-extrabold text-[var(--kl-ivoire)]">{member.initials}</span>
+                )}
+              </div>
             </div>
-            <div>
-              <blockquote className="profile-quote">« {member.loves} »</blockquote>
-              <p className="profile-bio">{member.longBio}</p>
-              <p className="mt-6 text-caption">
+            <div className="col-span-12 md:col-span-6 lg:col-span-6 lg:col-start-7">
+              <blockquote className="text-[clamp(30px,3.4vw,54px)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance">« {member.loves} »</blockquote>
+              <p className="kp-body mt-10">{member.longBio}</p>
+              <p className="kp-caption kp-muted mt-8">
                 {member.location} · {member.yearsExperience} ans d’expérience
               </p>
               {sameAs.length > 0 && (
-                <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-                  {member.github && <a href={member.github} target="_blank" rel="noopener noreferrer" className="profile-link">GitHub ↗<span className="sr-only"> (nouvel onglet)</span></a>}
-                  {member.linkedin && <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="profile-link">LinkedIn ↗<span className="sr-only"> (nouvel onglet)</span></a>}
-                  {member.website && <a href={member.website} target="_blank" rel="noopener noreferrer" className="profile-link">Site personnel ↗<span className="sr-only"> (nouvel onglet)</span></a>}
+                <p className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
+                  {member.github && <a href={member.github} target="_blank" rel="noopener noreferrer" className="kp-link">GitHub<ArrowUpRight className="size-4" aria-hidden /><span className="sr-only"> (nouvel onglet)</span></a>}
+                  {member.linkedin && <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="kp-link">LinkedIn<ArrowUpRight className="size-4" aria-hidden /><span className="sr-only"> (nouvel onglet)</span></a>}
+                  {member.website && <a href={member.website} target="_blank" rel="noopener noreferrer" className="kp-link">Site personnel<ArrowUpRight className="size-4" aria-hidden /><span className="sr-only"> (nouvel onglet)</span></a>}
                 </p>
               )}
             </div>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* SPEC SHEET */}
-      <section className="section-y">
-        <Container>
-          <dl className="profile-sheet">
-            <div>
-              <dt>Spécialités</dt>
-              <dd>{member.specialties.join(" · ")}</dd>
-            </div>
-            <div>
-              <dt>Au quotidien</dt>
-              <dd>{member.stack.join(" · ")}</dd>
-            </div>
-            <div>
-              <dt>Sujets</dt>
-              <dd>{member.knowsAbout.join(" · ")}</dd>
-            </div>
+      {/* SPEC SHEET: on a Prairie band */}
+      <section className="kp-prairie kp-section !py-[clamp(88px,9vw,160px)]" aria-label={`Spécialités de ${member.name.split(" ")[0]}`}>
+        <div className="kp-wrap">
+          <dl className="kp-grid gap-y-12" data-scroll data-reveal="stagger">
+            {[
+              ["Spécialités", member.specialties],
+              ["Au quotidien", member.stack],
+              ["Sujets", member.knowsAbout],
+            ].map(([label, list], i) => (
+              <div key={label as string} className="col-span-12 border-t border-[var(--kl-encre)] pt-5 md:col-span-4">
+                <dt className="kp-label">
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden>—</span>
+                  <span>{label as string}</span>
+                </dt>
+                <dd className="mt-6">
+                  <ul className="space-y-2">
+                    {(list as string[]).map((item) => (
+                      <li key={item} className="kp-body font-semibold">{item}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
           </dl>
-        </Container>
+        </div>
       </section>
 
       {/* SIGNED ARTICLES */}
       {authoredPosts.length > 0 && (
-        <section className="section-y border-t border-[var(--border)]">
-          <Container>
-            <p className="text-caption mb-4">
+        <section className="kp-section" aria-labelledby="profile-posts-title">
+          <div className="kp-wrap">
+            <h2 id="profile-posts-title" className="kp-label">
               {authoredPosts.length} article{authoredPosts.length > 1 ? "s" : ""} signé{authoredPosts.length > 1 ? "s" : ""} sur le blog
-            </p>
-            <ol className="journal-index">
-              {authoredPosts.slice(0, 9).map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className="journal-row group">
-                    <span className="journal-meta">{post.date}</span>
-                    <span className="journal-cat">{post.category}</span>
-                    <span>
-                      <span className="journal-row-title">{post.title}</span>
+            </h2>
+            <ol className="mt-8 border-t border-[var(--kl-encre)]">
+              {authoredPosts.slice(0, 9).map((post, i) => (
+                <li key={post.slug} className="border-b border-[var(--kl-encre)]/25">
+                  <Link href={`/blog/${post.slug}`} className="group kp-grid min-h-[44px] items-baseline gap-y-2 py-6">
+                    <span className="kp-label col-span-2 tabular-nums md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="col-span-10 text-[clamp(22px,2vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em] transition-transform duration-500 ease-[var(--kl-ease-out)] group-hover:translate-x-2 md:col-span-7">{post.title}</span>
+                    <span className="kp-caption kp-muted col-span-10 col-start-3 md:col-span-4 md:col-start-auto md:text-right">
+                      {post.category} · {post.date} · {post.readTime}
                     </span>
-                    <span className="journal-meta text-right">{post.readTime}</span>
                   </Link>
                 </li>
               ))}
             </ol>
             {authoredPosts.length > 9 && (
-              <Link href="/blog" className="profile-link mt-6 inline-block">Tous les articles →</Link>
+              <Link href="/blog" className="kp-link mt-6">
+                Tous les articles
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
             )}
-          </Container>
+          </div>
         </section>
       )}
 
       {/* THE OTHER PARTNERS */}
       {otherMembers.length > 0 && (
-        <section className="section-y border-t border-[var(--border)]">
-          <Container>
-            <p className="text-caption mb-6">{otherMembers.length > 1 ? "Les autres associés" : "L’autre associé"}</p>
-            <ul className="profile-others">
-              {otherMembers.map((other) => (
-                <li key={other.slug}>
-                  <Link href={`/equipe/${other.slug}`} className="profile-other group">
-                    <span className="profile-other-photo">
-                      {other.photo ? (
-                        <Image src={other.photo} alt="" fill sizes="(max-width: 768px) 50vw, 20vw" className="object-cover" />
-                      ) : (
-                        <span className="team-portrait-initials">{other.initials}</span>
-                      )}
-                    </span>
-                    <span className="text-h4 mt-4 block">{other.name}</span>
-                    <span className="text-body-sm text-[var(--muted-foreground)]">{other.role}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
+        <section className={`kp-section ${authoredPosts.length > 0 ? "border-t border-[var(--kl-encre)]/15" : ""}`} aria-labelledby="profile-others-title">
+          <div className="kp-wrap">
+            <h2 id="profile-others-title" className="kp-h2 mb-[clamp(40px,5vw,80px)]">
+              {otherMembers.length > 1 ? "Les autres associés" : "L’autre associé"}
+            </h2>
+            <TeamPortraits members={otherMembers} compact headingLevel="h3" />
+          </div>
         </section>
       )}
 
       <ServiceCta
         eyebrow="La prochaine rencontre"
-        title={<>Parlons de <em>votre projet</em>.</>}
+        title="Parlons de votre projet."
         description={`Premier échange offert, en visio ou à Rouen, avec ${member.name.split(" ")[0]} et le reste de l’équipe.`}
         primaryLabel="Parler de mon projet"
         secondaryLabel={null}

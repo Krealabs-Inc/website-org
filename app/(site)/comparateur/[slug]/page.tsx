@@ -1,11 +1,9 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { ServiceCta } from "@/components/services/service-cta";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { FAQSchema } from "@/components/seo/faq-schema";
@@ -14,6 +12,7 @@ import {
   COMPARATOR_SLUGS,
   type ComparatorData,
 } from "@/lib/comparators";
+import { NumberedFaq, SectionHead, SectionLabel } from "../../legal/_components/inner";
 
 const BASE_URL = "https://krealabs.fr";
 
@@ -55,8 +54,10 @@ export default async function ComparatorPage({ params }: PageProps) {
     tie: data.criteria.filter((c) => !c.winner || c.winner === "tie").length,
   };
 
+  const nameOf = (w?: string) => (w === "a" ? data.a.name : w === "b" ? data.b.name : null);
+
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp">
       <BreadcrumbSchema
         items={[
           { name: "Accueil", url: BASE_URL },
@@ -66,106 +67,108 @@ export default async function ComparatorPage({ params }: PageProps) {
       />
       <FAQSchema items={data.faq} />
 
-      {/* HERO: split screen, the two tools face to face */}
-      <section className="pt-28 md:pt-32">
-        <Container>
-          <Link
-            href="/comparateur"
-            className="inline-flex items-center gap-2 text-body-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-8 transition-colors"
-          >
-            <ArrowLeft className="size-4" />
+      {/* HERO: the two tools face to face, the score in very large type */}
+      <section className="ki-hero">
+        <div className="kp-wrap">
+          <Link href="/comparateur" className="ki-back">
+            <ArrowLeft className="size-4" aria-hidden />
             Tous les comparatifs
           </Link>
-        </Container>
-        <div className="vs-split">
-          <div className="vs-side is-a">
-            <p className="text-caption">A</p>
-            <h1 className="vs-name">
-              {data.a.name}
-              <span className="sr-only"> ou {data.b.name} : le comparatif</span>
+          <div className="kp-rise mt-10">
+            <SectionLabel n="01">Comparatif</SectionLabel>
+            <h1 className="kp-h1 ki-title mt-8">
+              {data.a.name} <span className="kp-muted" aria-hidden>vs</span>
+              <span className="sr-only">ou</span> {data.b.name}
+              <span className="sr-only"> : le comparatif</span>
             </h1>
-            <p className="text-body text-[var(--muted-foreground)] mt-3">{data.a.tagline}</p>
-            <p className="vs-score">{score.a}</p>
           </div>
-          <span className="vs-seam" aria-hidden>vs</span>
-          <div className="vs-side is-b">
-            <p className="text-caption">B</p>
-            <p className="vs-name" aria-hidden>{data.b.name}</p>
-            <p className="text-body text-[var(--muted-foreground)] mt-3">{data.b.tagline}</p>
-            <p className="vs-score">{score.b}</p>
+
+          <div className="kp-grid mt-[clamp(56px,6vw,104px)] gap-y-10">
+            {[
+              { side: data.a, score: score.a, key: "a" },
+              { side: data.b, score: score.b, key: "b" },
+            ].map((x) => (
+              <div key={x.key} className="ki-rule col-span-12 pt-6 md:col-span-6">
+                <p className="kp-label">{x.side.name}</p>
+                <p className="ki-score mt-8 text-[var(--kl-bocage)]">{x.score}</p>
+                <p className="kp-body mt-6 max-w-[44ch]">{x.side.tagline}</p>
+              </div>
+            ))}
           </div>
-        </div>
-        <Container size="narrow">
-          <p className="text-caption text-center mt-4">
+          <p className="kp-caption kp-muted mt-8">
             Critères gagnés sur {data.criteria.length}
             {score.tie > 0 ? ` · ${score.tie} à égalité` : ""}
           </p>
-          <p className="text-body-lg text-[var(--muted-foreground)] mt-10 text-center">{data.intro}</p>
-        </Container>
+          <div className="kp-grid mt-[clamp(48px,5vw,88px)]">
+            <p className="kp-body col-span-12 lg:col-span-8 lg:col-start-5">{data.intro}</p>
+          </div>
+        </div>
       </section>
 
-      {/* DUELS: one row per criterion, the marker leans toward the winner */}
-      <section className="section-y">
-        <Container>
-          <Eyebrow number="01" className="mb-6">Critère par critère</Eyebrow>
-          <h2 className="text-h1 mb-12">
-            {data.criteria.length} <em>duels</em>.
-          </h2>
-          <ol className="duels">
+      {/* DUELS: one row per criterion */}
+      <section className="kp-section !pt-[clamp(64px,7vw,120px)]" aria-labelledby="duels-title">
+        <div className="kp-wrap">
+          <SectionHead n="02" label="Critère par critère" id="duels-title" title={`${data.criteria.length} duels.`} />
+          <div className="mt-[clamp(48px,5vw,88px)] hidden lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)] lg:gap-8" aria-hidden>
+            <span />
+            <span className="kp-label">{data.a.name}</span>
+            <span className="kp-label">{data.b.name}</span>
+          </div>
+          <ol className="ki-duels mt-6">
             {data.criteria.map((c) => (
-              <li key={c.label} data-scroll className={`duel is-${c.winner ?? "tie"}`}>
-                <p className="duel-a">{c.a}</p>
-                <div className="duel-mid">
-                  <p className="duel-label">{c.label}</p>
-                  <span className="duel-track" aria-hidden>
-                    <span className="duel-dot" />
-                  </span>
-                  <p className="duel-verdict">
-                    {c.winner === "a" ? `Avantage ${data.a.name}` : c.winner === "b" ? `Avantage ${data.b.name}` : "Égalité"}
-                  </p>
+              <li key={c.label} className="ki-duel">
+                <div>
+                  <h3 className="kp-h3">{c.label}</h3>
+                  <p className="ki-duel-win">{nameOf(c.winner) ? `Avantage ${nameOf(c.winner)}` : "Égalité"}</p>
                 </div>
-                <p className="duel-b">{c.b}</p>
+                <p className="ki-duel-side">
+                  <span className="kp-label mb-2 block lg:hidden">{data.a.name}</span>
+                  {c.a}
+                </p>
+                <p className="ki-duel-side">
+                  <span className="kp-label mb-2 block lg:hidden">{data.b.name}</span>
+                  {c.b}
+                </p>
               </li>
             ))}
           </ol>
-        </Container>
+        </div>
       </section>
 
-      {/* USE CASES: if you..., choose... */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <Eyebrow number="02" className="mb-6">Selon votre projet</Eyebrow>
-          <ul className="vs-cases">
-            {data.useCases.map((uc) => (
-              <li key={uc.label}>
-                <p className="text-caption">Si votre projet est…</p>
-                <h3 className="text-h3 mt-2">{uc.label}</h3>
-                <p className="text-body-sm text-[var(--muted-foreground)] mt-2">{uc.description}</p>
-                <p className="vs-pick">
-                  → {uc.winner === "a" ? data.a.name : data.b.name}
-                </p>
-                <p className="text-body-sm mt-2">{uc.reasoning}</p>
+      {/* USE CASES on a Bocage band: if you..., choose... */}
+      <section className="kp-bocage kl-expressif kp-section" aria-labelledby="cases-title">
+        <div className="kp-wrap">
+          <SectionHead n="03" label="Selon votre projet" id="cases-title" title="Si votre projet est…" />
+          <ul className="ki-list mt-[clamp(56px,6vw,104px)]">
+            {data.useCases.map((uc, i) => (
+              <li key={uc.label} className="lg:!grid-cols-[3.5rem_minmax(0,6fr)_minmax(0,5fr)] lg:!gap-8">
+                <span className="kp-label">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="kp-h3">{uc.label}</h3>
+                  <p className="kp-body mt-3">{uc.description}</p>
+                </div>
+                <div className="col-start-2 lg:col-start-auto">
+                  <p className="ki-row-name ki-row-name--sm">→ {uc.winner === "a" ? data.a.name : data.b.name}</p>
+                  <p className="kp-body mt-4">{uc.reasoning}</p>
+                </div>
               </li>
             ))}
           </ul>
-        </Container>
+        </div>
       </section>
 
       {/* VERDICT */}
-      <section className="section-y border-t border-[var(--border)] relative overflow-hidden">
-        <div className="absolute inset-0 bg-dot opacity-30" aria-hidden />
-        <Container className="relative">
-          <div className="max-w-3xl">
-            <Eyebrow number="03" className="mb-6">
-              Notre verdict
-            </Eyebrow>
-            <h2 className="text-h1 mb-8">
-              {data.a.name} ou {data.b.name} <em>?</em>
+      <section className="kp-section" aria-labelledby="verdict-title">
+        <div className="kp-wrap kp-grid gap-y-8">
+          <div className="col-span-12 lg:col-span-3 lg:pt-[0.9em]">
+            <SectionLabel n="04">Notre verdict</SectionLabel>
+          </div>
+          <div className="col-span-12 lg:col-span-8" data-scroll data-reveal="up">
+            <h2 id="verdict-title" className="kp-h2">
+              {data.a.name} ou {data.b.name} ?
             </h2>
-            <p className="text-body-lg text-[var(--muted-foreground)] leading-relaxed">
-              {data.verdict}
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <p className="kp-body mt-8 max-w-[62ch]">{data.verdict}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="lg">
                 <Link href="/contact">
                   Parler de mon projet
@@ -177,83 +180,47 @@ export default async function ComparatorPage({ params }: PageProps) {
               </Button>
             </div>
           </div>
-        </Container>
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="max-w-3xl mb-12">
-            <Eyebrow number="04" className="mb-6">
-              Questions fréquentes
-            </Eyebrow>
-            <h2 className="text-h1">FAQ {data.a.name} vs {data.b.name}.</h2>
+      <section className="kp-prairie kp-section" aria-labelledby="cmp-faq-title">
+        <div className="kp-wrap">
+          <SectionHead n="05" label="Questions fréquentes" id="cmp-faq-title" title={`FAQ ${data.a.name} vs ${data.b.name}.`} />
+          <div className="kp-grid mt-[clamp(48px,5vw,88px)]">
+            <div className="col-span-12 lg:col-span-9 lg:col-start-4">
+              <NumberedFaq items={data.faq.map((q) => ({ key: q.question, question: q.question, answer: q.answer }))} />
+            </div>
           </div>
-          <div className="max-w-3xl space-y-px bg-[var(--border)] border border-[var(--border)] rounded-[var(--radius)] overflow-hidden">
-            {data.faq.map((q) => (
-              <details
-                key={q.question}
-                className="group bg-[var(--background)] open:bg-[var(--surface)] transition-colors"
-              >
-                <summary className="cursor-pointer list-none px-8 py-5 flex items-center justify-between gap-4">
-                  <span className="text-h4">{q.question}</span>
-                  <span
-                    aria-hidden
-                    className="text-h3 text-[var(--accent)] group-open:rotate-45 transition-transform shrink-0"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="px-8 pb-6 text-body text-[var(--muted-foreground)]">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </Container>
+        </div>
       </section>
 
       {/* AUTRES COMPARATEURS */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="max-w-3xl mb-12">
-            <Eyebrow number="05" className="mb-6">
-              Autres comparaisons
-            </Eyebrow>
-            <h2 className="text-h2">
-              Voir d&apos;autres <em>choix techniques</em>.
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[var(--border)] border border-[var(--border)] rounded-[var(--radius)] overflow-hidden">
-            {COMPARATOR_SLUGS.filter((s) => s !== slug).map((s) => {
+      <section className="kp-section" aria-labelledby="others-title">
+        <div className="kp-wrap">
+          <SectionHead n="06" label="Autres comparaisons" id="others-title" title="Voir d’autres choix techniques." />
+          <ul className="ki-rows mt-[clamp(48px,5vw,88px)]">
+            {COMPARATOR_SLUGS.filter((s) => s !== slug).map((s, i) => {
               const other = COMPARATORS[s];
               return (
-                <Link
-                  key={s}
-                  href={`/comparateur/${s}`}
-                  className="group bg-[var(--background)] hover:bg-[var(--surface)] p-8 flex flex-col gap-3 transition-colors"
-                >
-                  <p className="text-caption">Comparateur</p>
-                  <h3 className="text-h4 flex-1">
-                    {other.a.name} vs {other.b.name}
-                  </h3>
-                  <span className="inline-flex items-center gap-2 text-body-sm font-medium text-[var(--accent)] mt-2">
-                    Lire le comparatif
-                    <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </Link>
+                <li key={s}>
+                  <Link href={`/comparateur/${s}`} className="ki-row">
+                    <span className="kp-label">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="ki-row-name ki-row-name--sm">
+                      {other.a.name} vs {other.b.name}
+                      <span className="sr-only"> : lire le comparatif</span>
+                    </span>
+                    <ArrowUpRight className="size-6" aria-hidden />
+                  </Link>
+                </li>
               );
             })}
-          </div>
-        </Container>
+          </ul>
+        </div>
       </section>
 
       <ServiceCta
-        title={
-          <>
-            Toujours <em>indécis</em> ?
-          </>
-        }
+        title="Toujours indécis ?"
         description="Premier échange offert pour cadrer le bon choix technique selon votre projet, votre équipe, votre budget. En présentiel à Rouen ou en visio."
         primaryLabel="Prendre rendez-vous"
       />

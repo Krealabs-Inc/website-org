@@ -7,15 +7,15 @@ import { cn } from "@/lib/utils"
 /**
  * Button - Krealabs studio
  *
- * Charte Pièces : boutons en pilule, aplats sans ombre ni dégradé, 48 px de haut,
- * 17 px gras. Flèche dans une pastille (le disque). 2 tailles (md/lg), 3 variantes
+ * Boutons rectangulaires (coins 2 px), aplats sans ombre ni dégradé, 52 à 56 px
+ * de haut, 17 px gras. La flèche glisse au survol. 2 tailles (md/lg), 3 variantes
  * principales (default/secondary/ghost) + 2 spécialisées (destructive/link).
  * Les variantes `outline` et `sm` sont conservées pour la compat des call sites.
  */
 const buttonVariants = cva(
   [
     "studio-button relative inline-flex items-center justify-center gap-3 whitespace-nowrap",
-    "rounded-full border-2 border-transparent font-bold tracking-[-0.01em]",
+    "rounded-[2px] border-2 border-transparent font-bold tracking-[-0.01em]",
     "transition-colors duration-[160ms] ease-[cubic-bezier(0.2,0,0,1)]",
     "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--kl-colza)]",
     "disabled:pointer-events-none disabled:opacity-40",
@@ -53,11 +53,11 @@ const buttonVariants = cva(
         ].join(" "),
       },
       size: {
-        default: "h-12 px-[26px] text-[1.0625rem]",
-        md: "h-12 px-[26px] text-[1.0625rem]",
+        default: "h-[52px] px-6 text-[1.0625rem]",
+        md: "h-[52px] px-6 text-[1.0625rem]",
         sm: "h-11 px-5 text-base",
-        lg: "studio-button-lg h-14 px-8 text-[1.0625rem]",
-        xl: "studio-button-lg h-14 px-8 text-[1.0625rem]",
+        lg: "studio-button-lg h-14 px-7 text-[1.0625rem]",
+        xl: "studio-button-lg h-14 px-7 text-[1.0625rem]",
         icon: "h-11 w-11",
       },
     },

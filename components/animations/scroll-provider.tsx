@@ -3,46 +3,66 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import "locomotive-scroll/locomotive-scroll.css";
+import "lenis/dist/lenis.css";
 
 /**
- * Site-wide scroll engine: Locomotive Scroll v5 (smooth wheel scroll via
- * Lenis, plus the data-scroll attributes: in-view classes, parallax speed,
- * scroll progress).
+ * Site-wide scroll behaviour, without a scroll library on page load:
  *
- * - Touch keeps native scrolling (Lenis only smooths the wheel).
- * - prefers-reduced-motion: no smoothing, and the `has-scroll-fx` class
- *   that arms reveal animations is never set, so content just shows.
- * - Reveals only hide content once this has run: without JavaScript,
- *   everything stays visible.
- * - Next swaps pages without a reload. By then the old page's elements are
- *   already out of the DOM, so instead of patching the element list the
- *   instance is rebuilt per page: destroy() releases everything it held.
+ * - Reveals: an IntersectionObserver puts `is-inview` on [data-scroll]
+ *   elements as they enter the screen (once), and the CSS (globals.css,
+ *   "Scroll reveal") does the rest. The hidden state is only armed once
+ *   `has-scroll-fx` is set, never with prefers-reduced-motion, so content
+ *   is never stuck invisible without JavaScript.
+ * - Smooth wheel scrolling: Lenis, downloaded on the first wheel turn (touch
+ *   keeps native scrolling), never with reduced motion.
+ * - Next swaps pages without a reload: the observer is rebuilt per page.
  */
 export function ScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const root = document.documentElement;
-    if (!reduced) root.classList.add("has-scroll-fx");
+    if (reduced) return;
+    document.documentElement.classList.add("has-scroll-fx");
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-inview");
+          io.unobserve(entry.target);
+        }
+      },
+      // Reveal a little before the element reaches the viewport edge.
+      { rootMargin: "-8% 0px -8% 0px" },
+    );
+    document.querySelectorAll("[data-scroll]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let lenis: { raf(t: number): void; destroy(): void } | null = null;
+    let frame = 0;
     let cancelled = false;
-    let scroll: { destroy(): void } | null = null;
-    import("locomotive-scroll").then(({ default: Locomotive }) => {
-      if (cancelled) return;
-      scroll = new Locomotive({
-        lenisOptions: { lerp: 0.1, smoothWheel: !reduced },
-        // Reveal a little before the element reaches the viewport edge.
-        triggerRootMargin: "-8% 0px -8% 0px",
+    const start = () => {
+      import("lenis").then(({ default: Lenis }) => {
+        if (cancelled) return;
+        lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+        const loop = (t: number) => {
+          lenis?.raf(t);
+          frame = requestAnimationFrame(loop);
+        };
+        frame = requestAnimationFrame(loop);
       });
-    });
-
+    };
+    window.addEventListener("wheel", start, { once: true, passive: true });
     return () => {
       cancelled = true;
-      scroll?.destroy();
+      window.removeEventListener("wheel", start);
+      cancelAnimationFrame(frame);
+      lenis?.destroy();
     };
-  }, [pathname]);
+  }, []);
 
   return <>{children}</>;
 }

@@ -10,20 +10,21 @@ function rand(i: number) {
 
 /**
  * Design hero title: each letter starts somewhere on the site's grid and
- * snaps into place, like elements aligning in a design file.
+ * snaps into place, like elements aligning in a design file. No accented
+ * line (premium charter: inner pages have no accented word).
  *
  * Pure CSS (globals.css, "letter-snap"): the animation runs from the first
  * paint, so the headline never waits for JavaScript, and reduced motion
  * shows it still. The h1 keeps its plain text for assistive tech.
  */
-export function LetterTitle({ lines }: { lines: { text: string; accent?: boolean }[] }) {
+export function LetterTitle({ lines, className = "text-display" }: { lines: { text: string }[]; className?: string }) {
   const label = lines.map((l) => l.text).join(" ");
   let index = 0;
 
   return (
-    <h1 className="text-display" aria-label={label}>
+    <h1 className={className} aria-label={label}>
       {lines.map((line, li) => (
-        <span key={li} className={`block ${line.accent ? "text-[var(--accent)]" : ""}`} aria-hidden>
+        <span key={li} className="block" aria-hidden>
           {line.text.split(" ").map((word, wi) => (
             <Fragment key={wi}>
               {/* A real space between words, so the title can wrap. */}
@@ -38,7 +39,7 @@ export function LetterTitle({ lines }: { lines: { text: string; accent?: boolean
                   } as CSSProperties;
                   return (
                     <span key={i} className="letter-snap" style={style}>
-                      {line.accent ? <em>{ch}</em> : ch}
+                      {ch}
                     </span>
                   );
                 })}

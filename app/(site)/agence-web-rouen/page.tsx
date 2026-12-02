@@ -4,6 +4,8 @@ import { CityLanding } from "@/components/local/city-landing";
 import { SectorLinks } from "@/components/local/sector-links";
 import { getCity, getSectors } from "@/lib/content/local";
 
+import "./premium-local.css";
+
 
 export async function generateMetadata(): Promise<Metadata> {
   const city = await getCity("rouen");
@@ -58,11 +60,7 @@ export default async function AgenceWebRouenPage() {
         beforeFaq={
           <SectorLinks
             sectors={sectors}
-            title={
-              <>
-                Un site pensé pour <em>votre métier</em>.
-              </>
-            }
+            title="Un site pensé pour votre métier."
           />
         }
       />

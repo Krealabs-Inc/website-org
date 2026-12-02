@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import "../../services/premium-services.css";
 import { TechPage } from "@/components/tech/tech-page";
 import { getPageTexts } from "@/lib/content/pages";
 import { TECH_REACT } from "@/lib/page-texts/tech-react";

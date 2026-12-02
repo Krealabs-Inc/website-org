@@ -1,12 +1,15 @@
 import { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import "./premium-services.css";
+import { Button } from "@/components/ui/button";
 import { PageCta } from "@/components/services/page-cta";
+import { SectionLabel } from "@/components/home/premium/fill";
+import { Band, LinkRows } from "@/components/services/premium/kit";
 import { rich } from "@/components/ui/rich";
 import { getPageTexts } from "@/lib/content/pages";
 import { SERVICES_INDEX } from "@/lib/page-texts/services";
-import { ServiceSwitchboard } from "@/components/services/switchboard";
 
 export const metadata: Metadata = {
   title: "Services web à Rouen : sites, apps, SEO",
@@ -22,40 +25,57 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Services index. Rhythm: the needs as large editorial lines on Ivoire,
+ * the commitments on a Prairie band, the closing Bocage band.
+ */
 export default async function ServicesIndexPage() {
   const t = await getPageTexts(SERVICES_INDEX);
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
-      {/* SWITCHBOARD: the page opens straight on the five needs */}
-      <section className="pt-32 pb-20 md:pt-40">
-        <Container>
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Eyebrow dot className="mb-6">{t.eyebrow}</Eyebrow>
-              <h1 className="text-h1 md:text-display max-w-3xl">{rich(t.title)}</h1>
+    <main className="kp kps">
+      {/* The page opens straight on the needs: title, sentence, then the list. */}
+      <section className="pt-[clamp(104px,13vh,148px)] pb-[var(--kl-section)]" aria-labelledby="services-title">
+        <div className="kp-wrap">
+          <div className="kp-grid kp-rise mb-[clamp(56px,7vw,112px)] items-end gap-y-8">
+            <div className="col-span-12 lg:col-span-8">
+              <SectionLabel n="01">{t.eyebrow}</SectionLabel>
+              <h1 id="services-title" className="kp-h1 kps-hero-title mt-8">
+                {rich(t.title)}
+              </h1>
             </div>
-            <p className="text-body text-[var(--muted-foreground)] max-w-sm">{t.intro}</p>
+            <div className="col-span-12 lg:col-span-4">
+              <p className="kp-body">{t.intro}</p>
+              <Button size="lg" className="mt-8" asChild>
+                <Link href="/contact">
+                  {t.ctaPrimary}
+                  <ArrowRight aria-hidden />
+                </Link>
+              </Button>
+            </div>
           </div>
-          <ServiceSwitchboard services={t.services} />
-        </Container>
+          <LinkRows
+            heading="h2"
+            items={t.services.map((s) => ({ href: s.href, name: s.eyebrow, title: s.title, description: s.description }))}
+          />
+        </div>
       </section>
 
-      {/* COMMITMENTS: three short lines */}
-      <section className="border-t border-[var(--border)] py-16">
-        <Container>
-          <ul className="sw-commit">
-            {t.commitments.map((c) => (
-              <li key={c.title}>
-                <span className="text-caption text-[var(--accent)]">{c.label}</span>
-                <span className="text-h4">{c.title}</span>
-                <span className="text-body-sm text-[var(--muted-foreground)]">{c.description}</span>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      {/* COMMITMENTS: three short lines on a Prairie band */}
+      <Band tone="prairie">
+        <SectionLabel n="02" className="mb-[clamp(48px,6vw,96px)]">
+          Engagements
+        </SectionLabel>
+        <ul className="kps-cols kp-grid gap-y-12" data-scroll data-reveal="stagger">
+          {t.commitments.map((c) => (
+            <li key={c.title} className="col-span-12 md:col-span-4">
+              <p className="kp-label kp-muted">{c.label}</p>
+              <p className="kp-h3 mt-6">{c.title}</p>
+              <p className="kp-body mt-3">{c.description}</p>
+            </li>
+          ))}
+        </ul>
+      </Band>
 
-      {/* CTA */}
       <PageCta t={t} />
     </main>
   );
