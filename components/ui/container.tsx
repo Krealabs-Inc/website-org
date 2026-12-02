@@ -8,9 +8,9 @@ interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const sizeMap = {
-  narrow: "max-w-3xl",
-  default: "max-w-7xl",
-  wide: "max-w-[88rem]",
+  narrow: "max-w-[52rem]",
+  default: "max-w-[90rem]",
+  wide: "max-w-[107.5rem]",
   full: "max-w-none",
 } as const
 
@@ -21,7 +21,7 @@ export const Container = React.forwardRef<HTMLDivElement, ContainerProps>(
       <Comp
         ref={ref}
         className={cn(
-          "w-full mx-auto px-[clamp(1rem,4vw,2rem)]",
+          "w-full mx-auto px-[var(--kl-gutter)]",
           sizeMap[size],
           className,
         )}

@@ -14,22 +14,18 @@ interface EyebrowProps extends React.HTMLAttributes<HTMLSpanElement> {
  * Pattern signature : "01 / SERVICES" ou "● AGENCE ROUEN".
  */
 export const Eyebrow = React.forwardRef<HTMLSpanElement, EyebrowProps>(
-  ({ className, children, number, dot = false, ...props }, ref) => {
+  ({ className, children, number, dot: _dot, ...props }, ref) => {
     return (
       <span
         ref={ref}
-        className={cn("text-eyebrow inline-flex items-center gap-2", className)}
+        className={cn("text-eyebrow inline-flex items-baseline gap-3", className)}
         {...props}
       >
-        {dot && (
-          <span aria-hidden className="inline-block size-2 bg-[var(--mark)]" />
-        )}
+        {/* `dot` is kept for compatibility: no more dots (premium charter). */}
         {number && (
           <>
-            <span className="text-[var(--muted-foreground)]">{number}</span>
-            <span aria-hidden className="text-[var(--muted-foreground)]">
-              /
-            </span>
+            <span className="tabular-nums">{number}</span>
+            <span aria-hidden>—</span>
           </>
         )}
         <span>{children}</span>

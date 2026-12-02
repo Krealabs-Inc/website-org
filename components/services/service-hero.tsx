@@ -4,8 +4,18 @@ import { ArrowRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { GlassAside } from "@/components/patterns/glass";
-import type { GlassShape } from "@/components/patterns/glass-scene";
+import { BrandPiece, type PieceKind } from "@/components/ui/brand-piece";
+
+/** Former 3D shapes, mapped to the flat brand pieces. */
+type HeroShape = "knot" | "torus" | "icosahedron" | "phone" | "sphere" | "octahedron";
+const PIECE: Record<HeroShape, PieceKind> = {
+  knot: "symbol",
+  torus: "disc",
+  sphere: "disc",
+  octahedron: "quarter",
+  icosahedron: "square",
+  phone: "square",
+};
 
 interface ServiceHeroProps {
   eyebrow: string;
@@ -15,8 +25,8 @@ interface ServiceHeroProps {
   description: string;
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
-  /** Glass object standing on the right, one shape per service. */
-  shape?: GlassShape;
+  /** One flat brand piece on the right, per service. */
+  shape?: HeroShape;
 }
 
 export function ServiceHero({
@@ -29,39 +39,40 @@ export function ServiceHero({
   shape,
 }: ServiceHeroProps) {
   return (
-    <section className="relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
-      <div className="absolute inset-0 bg-grid bg-grid-fade opacity-50" aria-hidden />
-      {/* On small screens the object sits behind the text, so it steps back. */}
-      {shape && <GlassAside shape={shape} className="opacity-40 lg:opacity-100" />}
-
-      <Container className="relative">
+    <section className="relative pt-32 pb-[var(--kl-section)] md:pt-40">
+      <Container>
         <Link
           href="/services"
-          className="inline-flex items-center gap-2 text-body-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors mb-10"
+          className="kp-link kp-caption mb-10"
         >
-          <ArrowLeft className="size-3.5" />
+          <ArrowLeft className="size-3.5" aria-hidden />
           Retour aux services
         </Link>
 
-        <div className={shape ? "max-w-3xl" : "max-w-4xl"}>
-          <Eyebrow number={number} dot className="mb-8">
-            {eyebrow}
-          </Eyebrow>
-          <h1 className="text-display">{title}</h1>
-          <p className="text-body-lg text-[var(--muted-foreground)] mt-8 max-w-2xl">
-            {description}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Button size="lg" asChild>
-              <Link href={primaryCta.href}>
-                {primaryCta.label}
-                <ArrowRight />
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link href={secondaryCta.href}>{secondaryCta.label}</Link>
-            </Button>
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Eyebrow number={number} className="mb-8">
+              {eyebrow}
+            </Eyebrow>
+            <h1 className="text-display">{title}</h1>
+            <p className="text-body-lg mt-8 max-w-2xl">{description}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Button size="lg" asChild>
+                <Link href={primaryCta.href}>
+                  {primaryCta.label}
+                  <ArrowRight />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link href={secondaryCta.href}>{secondaryCta.label}</Link>
+              </Button>
+            </div>
           </div>
+          {shape && (
+            <div className="lg:col-span-5 lg:col-start-8">
+              <BrandPiece kind={PIECE[shape]} />
+            </div>
+          )}
         </div>
       </Container>
     </section>

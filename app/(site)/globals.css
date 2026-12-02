@@ -212,8 +212,10 @@
   --surface-hover: #EEF2EC;
   --foreground: var(--kl-nuit);
   --muted: var(--kl-prairie);
-  --muted-foreground: var(--kl-mousse);
-  --subtle-foreground: #646C66;
+  /* Reading text stays nearly full colour (8:1 on Ivoire); Gris is kept for
+     small captions through .kp-muted. */
+  --muted-foreground: #3E4640;
+  --subtle-foreground: #5E6660;
   --border: var(--kl-prairie);
   --border-strong: #B9C7B3;
 
@@ -351,11 +353,12 @@ body {
   /* Display - hero only. Charte : 800, interligne 0,92, approche -4,5 %. */
   .text-display {
     font-family: var(--font-switzer);
-    font-size: clamp(2.875rem, 7vw, 6.5rem);
-    line-height: 0.92;
+    font-size: clamp(3rem, 7.4vw, 7rem);
+    line-height: 0.94;
     font-weight: 800;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
     font-variation-settings: "opsz" 96;
+    text-wrap: balance;
   }
 
   /* Mots mis en avant (*mots* dans les textes) : même famille, soulignés
@@ -369,37 +372,38 @@ body {
     font-style: normal;
     font-weight: inherit;
     letter-spacing: inherit;
-    color: var(--accent-ink);
-    text-decoration-line: underline;
-    text-decoration-color: var(--mark);
-    text-decoration-thickness: 0.12em;
-    text-underline-offset: 0.1em;
-    text-decoration-skip-ink: none;
+    /* Premium: no accent repeated in every title. The emphasis keeps the
+       title's own colour and weight; the only accented word of the site is
+       the home hero's (.kp-accent). */
+    color: inherit;
+    text-decoration: none;
   }
 
   .text-h1 {
     font-family: var(--font-switzer);
-    font-size: clamp(2.5rem, 5.6vw, 5rem);
-    line-height: 0.96;
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.035em;
     font-variation-settings: "opsz" 96;
+    text-wrap: balance;
   }
 
   .text-h2 {
     font-family: var(--font-switzer);
-    font-size: clamp(2.125rem, 4.4vw, 3.75rem);
-    line-height: 1;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.035em;
     font-variation-settings: "opsz" 72;
+    text-wrap: balance;
   }
 
   .text-h3 {
     font-family: var(--font-switzer);
-    font-size: clamp(1.375rem, 2vw, 1.625rem);
-    line-height: 1.2;
-    font-weight: 700;
+    font-size: clamp(1.375rem, 2vw, 1.875rem);
+    line-height: 1.15;
+    font-weight: 650;
     letter-spacing: -0.02em;
   }
 
@@ -421,26 +425,29 @@ body {
 
   .text-body {
     font-family: var(--font-switzer);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: clamp(1.0625rem, 1.15vw, 1.1875rem);
+    line-height: 1.55;
     font-weight: 400;
+    text-wrap: pretty;
   }
 
   .text-body-sm {
     font-family: var(--font-switzer);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.5;
     font-weight: 400;
   }
 
   /* Section labels and secondary text stay readable and understated. */
+  /* Section labels: small capitals, 12.5 px, 0.12em, numbered (« 01 — Services »). */
   .text-eyebrow {
     font-family: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-    font-weight: 700;
-    letter-spacing: 0;
-    color: var(--accent-ink);
+    font-size: 0.78125rem;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--foreground);
   }
 
   .text-caption {
@@ -464,7 +471,7 @@ body {
   }
 
   .section-y {
-    padding-block: clamp(4rem, 10vw, 8rem);
+    padding-block: var(--kl-section);
   }
 
   .section-y-sm {
@@ -2462,4 +2469,20 @@ a:hover .kp-portrait img { transform: scale(1.03); }
 @keyframes cookie-enter { from { transform: translateY(60px); opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .cookie-enter { animation: cookie-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+
+/* Premium: no background grid anywhere (it read as a template). */
+.bg-grid, .bg-grid-fade { background-image: none !important; mask-image: none !important; }
+
+/* Inner-page hero visual: one flat brand piece (components/ui/brand-piece). */
+.kp-brand-piece { position: relative; width: min(100%, 56svh, 520px); aspect-ratio: 1; margin-inline: auto; }
+.kp-brand-piece > span:only-child { position: absolute; inset: 0; }
+.kp-brand-piece--square > span { background: var(--kl-bocage); }
+.kp-brand-piece--disc > span { background: var(--kl-citron); border-radius: 50%; }
+.kp-brand-piece--quarter > span { background: var(--kl-rose); border-radius: 0 100% 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .kp-brand-piece > span:only-child { animation: kp-settle 900ms var(--kl-ease) 120ms backwards; }
+}
+@media (max-width: 1023px) {
+  .kp-brand-piece { width: min(60%, 240px); margin-inline: 0; }
 }
