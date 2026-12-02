@@ -2,6 +2,8 @@ import { OrganizationSchema } from "@/components/seo/organization-schema";
 import { KpHero } from "@/components/home/premium/hero";
 import { KpCases, type KpCase } from "@/components/home/premium/cases";
 import { KpFigures } from "@/components/home/premium/figures";
+import { KpProposals } from "@/components/home/premium/proposals";
+import { KpArdoise } from "@/components/home/premium/ardoise";
 import { KpServices } from "@/components/home/premium/services";
 import { KpStudio } from "@/components/home/premium/studio-band";
 import { KpMethod } from "@/components/home/premium/method";
@@ -43,13 +45,23 @@ export default async function HomePage() {
       <OrganizationSchema />
       <KpHero t={t} />
       <KpCases title={t.kpWorkTitle} more={t.kpWorkMore} cases={cases} others={others} />
+      <KpProposals title={t.kpProposalsTitle} text={t.kpProposalsText} proposals={t.kpProposals} />
       <KpFigures figures={t.kpFigures} />
       <KpServices title={t.kpServicesTitle} services={t.promises} stack={t.kpStack} />
       <KpStudio title={t.kpStudioTitle} text={t.studioText} cta={t.kpStudioCta} steps={t.studioSteps} />
+      <KpArdoise
+        n="05"
+        label={t.kpArdoiseLabel}
+        title={t.kpArdoiseTitle}
+        text={t.kpArdoiseText}
+        points={t.kpArdoisePoints}
+        cta={t.kpArdoiseCta}
+        url={t.kpArdoiseUrl}
+      />
       <KpMethod title={t.kpMethodTitle} steps={t.steps} />
       <KpQuotes title={t.kpQuotesTitle} quotes={t.kpQuotes} />
-      <KpTeam title={t.kpTeamTitle} text={t.kpTeamText} n={hasQuotes ? "07" : "06"} />
-      <KpFinalCta title={t.kpCtaTitle} button={t.kpCtaButton} studio={t.kpCtaStudio} n={hasQuotes ? "08" : "07"} />
+      <KpTeam title={t.kpTeamTitle} text={t.kpTeamText} n={hasQuotes ? "08" : "07"} />
+      <KpFinalCta title={t.kpCtaTitle} button={t.kpCtaButton} studio={t.kpCtaStudio} n={hasQuotes ? "09" : "08"} />
     </main>
   );
 }

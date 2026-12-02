@@ -2325,6 +2325,8 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 }
 @media (hover: hover) and (pointer: fine) {
   .kp-case-stage { cursor: none; }
+  /* Stages outside the case studies have no custom cursor. */
+  .kp-case-stage.kp-plain { cursor: pointer; }
 }
 
 /* ---------- Chiffres ---------- */

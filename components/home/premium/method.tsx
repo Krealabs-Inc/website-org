@@ -27,7 +27,7 @@ export function KpMethod({ title, steps }: { title: string; steps: { title: stri
       <div className="kp-wrap">
         <div className="kp-grid items-end gap-y-8" data-scroll data-reveal="up">
           <div className="col-span-12 lg:col-span-8">
-            <SectionLabel n="05">Méthode</SectionLabel>
+            <SectionLabel n="06">Méthode</SectionLabel>
             <h2 id="kp-method-title" className="kp-h2 mt-8">
               {title}
             </h2>

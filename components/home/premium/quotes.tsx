@@ -14,7 +14,7 @@ export function KpQuotes({ title, quotes }: { title: string; quotes: KpQuote[] }
     <section className="kp-prairie kp-section" aria-labelledby="kp-quotes-title">
       <div className="kp-wrap">
         <div className="kp-grid mb-[clamp(56px,6vw,104px)] items-end gap-y-6" data-scroll data-reveal="up">
-          <SectionLabel n="06" className="col-span-12 lg:col-span-3">Témoignages</SectionLabel>
+          <SectionLabel n="07" className="col-span-12 lg:col-span-3">Témoignages</SectionLabel>
           <h2 id="kp-quotes-title" className="kp-h2 col-span-12 lg:col-span-9">
             {title}
           </h2>
