@@ -1,13 +1,12 @@
 import { Metadata } from "next";
 import Link from "next/link";
 
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { rich } from "@/components/ui/rich";
 import { getPageTexts } from "@/lib/content/pages";
 import { GLOSSARY_PAGE } from "@/lib/page-texts/glossary-page";
 import { PageCta } from "@/components/services/page-cta";
 import { getGlossary } from "@/lib/content/glossary";
+import { EM_PLAIN, InnerHero } from "../legal/_components/inner";
 
 export const metadata: Metadata = {
   title: "Lexique du web - Définitions techniques",
@@ -36,21 +35,14 @@ export default async function LexiqueIndexPage() {
   }
 
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
-      {/* HEAD */}
-      <section className="pt-32 pb-12 md:pt-40">
-        <Container>
-          <Eyebrow dot className="mb-6">{t.eyebrow.replace("{n}", String(entries.length))}</Eyebrow>
-          <h1 className="text-display">{rich(t.title)}</h1>
-          <p className="text-body-lg text-[var(--muted-foreground)] mt-8 max-w-2xl">{t.intro}</p>
-        </Container>
-      </section>
+    <main className="kp">
+      <InnerHero label={t.eyebrow.replace("{n}", String(entries.length))} title={rich(t.title, EM_PLAIN)} intro={t.intro} />
 
-      {/* DICTIONARY: letters on a rail, entries beside */}
-      <section className="border-t border-[var(--border)] pb-24">
-        <Container>
-          <div className="dict">
-            <nav className="dict-rail" aria-label="Aller à la lettre">
+      {/* DICTIONARY: the letters on a rail, the entries beside */}
+      <section className="pb-[clamp(96px,10vw,176px)]" aria-label="Définitions">
+        <div className="kp-wrap kp-grid gap-y-8">
+          <nav className="col-span-12 lg:col-span-1" aria-label="Aller à la lettre">
+            <div className="ki-dict-rail">
               {ALPHABET.map((l) =>
                 letters.has(l) ? (
                   <a key={l} href={`#lettre-${l}`}>{l}</a>
@@ -58,27 +50,29 @@ export default async function LexiqueIndexPage() {
                   <span key={l} aria-hidden>{l}</span>
                 ),
               )}
-            </nav>
-            <div>
-              {[...letters.entries()].map(([letter, items]) => (
-                <section key={letter} id={`lettre-${letter}`} className="dict-letter scroll-mt-24" aria-label={`Lettre ${letter}`}>
-                  <p className="dict-initial" aria-hidden>{letter}</p>
-                  <ul>
-                    {items.map((entry) => (
-                      <li key={entry.slug}>
-                        <Link href={`/lexique/${entry.slug}`} className="dict-entry group">
-                          <span className="dict-term">{entry.term}</span>
-                          <span className="dict-cat">{entry.category}</span>
-                          <span className="dict-def">{entry.shortDef}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
             </div>
+          </nav>
+          <div className="col-span-12 lg:col-span-11">
+            {[...letters.entries()].map(([letter, items]) => (
+              <section key={letter} id={`lettre-${letter}`} className="ki-letter kp-grid scroll-mt-24 gap-y-6" aria-label={`Lettre ${letter}`}>
+                <p className="ki-letter-initial col-span-12 md:col-span-2" aria-hidden>{letter}</p>
+                <ul className="ki-entries col-span-12 md:col-span-10">
+                  {items.map((entry) => (
+                    <li key={entry.slug}>
+                      <Link href={`/lexique/${entry.slug}`} className="ki-entry">
+                        <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                          <span className="ki-entry-term">{entry.term}</span>
+                          <span className="kp-label kp-muted">{entry.category}</span>
+                        </span>
+                        <span className="ki-entry-def">{entry.shortDef}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
-        </Container>
+        </div>
       </section>
 
       <PageCta t={t} />

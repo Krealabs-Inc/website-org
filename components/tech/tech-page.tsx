@@ -1,13 +1,10 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { PageCta } from "@/components/services/page-cta";
+import { ServiceHero } from "@/components/services/service-hero";
+import { Band, NumberedList, SectionHead } from "@/components/services/premium/kit";
+import { SectionLabel } from "@/components/home/premium/fill";
 import { rich } from "@/components/ui/rich";
-
 interface Item {
   title: string;
   description: string;
@@ -33,75 +30,48 @@ interface TechTexts {
 /**
  * Skeleton shared by the technology pages; each one brings its own demo,
  * so the pages share a family look without being copies of each other.
- * Texts come from the page's entry in the content admin.
+ * Texts come from the page's entry in the content admin. Rhythm: hero
+ * with the demo, the reasons on Prairie, the uses in large type, the
+ * closing Bocage band. Styles: app/(site)/services/premium-services.css
+ * (imported by each technology page).
  */
+// `number` (the technology's place in the index) is kept for the call
+// sites; the page's own sections are numbered from the hero, 01.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function TechPage({ number, demo, t }: { number: string; demo: ReactNode; t: TechTexts }) {
   const { kind, description, reasons, uses } = t;
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
-      <section className="pt-32 pb-20 md:pt-40 md:pb-28">
-        <Container>
-          <Link
-            href="/technologies"
-            className="inline-flex items-center gap-2 text-body-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors mb-10"
-          >
-            <ArrowLeft className="size-3.5" />
-            Toutes les technologies
-          </Link>
-          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <Eyebrow number={number} dot className="mb-8">
-                {kind}
-              </Eyebrow>
-              <h1 className="text-h1 md:text-display">{rich(t.title)}</h1>
-              <p className="text-body-lg text-[var(--muted-foreground)] mt-8">{description}</p>
-              <div className="mt-10">
-                <Button size="lg" asChild>
-                  <Link href="/contact">
-                    {t.heroCta}
-                    <ArrowRight />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-            <div className="lg:col-span-6">{demo}</div>
-          </div>
-        </Container>
-      </section>
+    <main className="kp kps">
+      <ServiceHero
+        eyebrow={kind}
+        number="01"
+        // French typography: no line may start with « : » (no-break space before it).
+        title={rich(t.title.replace(/ ([:;?!])/g, "\u00a0$1"))}
+        description={description}
+        primaryCta={{ label: t.heroCta, href: "/contact" }}
+        secondaryCta={null}
+        back={{ label: "Toutes les technologies", href: "/technologies" }}
+        visual={demo}
+      />
 
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <Eyebrow number="01" className="mb-6">{t.whyEyebrow}</Eyebrow>
-              <h2 className="text-h1">{rich(t.whyTitle)}</h2>
-            </div>
-            <ol className="tech-reasons lg:col-span-8" data-scroll data-reveal="stagger">
-              {reasons.map((r, i) => (
-                <li key={r.title}>
-                  <span className="font-bold tabular-nums text-xs text-[var(--accent)]">0{i + 1}</span>
-                  <h3 className="text-h4 mt-2">{r.title}</h3>
-                  <p className="text-body-sm text-[var(--muted-foreground)] mt-2">{r.description}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
-      </section>
+      <Band tone="prairie" labelledBy="raisons-title">
+        <SectionHead n="02" label={t.whyEyebrow} id="raisons-title" title={rich(t.whyTitle)} />
+        <NumberedList items={reasons} />
+      </Band>
 
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <Eyebrow number="02" className="mb-6">{t.usesEyebrow}</Eyebrow>
-          <ul className="tech-uses" data-scroll data-reveal="stagger">
-            {uses.map((u) => (
-              <li key={u.title}>
-                <h3 className="text-h2">{u.title}</h3>
-                <p className="text-body text-[var(--muted-foreground)]">{u.description}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <Band labelledBy="usages-title">
+        <SectionLabel n="03" className="mb-[clamp(48px,6vw,96px)]">
+          <span id="usages-title">{t.usesEyebrow}</span>
+        </SectionLabel>
+        <ul className="kps-list" data-scroll data-reveal="stagger">
+          {uses.map((u) => (
+            <li key={u.title} className="kp-grid items-baseline">
+              <h2 className="kp-h2 col-span-12 lg:col-span-7">{u.title}</h2>
+              <p className="kp-body col-span-12 lg:col-span-5">{u.description}</p>
+            </li>
+          ))}
+        </ul>
+      </Band>
 
       <PageCta t={t} />
     </main>

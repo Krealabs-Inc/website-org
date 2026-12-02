@@ -3,16 +3,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { SectionLabel } from "@/components/home/premium/fill";
+import { BrandPiece } from "@/components/ui/brand-piece";
 import { AmbientVideo } from "@/components/media/ambient-video";
-import { Badge } from "@/components/ui/badge";
 import { PageCta } from "@/components/services/page-cta";
 import { rich } from "@/components/ui/rich";
 import { getPageTexts } from "@/lib/content/pages";
 import { EXPERTISE } from "@/lib/page-texts/expertise";
-import { Blueprint } from "@/components/expertise/blueprint";
-import { Elevation } from "@/components/expertise/elevation";
 import { StackTabs } from "@/components/expertise/stack-tabs";
 
 export const metadata: Metadata = {
@@ -29,25 +26,25 @@ export const metadata: Metadata = {
   },
 };
 
+/** Inner pages carry no accented word: emphasis from the CMS renders as plain text. */
+const plain = (text: string) => rich(text, "[font-weight:inherit]");
+
 export default async function ExpertisePage() {
   const t = await getPageTexts(EXPERTISE);
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp">
       {/* HERO */}
-      <section className="relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
-        <div className="bp-hero-grid" aria-hidden />
-
-        <Container className="relative">
-          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Eyebrow dot className="mb-8">{t.eyebrow}</Eyebrow>
-            <h1 className="text-display">{rich(t.title)}</h1>
-            <p className="text-body-lg text-[var(--muted-foreground)] mt-8 max-w-2xl">{t.intro}</p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+      <section className="pt-32 pb-[var(--kl-section)] md:pt-40" aria-labelledby="expertise-title">
+        <div className="kp-wrap kp-grid items-center gap-y-14">
+          <div className="col-span-12 lg:col-span-7 kp-rise">
+            <SectionLabel n="01">{t.eyebrow}</SectionLabel>
+            <h1 id="expertise-title" className="kp-h1 mt-8">{plain(t.title)}</h1>
+            <p className="kp-body mt-8 max-w-[60ch]">{t.intro}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button size="lg" asChild>
                 <Link href="/contact">
                   {t.heroCta}
-                  <ArrowRight />
+                  <ArrowRight aria-hidden />
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
@@ -55,19 +52,18 @@ export default async function ExpertisePage() {
               </Button>
             </div>
           </div>
-          <div className="lg:col-span-6">
-            <Elevation />
+          <div className="col-span-12 lg:col-span-4 lg:col-start-9">
+            <BrandPiece kind="square" />
           </div>
-          </div>
-        </Container>
+        </div>
       </section>
 
-      {/* SAVOIR-FAIRE - 6 COMPÉTENCES PHARES */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="max-w-3xl mb-12" data-scroll data-reveal="up">
-            <Eyebrow className="mb-6">{t.videoEyebrow}</Eyebrow>
-            <h2 className="text-h1">{rich(t.videoTitle)}</h2>
+      {/* THE FILM: four steps, on a Bocage band */}
+      <section className="kp-bocage kl-expressif kp-section" aria-labelledby="expertise-video-title">
+        <div className="kp-wrap">
+          <div className="kp-grid mb-[clamp(48px,5vw,88px)] items-end gap-y-6" data-scroll data-reveal="up">
+            <SectionLabel n="02" className="col-span-12 lg:col-span-3">{t.videoEyebrow}</SectionLabel>
+            <h2 id="expertise-video-title" className="kp-h2 col-span-12 lg:col-span-9">{plain(t.videoTitle)}</h2>
           </div>
           <div data-scroll data-reveal="up">
             <AmbientVideo
@@ -77,80 +73,87 @@ export default async function ExpertisePage() {
               transcript="Votre projet, étape par étape. Un : on cadre ensemble, les blocs du site sont posés. Deux : on dessine votre site. Trois : on le construit, démo après démo. Quatre : le site est en ligne, et on reste là ; une cliente clique sur Demander un devis, la demande est envoyée. Un seul interlocuteur, du devis à la mise en ligne."
             />
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="mb-14 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <Eyebrow number="01" className="mb-6">{t.skillsEyebrow}</Eyebrow>
-              <h2 className="text-h1">{rich(t.skillsTitle)}</h2>
+      {/* SAVOIR-FAIRE: six skills, numbered */}
+      <section className="kp-section" aria-labelledby="expertise-skills-title">
+        <div className="kp-wrap">
+          <div className="kp-grid items-end gap-y-8" data-scroll data-reveal="up">
+            <div className="col-span-12 lg:col-span-7">
+              <SectionLabel n="03">{t.skillsEyebrow}</SectionLabel>
+              <h2 id="expertise-skills-title" className="kp-h2 mt-8">{plain(t.skillsTitle)}</h2>
             </div>
-            <p className="text-body text-[var(--muted-foreground)] lg:col-span-5">{t.skillsText}</p>
+            <p className="kp-body col-span-12 lg:col-span-4 lg:col-start-9">{t.skillsText}</p>
           </div>
-          <Blueprint skills={t.skills.map(({ title, description, points }) => ({ title, description, points: points.split("·").map((p) => p.trim()).filter(Boolean) }))} />
-        </Container>
+          <ol className="kp-grid mt-[clamp(56px,6vw,104px)] gap-y-14" data-scroll data-reveal="stagger">
+            {t.skills.map((s, i) => (
+              <li key={s.title} className="col-span-12 border-t border-[var(--kl-encre)] pt-6 md:col-span-6 lg:col-span-4">
+                <p className="kp-label tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-6 text-[clamp(30px,2.8vw,44px)] font-bold leading-[1.04] tracking-[-0.035em]">{s.title}</h3>
+                <p className="kp-body mt-4">{s.description}</p>
+                <ul className="mt-5 space-y-1">
+                  {s.points.split("·").map((p) => p.trim()).filter(Boolean).map((p) => (
+                    <li key={p} className="kp-caption font-semibold">{p}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      {/* STACK TECHNIQUE DÉTAILLÉE */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="max-w-3xl mb-16">
-            <Eyebrow number="02" className="mb-6">{t.stackEyebrow}</Eyebrow>
-            <h2 className="text-h1">{rich(t.stackTitle)}</h2>
-            <p className="text-body text-[var(--muted-foreground)] mt-6">{t.stackText}</p>
+      {/* STACK TECHNIQUE: on a Prairie band */}
+      <section className="kp-prairie kp-section" aria-labelledby="expertise-stack-title">
+        <div className="kp-wrap">
+          <div className="kp-grid mb-[clamp(48px,5vw,80px)] items-end gap-y-8" data-scroll data-reveal="up">
+            <div className="col-span-12 lg:col-span-7">
+              <SectionLabel n="04">{t.stackEyebrow}</SectionLabel>
+              <h2 id="expertise-stack-title" className="kp-h2 mt-8">{plain(t.stackTitle)}</h2>
+            </div>
+            <p className="kp-body col-span-12 lg:col-span-4 lg:col-start-9">{t.stackText}</p>
           </div>
-
           <StackTabs categories={STACK_CATEGORIES} />
-        </Container>
+        </div>
       </section>
 
       {/* MÉTHODOLOGIE */}
-      <section className="section-y border-t border-[var(--border)] relative overflow-hidden">
-        <div className="absolute inset-0 bg-dot opacity-30" aria-hidden />
-        <Container className="relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-5">
-              <Eyebrow number="03" className="mb-6">{t.methodEyebrow}</Eyebrow>
-              <h2 className="text-h1 mb-6">{rich(t.methodTitle)}</h2>
-              <p className="text-body text-[var(--muted-foreground)]">{t.methodText}</p>
-            </div>
-
-            <ol className="lg:col-span-7 space-y-3">
-              {t.method.map((m, i) => (
-                <li key={m.title} className="editorial-step">
-                  <span className="editorial-ordinal">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="text-h3 mb-2">{m.title}</h3>
-                    <p className="text-body-sm text-[var(--muted-foreground)]">
-                      {m.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+      <section className="kp-section" aria-labelledby="expertise-method-title">
+        <div className="kp-wrap kp-grid gap-y-12">
+          <div className="col-span-12 lg:col-span-4" data-scroll data-reveal="up">
+            <SectionLabel n="05">{t.methodEyebrow}</SectionLabel>
+            <h2 id="expertise-method-title" className="kp-h2 mt-8">{plain(t.methodTitle)}</h2>
+            <p className="kp-body mt-8">{t.methodText}</p>
           </div>
-        </Container>
+          <ol className="col-span-12 border-t border-[var(--kl-encre)] lg:col-span-7 lg:col-start-6" data-scroll data-reveal="stagger">
+            {t.method.map((m, i) => (
+              <li key={m.title} className="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-[var(--kl-encre)] py-[clamp(24px,2.6vw,40px)] md:grid-cols-[5rem_1fr]">
+                <span className="kp-label pt-2 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="kp-h3">{m.title}</h3>
+                  <p className="kp-body mt-3">{m.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      {/* CERTIFICATIONS / STANDARDS */}
-      <section className="section-y border-t border-[var(--border)]">
-        <Container>
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <Eyebrow className="mb-6 justify-center">{t.standardsEyebrow}</Eyebrow>
-            <h2 className="text-h1">{rich(t.standardsTitle)}</h2>
+      {/* STANDARDS: a plain list in large type, no pills */}
+      <section className="kp-prairie kp-section !py-[clamp(88px,9vw,160px)]" aria-labelledby="expertise-standards-title">
+        <div className="kp-wrap">
+          <div data-scroll data-reveal="up">
+            <SectionLabel n="06">{t.standardsEyebrow}</SectionLabel>
+            <h2 id="expertise-standards-title" className="kp-h2 mt-8 max-w-[18ch]">{plain(t.standardsTitle)}</h2>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <ul className="mt-[clamp(48px,5vw,80px)] grid grid-cols-1 gap-x-[clamp(16px,2vw,32px)] border-t border-[var(--kl-encre)] sm:grid-cols-2 lg:grid-cols-5" data-scroll data-reveal="stagger">
             {t.standards.map((s) => (
-              <Badge key={s.label} variant="outline" className="px-4 py-2 text-body-sm">
+              <li key={s.label} className="border-b border-[var(--kl-encre)]/30 py-5 text-[clamp(20px,1.6vw,26px)] font-semibold tracking-[-0.015em]">
                 {s.label}
-              </Badge>
+              </li>
             ))}
-          </div>
-        </Container>
+          </ul>
+        </div>
       </section>
 
       <PageCta t={t} />

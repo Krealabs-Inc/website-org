@@ -1,12 +1,11 @@
 import { Metadata } from "next";
 
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { rich } from "@/components/ui/rich";
 import { getPageTexts } from "@/lib/content/pages";
 import { CALCULATOR } from "@/lib/page-texts/calculator";
 import { PageCta } from "@/components/services/page-cta";
 import { QuoteCalculator } from "@/components/calculator/quote-calculator";
+import { EM_PLAIN, InnerHero, SectionLabel } from "../legal/_components/inner";
 
 export const metadata: Metadata = {
   title: "Calculateur de devis - Estimer le prix de votre projet web",
@@ -25,33 +24,30 @@ export const metadata: Metadata = {
 export default async function CalculateurPage() {
   const t = await getPageTexts(CALCULATOR);
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
-      <section className="pt-32 pb-12 md:pt-40 md:pb-16">
-        <Container>
-          <div className="max-w-4xl">
-            <Eyebrow dot className="mb-6">{t.eyebrow}</Eyebrow>
-            <h1 className="text-display">{rich(t.title)}</h1>
-            <p className="text-body-lg text-[var(--muted-foreground)] mt-8 max-w-2xl">{t.intro}</p>
-          </div>
-        </Container>
-      </section>
+    <main className="kp">
+      <InnerHero label={t.eyebrow} title={rich(t.title, EM_PLAIN)} intro={t.intro} className="!pb-[clamp(48px,5vw,88px)]" />
 
-      <section className="pb-24">
-        <Container>
+      <section className="pb-[clamp(96px,10vw,176px)]" aria-label="Estimation">
+        <div className="kp-wrap">
           <QuoteCalculator />
-        </Container>
+        </div>
       </section>
 
-      <section className="section-y border-t border-[var(--border)]">
-        <Container size="narrow">
-          <div className="max-w-3xl">
-            <Eyebrow className="mb-6">{t.methodEyebrow}</Eyebrow>
-            <h2 className="text-h1 mb-8">{rich(t.methodTitle)}</h2>
-            <p className="text-body text-[var(--muted-foreground)] mb-4 leading-relaxed">{rich(t.methodText1)}</p>
-            <p className="text-body text-[var(--muted-foreground)] mb-4 leading-relaxed">{rich(t.methodText2)}</p>
-            <p className="text-body text-[var(--muted-foreground)] leading-relaxed">{rich(t.methodText3)}</p>
+      {/* Where the estimate comes from, on Prairie */}
+      <section className="kp-prairie kp-section" aria-labelledby="calc-method-title">
+        <div className="kp-wrap kp-grid gap-y-10">
+          <div className="col-span-12 lg:col-span-5" data-scroll data-reveal="up">
+            <SectionLabel n="05">{t.methodEyebrow}</SectionLabel>
+            <h2 id="calc-method-title" className="kp-h2 mt-8">
+              {rich(t.methodTitle, EM_PLAIN)}
+            </h2>
           </div>
-        </Container>
+          <div className="col-span-12 space-y-6 lg:col-span-6 lg:col-start-7 lg:pt-4" data-scroll data-reveal="up">
+            <p className="kp-body">{rich(t.methodText1)}</p>
+            <p className="kp-body">{rich(t.methodText2)}</p>
+            <p className="kp-body">{rich(t.methodText3)}</p>
+          </div>
+        </div>
       </section>
 
       <PageCta t={t} />

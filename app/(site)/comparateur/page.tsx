@@ -1,13 +1,13 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { rich } from "@/components/ui/rich";
 import { getPageTexts } from "@/lib/content/pages";
 import { COMPARATOR } from "@/lib/page-texts/comparator";
 import { PageCta } from "@/components/services/page-cta";
 import { COMPARATORS, COMPARATOR_SLUGS } from "@/lib/comparators";
+import { EM_PLAIN, InnerHero } from "../legal/_components/inner";
 
 export const metadata: Metadata = {
   title: "Comparateurs techniques - Choisir entre 2 stacks",
@@ -26,37 +26,32 @@ export const metadata: Metadata = {
 export default async function ComparatorIndexPage() {
   const t = await getPageTexts(COMPARATOR);
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
-      <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
-        <div className="absolute inset-0 bg-grid bg-grid-fade opacity-50" aria-hidden />
-        <Container className="relative">
-          <div className="max-w-4xl">
-            <Eyebrow dot className="mb-6">{t.eyebrow}</Eyebrow>
-            <h1 className="text-display">{rich(t.title)}</h1>
-            <p className="text-body-lg text-[var(--muted-foreground)] mt-8 max-w-3xl">{t.intro}</p>
-          </div>
-        </Container>
-      </section>
+    <main className="kp">
+      <InnerHero label={t.eyebrow} title={rich(t.title, EM_PLAIN)} intro={t.intro} />
 
-      {/* MATCHUPS: each comparison as a face-off */}
-      <section className="border-t border-[var(--border)] pb-24">
-        <Container>
-          <ul className="vs-list">
-            {COMPARATOR_SLUGS.map((slug) => {
+      {/* MATCHUPS: each comparison as a large editorial row */}
+      <section className="pb-[clamp(96px,10vw,176px)]" aria-label="Comparatifs">
+        <div className="kp-wrap">
+          <ul className="ki-rows">
+            {COMPARATOR_SLUGS.map((slug, i) => {
               const comp = COMPARATORS[slug];
               return (
                 <li key={slug}>
-                  <Link href={`/comparateur/${slug}`} className="vs-row group">
-                    <span className="vs-row-a">{comp.a.name}</span>
-                    <span className="vs-row-mid">vs</span>
-                    <span className="vs-row-b">{comp.b.name}</span>
-                    <span className="vs-row-desc">{comp.description}</span>
+                  <Link href={`/comparateur/${slug}`} className="ki-row">
+                    <span className="kp-label self-start pt-[0.7em]">{String(i + 1).padStart(2, "0")}</span>
+                    <span>
+                      <span className="ki-row-name block">
+                        {comp.a.name} <span className="kp-muted font-semibold">vs</span> {comp.b.name}
+                      </span>
+                      <span className="kp-body mt-4 block max-w-[64ch]">{comp.description}</span>
+                    </span>
+                    <ArrowUpRight className="size-7 lg:size-9" aria-hidden />
                   </Link>
                 </li>
               );
             })}
           </ul>
-        </Container>
+        </div>
       </section>
 
       <PageCta t={t} />

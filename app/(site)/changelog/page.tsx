@@ -1,6 +1,4 @@
 import { Metadata } from "next";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { rich } from "@/components/ui/rich";
 import { getPageTexts } from "@/lib/content/pages";
 import { CHANGELOG_PAGE } from "@/lib/page-texts/changelog";
@@ -169,50 +167,75 @@ const typeMeta: Record<EntryType, { label: string; variant: "default" | "seconda
   fix: { label: "Correction", variant: "success" },
 };
 
+/** Entries grouped by year (newest first), read from their date. */
+function byYear(entries: Entry[]) {
+  const groups: { year: string; entries: Entry[] }[] = [];
+  for (const e of entries) {
+    const year = e.date.match(/\d{4}/)?.[0] ?? "";
+    const last = groups[groups.length - 1];
+    if (last && last.year === year) last.entries.push(e);
+    else groups.push({ year, entries: [e] });
+  }
+  return groups;
+}
+
 export default async function ChangelogPage() {
   const t = await getPageTexts(CHANGELOG_PAGE);
+  const years = byYear(CHANGELOG);
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
-      {/* HERO: a terminal prompt */}
-      <section className="pt-32 pb-12 md:pt-40">
-        <Container size="narrow">
-          <Eyebrow dot className="mb-8">{t.eyebrow}</Eyebrow>
-          <h1 className="text-h1 md:text-display">{rich(t.title)}</h1>
-          <p className="text-body-lg text-[var(--muted-foreground)] mt-8">{t.intro.replace("{n}", String(CHANGELOG.length))}</p>
-        </Container>
+    <main className="kp [&_a:focus-visible]:outline-3 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[var(--kl-citron)]">
+      {/* HERO */}
+      <section className="pt-[clamp(112px,15vh,176px)] pb-[clamp(72px,8vw,128px)]">
+        <div className="kp-wrap kp-rise">
+          <p className="kp-label">{t.eyebrow}</p>
+          <h1 className="kp-h1 mt-8 max-w-[16ch] !text-[clamp(44px,min(6vw,10.5svh),100px)] text-[var(--kl-bocage)] [&_em]:font-[inherit] [&_em]:not-italic">{rich(t.title)}</h1>
+          <p className="kp-body mt-8 max-w-[60ch]">{t.intro.replace("{n}", String(CHANGELOG.length))}</p>
+        </div>
       </section>
 
-      {/* LOG: like a git history, newest first */}
-      <section className="pb-24">
-        <Container size="narrow">
-          <div className="gitlog">
-            <p className="gitlog-cmd">
-              <span>$</span> git log --graph krealabs
+      {/* LOG: newest first, one band per year */}
+      {years.map((group, gi) => (
+        <section key={group.year} className={`kp-section ${gi % 2 === 1 ? "kp-prairie" : "!pt-0"}`} aria-labelledby={`log-${group.year}`}>
+          <div className="kp-wrap">
+            <p id={`log-${group.year}`} className="kp-display text-[var(--kl-bocage)]">
+              {group.year}
             </p>
-            <ol>
-              {CHANGELOG.map((entry, i) => (
-                <li key={entry.version} className={`gitlog-entry is-${entry.type}`}>
-                  <span className="gitlog-node" aria-hidden />
-                  <p className="gitlog-head">
-                    <span className="gitlog-tag">v{entry.version}</span>
-                    {i === 0 && <span className="gitlog-head-ref">HEAD</span>}
-                    <span className="gitlog-date">{entry.date}</span>
-                    <span className="gitlog-type">{typeMeta[entry.type].label}</span>
-                  </p>
-                  {entry.highlights && entry.highlights.length > 0 && (
-                    <h2 className="gitlog-title">{entry.highlights.join(" · ")}</h2>
-                  )}
-                  <ul className="gitlog-items">
-                    {entry.items.map((item, k) => (
-                      <li key={k}>{item}</li>
-                    ))}
-                  </ul>
+            <ol className="mt-[clamp(40px,5vw,80px)] border-t border-[var(--kl-encre)]">
+              {group.entries.map((entry) => (
+                <li key={entry.version} className="kp-grid gap-y-6 border-b border-[var(--kl-encre)] py-[clamp(40px,4.4vw,72px)]">
+                  <div className="col-span-12 lg:col-span-3">
+                    <p className="kp-h2 !text-[clamp(36px,3.6vw,56px)] tabular-nums">v{entry.version}</p>
+                    <p className="kp-label mt-4 flex-wrap gap-y-1">
+                      <span>{entry.date}</span>
+                      <span aria-hidden>·</span>
+                      <span>{typeMeta[entry.type].label}</span>
+                      {entry === CHANGELOG[0] && (
+                        <>
+                          <span aria-hidden>·</span>
+                          <span>HEAD</span>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                  <div className="col-span-12 lg:col-span-8 lg:col-start-5">
+                    {entry.highlights && entry.highlights.length > 0 && (
+                      <h2 className="kp-h3 !text-[clamp(26px,2.6vw,40px)] !leading-[1.1] [text-wrap:balance]">{entry.highlights.join(" · ")}</h2>
+                    )}
+                    <ul className={entry.highlights?.length ? "mt-8" : ""}>
+                      {entry.items.map((item, k) => (
+                        <li key={k} className="kp-body grid grid-cols-[2.5rem_minmax(0,1fr)] border-t border-[var(--border-strong)] py-3 first:border-t-0 first:pt-0">
+                          <span aria-hidden className="kp-label pt-[0.45em]">{String(k + 1).padStart(2, "0")}</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </li>
               ))}
             </ol>
           </div>
-        </Container>
-      </section>
+        </section>
+      ))}
 
       <PageCta t={t} />
     </main>

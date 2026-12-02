@@ -1,0 +1,101 @@
+/* ===================================================================
+   LOCAL PAGES PREMIUM (2026-12): city pages (components/local/city-landing),
+   Rouen sector pages and /agence-web-normandie. Built on the home page's
+   kp-* classes (globals.css, "HOME PREMIUM"); only what utilities can't say.
+   =================================================================== */
+
+/* No accented word on inner pages: CMS *emphasis* keeps the title's weight. */
+.kpl em { font-style: normal; font-weight: inherit; color: inherit; text-decoration: none; }
+
+/* Inner-page hero: big title, one sentence, two buttons, in the first screen. */
+.kpl-hero { padding-top: clamp(112px, 15vh, 176px); padding-bottom: clamp(72px, 8vw, 128px); }
+.kpl-hero .kp-h1 { font-size: clamp(44px, min(6vw, 10.5svh), 100px); color: var(--kl-bocage); overflow-wrap: break-word; }
+@media (max-width: 1023px) {
+  .kpl-hero { padding-top: 104px; }
+}
+
+/* Lines between rows: solid Encre on light bands, softened Ivoire on Bocage. */
+.kpl-rule { border-color: var(--kl-encre); }
+.kp-bocage .kpl-rule { border-color: rgba(247, 246, 242, 0.32); }
+
+/* Editorial link rows (services): number, large name, text, arrow. */
+.kpl-rows { border-top: 1px solid var(--kl-encre); }
+.kp-bocage .kpl-rows { border-top-color: rgba(247, 246, 242, 0.32); }
+.kpl-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 16px;
+  min-height: 44px;
+  padding-block: clamp(24px, 2.6vw, 40px);
+  border-bottom: 1px solid var(--kl-encre);
+}
+.kp-bocage .kpl-row { border-bottom-color: rgba(247, 246, 242, 0.32); }
+@media (min-width: 1024px) {
+  .kpl-row { grid-template-columns: 4rem minmax(0, 6fr) minmax(0, 5fr) auto; gap: 32px; align-items: baseline; }
+}
+.kpl-row-title {
+  font-size: clamp(26px, 3vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.kpl-row svg { transition: transform 400ms var(--kl-ease-out); }
+@media (prefers-reduced-motion: no-preference) {
+  .kpl-row-title { transition: transform 400ms var(--kl-ease-out); }
+  a.kpl-row:hover .kpl-row-title, a.kpl-row:focus-visible .kpl-row-title { transform: translateX(10px); }
+}
+a.kpl-row:hover svg, a.kpl-row:focus-visible svg { transform: rotate(-45deg); }
+
+/* Index of links (sectors, towns): large names in columns, a rule under each. */
+.kpl-index { display: grid; column-gap: clamp(16px, 2vw, 32px); }
+@media (min-width: 768px) { .kpl-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .kpl-index { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kpl-index > li { border-bottom: 1px solid var(--kl-encre); }
+.kpl-index a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding-block: 18px;
+}
+.kpl-index-name { font-size: clamp(22px, 1.9vw, 30px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+.kpl-index a svg { flex-shrink: 0; transition: transform 300ms var(--kl-ease-out); }
+.kpl-index a:hover svg, .kpl-index a:focus-visible svg { transform: translate(3px, -3px); }
+.kpl-index a:hover .kpl-index-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+
+/* FAQ: native details, large questions, a rule between them. */
+.kpl-faq { border-top: 1px solid var(--kl-encre); }
+.kpl-faq details { border-bottom: 1px solid var(--kl-encre); }
+.kpl-faq summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+  padding-block: clamp(22px, 2.2vw, 32px);
+  cursor: pointer;
+  list-style: none;
+}
+.kpl-faq summary::-webkit-details-marker { display: none; }
+.kpl-faq-q { font-size: clamp(21px, 1.8vw, 28px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+.kpl-faq-plus { position: relative; flex-shrink: 0; width: 20px; height: 20px; margin-top: 0.3em; }
+.kpl-faq-plus::before, .kpl-faq-plus::after { content: ""; position: absolute; left: 0; top: 9px; width: 20px; height: 2px; background: currentColor; }
+.kpl-faq-plus::after { transform: rotate(90deg); transition: transform 300ms var(--kl-ease-out); }
+.kpl-faq details[open] .kpl-faq-plus::after { transform: rotate(0deg); }
+.kpl-faq details > p { padding-bottom: clamp(24px, 2.4vw, 36px); max-width: 68ch; white-space: pre-line; }
+.kpl-faq summary:focus-visible { outline: 3px solid var(--kl-citron); outline-offset: 4px; }
+.kp-prairie .kpl-faq summary:focus-visible { outline-color: var(--kl-bocage); }
+
+/* The town's own references, as one static line (no ticker). */
+.kpl-landmarks { display: flex; flex-wrap: wrap; gap: 6px 0; }
+.kpl-landmarks li:not(:last-child)::after { content: "·"; margin-inline: 0.7em; color: var(--kl-gris); }
+
+/* A recommendation, set as a pull quote. */
+.kpl-quote { font-size: clamp(28px, 3.2vw, 52px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; text-wrap: balance; }
+
+/* Focus on every link of these pages, light and dark bands. */
+.kpl a:focus-visible, .kpl summary:focus-visible { outline: 3px solid var(--kl-citron); outline-offset: 4px; }
+.kpl .kp-prairie a:focus-visible { outline-color: var(--kl-bocage); }

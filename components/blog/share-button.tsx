@@ -53,9 +53,9 @@ export function ShareButton({ url, title, description }: ShareButtonProps) {
         type="button"
         onClick={handleNativeShare}
         className={cn(
-          "md:hidden inline-flex items-center gap-2 px-4 h-10 rounded-[var(--radius)]",
-          "border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]",
-          "hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] transition-colors text-body-sm font-medium",
+          "md:hidden inline-flex items-center gap-2 px-4 h-11 rounded-[2px]",
+          "border border-[var(--kl-encre)] bg-transparent text-[var(--foreground)]",
+          "hover:bg-[var(--kl-prairie)] transition-colors text-body-sm font-semibold",
         )}
       >
         <Share2 className="size-4" />
@@ -68,7 +68,7 @@ export function ShareButton({ url, title, description }: ShareButtonProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Partager sur X (Twitter)"
-        className="hidden md:inline-flex size-10 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+        className="hidden md:inline-flex size-11 rounded-[2px] border border-[var(--kl-encre)] bg-transparent hover:bg-[var(--kl-prairie)] items-center justify-center text-[var(--foreground)] transition-colors"
       >
         <Twitter className="size-4" />
       </a>
@@ -77,7 +77,7 @@ export function ShareButton({ url, title, description }: ShareButtonProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Partager sur LinkedIn"
-        className="hidden md:inline-flex size-10 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+        className="hidden md:inline-flex size-11 rounded-[2px] border border-[var(--kl-encre)] bg-transparent hover:bg-[var(--kl-prairie)] items-center justify-center text-[var(--foreground)] transition-colors"
       >
         <Linkedin className="size-4" />
       </a>
@@ -85,7 +85,7 @@ export function ShareButton({ url, title, description }: ShareButtonProps) {
         type="button"
         onClick={handleCopy}
         aria-label="Copier le lien"
-        className="hidden md:inline-flex size-10 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+        className="hidden md:inline-flex size-11 rounded-[2px] border border-[var(--kl-encre)] bg-transparent hover:bg-[var(--kl-prairie)] items-center justify-center text-[var(--foreground)] transition-colors"
       >
         {copied ? <Check className="size-4 text-[var(--success)]" /> : <LinkIcon className="size-4" />}
       </button>

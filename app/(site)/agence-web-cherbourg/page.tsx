@@ -3,6 +3,8 @@ import { Metadata } from "next";
 import { CityLanding } from "@/components/local/city-landing";
 import { getCity } from "@/lib/content/local";
 
+import "../agence-web-rouen/premium-local.css";
+
 
 export async function generateMetadata(): Promise<Metadata> {
   const city = await getCity("cherbourg");

@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { PostList } from "@/components/blog/post-list";
 import { ServiceCta } from "@/components/services/service-cta";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { getPublishedPosts, getIndexableTagSlugs, getOriginalTagFromSlug, slugifyTag } from "@/lib/content/posts";
@@ -63,7 +62,7 @@ export default async function BlogTagPage({ params }: PageProps) {
   if (posts.length === 0) notFound();
 
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp kpb">
       <BreadcrumbSchema
         items={[
           { name: "Accueil", url: BASE_URL },
@@ -75,60 +74,37 @@ export default async function BlogTagPage({ params }: PageProps) {
         ]}
       />
 
-      <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
-        <div className="absolute inset-0 bg-grid bg-grid-fade opacity-40" aria-hidden />
-        <Container className="relative">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-body-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-8 transition-colors"
-          >
-            <ArrowLeft className="size-4" />
-            Tous les articles
-          </Link>
-          <div className="max-w-4xl">
-            <Eyebrow dot className="mb-6">
-              Tag · {tag}
-            </Eyebrow>
-            <h1 className="text-display">
-              {posts.length} article{posts.length > 1 ? "s" : ""}{" "}
-              <em>« {tag} »</em>.
+      <section className="kpb-hero">
+        <div className="kp-wrap">
+          <div className="mb-6">
+            <Link href="/blog" className="kp-link kp-caption">
+              <ArrowLeft className="size-4" aria-hidden />
+              Tous les articles
+            </Link>
+          </div>
+          <div className="kp-rise">
+            <p className="kp-label">Tag · {tag}</p>
+            <h1 className="kpb-title mt-8 max-w-[18ch]">
+              {posts.length} article{posts.length > 1 ? "s" : ""} « {tag} ».
             </h1>
-            <p className="text-body-lg text-[var(--muted-foreground)] mt-8 max-w-2xl">
+            <p className="kp-body mt-8 max-w-[62ch]">
               Articles écrits par l&apos;équipe Krealabs couvrant{" "}
-              <strong className="text-[var(--foreground)]">{tag}</strong>.
+              <strong>{tag}</strong>.
               Retours d&apos;expérience, méthodes, points de vue d&apos;une agence
               digitale à Rouen.
             </p>
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="border-t border-[var(--border)] py-16">
-        <Container>
-          <ol className="journal-index">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <Link href={`/blog/${post.slug}`} className="journal-row group">
-                  <span className="journal-meta">{post.date}</span>
-                  <span className="journal-cat">{post.category}</span>
-                  <span>
-                    <span className="journal-row-title">{post.title}</span>
-                    <span className="journal-excerpt">{post.excerpt}</span>
-                  </span>
-                  <span className="journal-meta text-right">{post.readTime}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </Container>
+      <section className="kp-section !pt-[clamp(56px,6vw,112px)]">
+        <div className="kp-wrap">
+          <PostList posts={posts} />
+        </div>
       </section>
 
       <ServiceCta
-        title={
-          <>
-            On parle de votre <em>projet</em> ?
-          </>
-        }
+        title="On parle de votre projet ?"
         primaryLabel="Prendre rendez-vous"
       />
     </main>

@@ -2174,12 +2174,12 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 
 /* ---------- Hero ---------- */
 /* Entrance in pure CSS: fade + 24 px, 700 ms, 60 ms cascade, starts with the first paint. */
-@keyframes kp-rise { from { opacity: 0; transform: translate3d(0, 24px, 0); } }
 /* The headline only slides: it is the LCP, so it paints opaque from the first frame. */
 @keyframes kp-slide { from { transform: translate3d(0, 24px, 0); } }
 @media (prefers-reduced-motion: no-preference) {
-  .kp-rise > * { animation: kp-rise 700ms var(--kl-ease) backwards; }
-  .kp-rise > h1 { animation-name: kp-slide; }
+  /* Slide only (no fade): whichever hero element is the LCP (the title, or
+     a long intro paragraph) paints opaque from the first frame. */
+  .kp-rise > * { animation: kp-slide 700ms var(--kl-ease) backwards; }
   .kp-rise > :nth-child(2) { animation-delay: 60ms; }
   .kp-rise > :nth-child(3) { animation-delay: 120ms; }
   .kp-rise > :nth-child(4) { animation-delay: 180ms; }

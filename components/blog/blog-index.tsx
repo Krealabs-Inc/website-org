@@ -5,12 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Search, X } from "lucide-react";
 
-import { Container } from "@/components/ui/container";
+import { PostList } from "@/components/blog/post-list";
 import { PageCta } from "@/components/services/page-cta";
 import type { PageValues } from "@/lib/page-texts/define";
 import type { BLOG_PAGE } from "@/lib/page-texts/blog-page";
 import type { BlogPost } from "@/lib/blog-data";
-import { cn } from "@/lib/utils";
 
 const CATEGORIES = ["Tous", "WordPress", "Web", "Mobile", "SEO", "Outils"];
 
@@ -90,145 +89,146 @@ export function BlogIndex({ published, t }: { published: BlogPost[]; t: PageValu
   };
 
   return (
-    <main className="bg-[var(--background)] text-[var(--foreground)]">
+    <main className="kp kpb">
       {/* MASTHEAD: a journal, not a card grid */}
-      <section className="pt-32 md:pt-40">
-        <Container>
-          <div className="journal-mast">
-            <p className="text-caption">{t.mastLeft}</p>
-            <h1 className="journal-title">{t.title}</h1>
-            <p className="text-caption">{published.length} articles</p>
+      <section className="kpb-hero">
+        <div className="kp-wrap">
+          <div className="flex items-baseline justify-between gap-6 border-b border-[var(--kl-encre)] pb-4">
+            <p className="kp-label">{t.mastLeft}</p>
+            <p className="kp-label">{published.length} articles</p>
           </div>
-          <p className="text-body-lg text-[var(--muted-foreground)] mx-auto mt-8 max-w-2xl text-center">{t.intro}</p>
-          <nav className="journal-tabs" aria-label="Rubriques">
-            {CATEGORIES.map((cat) => (
-              <button key={cat} type="button" onClick={() => setActive(cat)} aria-pressed={active === cat} className={cn("journal-tab", active === cat && "is-active")}>
-                {cat}
-              </button>
-            ))}
-          </nav>
+          <div className="kp-grid mt-[clamp(32px,4vw,64px)] items-end gap-y-8">
+            <h1 className="kpb-masthead kp-rise col-span-12 lg:col-span-7">{t.title}</h1>
+            <p className="kp-body col-span-12 max-w-[56ch] lg:col-span-5">{t.intro}</p>
+          </div>
 
-          {/* FILTERS: search, date, reading time, order */}
-          <div className="journal-filters" role="search" aria-label="Filtrer les articles">
-            <label className="journal-search">
-              <Search className="size-4 shrink-0" aria-hidden />
-              <span className="sr-only">Rechercher un article</span>
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher un article" />
+          {/* SECTIONS (tabs) and FILTERS: search, date, reading time, order */}
+          <div className="mt-[clamp(48px,6vw,96px)]">
+            <p id="kpb-tabs-label" className="kp-label">Rubriques</p>
+            <nav className="kpb-tabs mt-2" aria-labelledby="kpb-tabs-label">
+              {CATEGORIES.map((cat) => (
+                <button key={cat} type="button" onClick={() => setActive(cat)} aria-pressed={active === cat} className="kpb-tab">
+                  {cat}
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          <div className="kpb-filters mt-8" role="search" aria-label="Filtrer les articles">
+            <label className="kpb-field">
+              <span className="kp-label">Rechercher un article</span>
+              <span className="kpb-control">
+                <Search className="size-5 shrink-0" aria-hidden />
+                <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
+              </span>
             </label>
-            <label className="journal-select">
-              <span className="sr-only">Date de publication</span>
-              <select value={period} onChange={(e) => setPeriod(e.target.value)}>
-                <option value="all">Toutes les dates</option>
-                {periods.map(({ year, months }) => (
-                  <optgroup key={year} label={year}>
-                    <option value={year}>Toute l’année {year}</option>
-                    {months.map((m) => (
-                      <option key={m} value={m}>
-                        {MONTHS[Number(m.slice(5, 7)) - 1].replace(/^./, (c) => c.toUpperCase())} {year}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
+            <label className="kpb-field">
+              <span className="kp-label">Date de publication</span>
+              <span className="kpb-control kpb-control--select">
+                <select value={period} onChange={(e) => setPeriod(e.target.value)}>
+                  <option value="all">Toutes les dates</option>
+                  {periods.map(({ year, months }) => (
+                    <optgroup key={year} label={year}>
+                      <option value={year}>Toute l’année {year}</option>
+                      {months.map((m) => (
+                        <option key={m} value={m}>
+                          {MONTHS[Number(m.slice(5, 7)) - 1].replace(/^./, (c) => c.toUpperCase())} {year}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </span>
             </label>
-            <label className="journal-select">
-              <span className="sr-only">Durée de lecture</span>
-              <select value={readTime} onChange={(e) => setReadTime(e.target.value as typeof readTime)}>
-                {READ_TIMES.map((r) => (
-                  <option key={r.value} value={r.value}>{r.label}</option>
-                ))}
-              </select>
+            <label className="kpb-field">
+              <span className="kp-label">Durée de lecture</span>
+              <span className="kpb-control kpb-control--select">
+                <select value={readTime} onChange={(e) => setReadTime(e.target.value as typeof readTime)}>
+                  {READ_TIMES.map((r) => (
+                    <option key={r.value} value={r.value}>{r.label}</option>
+                  ))}
+                </select>
+              </span>
             </label>
-            <label className="journal-select">
-              <span className="sr-only">Ordre</span>
-              <select value={order} onChange={(e) => setOrder(e.target.value as "desc" | "asc")}>
-                <option value="desc">Plus récents d’abord</option>
-                <option value="asc">Plus anciens d’abord</option>
-              </select>
+            <label className="kpb-field">
+              <span className="kp-label">Ordre</span>
+              <span className="kpb-control kpb-control--select">
+                <select value={order} onChange={(e) => setOrder(e.target.value as "desc" | "asc")}>
+                  <option value="desc">Plus récents d’abord</option>
+                  <option value="asc">Plus anciens d’abord</option>
+                </select>
+              </span>
             </label>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* LEAD STORY */}
+      {/* LEAD STORY, in large format */}
       {featured && active === "Tous" && !filtering && (
-        <section>
-          <Container>
-            <Link href={`/blog/${featured.slug}`} className="journal-lead group">
-              <div>
-                <p className="text-caption">À la une · {featured.category}</p>
-                <h2 className="journal-lead-title">{featured.title}</h2>
-                <p className="text-body-lg text-[var(--muted-foreground)] mt-6">{featured.excerpt}</p>
-                <p className="mt-8 inline-flex items-center gap-4 text-caption">
+        <section className="mt-[clamp(56px,7vw,112px)]">
+          <div className="kp-wrap">
+            <Link href={`/blog/${featured.slug}`} className="kpb-lead kp-grid items-center gap-y-8">
+              {featured.image && (
+                <div className="kpb-lead-media col-span-12 lg:col-span-7">
+                  <Image src={featured.image} alt="" fill priority fetchPriority="high" sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                </div>
+              )}
+              <div className={featured.image ? "col-span-12 lg:col-span-5" : "col-span-12 lg:col-span-9"}>
+                <p className="kp-label">À la une · {featured.category}</p>
+                <h2 className="kpb-lead-title mt-6">{featured.title}</h2>
+                <p className="kp-body mt-6">{featured.excerpt}</p>
+                <p className="kpb-meta kp-caption mt-8">
                   <span>{featured.date}</span>
                   <span>{featured.readTime}</span>
-                  <span className="inline-flex items-center gap-1.5 text-[var(--accent)]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
                     Lire
-                    <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="size-4" aria-hidden />
                   </span>
                 </p>
               </div>
-              {featured.image && (
-                <div className="journal-lead-image">
-                  <Image src={featured.image} alt="" fill priority fetchPriority="high" sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-                </div>
-              )}
             </Link>
-          </Container>
+          </div>
         </section>
       )}
 
       {/* INDEX: the table of contents */}
-      <section className="section-y">
-        <Container>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-caption" aria-live="polite">
+      <section className="kp-section !pt-[clamp(72px,8vw,140px)]">
+        <div className="kp-wrap">
+          <div className="mb-6 flex min-h-11 flex-wrap items-center justify-between gap-3">
+            <p className="kp-label" aria-live="polite">
               {active === "Tous" ? "Sommaire" : `Rubrique · ${active}`}
               {(filtering || active !== "Tous") && ` · ${list.length} article${list.length > 1 ? "s" : ""}`}
             </p>
             {(filtering || active !== "Tous") && (
-              <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 text-caption hover:text-[var(--foreground)]">
-                <X className="size-3.5" aria-hidden />
+              <button type="button" onClick={reset} className="kp-link kp-caption">
+                <X className="size-4" aria-hidden />
                 Effacer les filtres
               </button>
             )}
           </div>
           {list.length === 0 ? (
-            <p className="text-body text-[var(--muted-foreground)] py-20 text-center">
+            <p className="kp-body border-t border-[var(--kl-encre)] py-20">
               {filtering ? "Aucun article ne correspond à ces filtres." : t.empty}
             </p>
           ) : (
-            <ol className="journal-index">
-              {list.map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className="journal-row group">
-                    <span className="journal-meta">{post.date}</span>
-                    <span className="journal-cat">{post.category}</span>
-                    <span>
-                      <span className="journal-row-title">{post.title}</span>
-                      <span className="journal-excerpt">{post.excerpt}</span>
-                    </span>
-                    <span className="journal-meta text-right">{post.readTime}</span>
+            <PostList posts={list} />
+          )}
+
+          {/* Crawlable links to each section page (the tabs above only filter) */}
+          <nav aria-label="Pages des rubriques" className="mt-[clamp(72px,8vw,128px)] flex flex-col gap-4 md:flex-row md:items-baseline md:gap-12">
+            <span className="kp-label shrink-0">Toutes les rubriques</span>
+            <ul className="flex flex-wrap gap-x-8 gap-y-1">
+              {CATEGORIES.slice(1).map((cat) => (
+                <li key={cat}>
+                  <Link href={`/blog/category/${cat.toLowerCase()}`} className="kp-link kp-body">
+                    {cat}
+                    <ArrowUpRight className="size-4" aria-hidden />
                   </Link>
                 </li>
               ))}
-            </ol>
-          )}
-        </Container>
-      </section>
-
-      {/* Crawlable links to each section page (the tabs above only filter) */}
-      <section className="pb-16">
-        <Container>
-          <nav aria-label="Pages des rubriques" className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-8">
-            <span className="text-caption mr-2">Toutes les rubriques</span>
-            {CATEGORIES.slice(1).map((cat) => (
-              <Link key={cat} href={`/blog/category/${cat.toLowerCase()}`} className="contact-pill hover:text-[var(--foreground)]">
-                {cat}
-              </Link>
-            ))}
+            </ul>
           </nav>
-        </Container>
+        </div>
       </section>
 
       <PageCta t={t} />

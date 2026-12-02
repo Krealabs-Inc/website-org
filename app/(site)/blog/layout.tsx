@@ -1,5 +1,7 @@
 import { Metadata } from "next";
 
+import "./premium-blog.css";
+
 export const metadata: Metadata = {
   title: "Blog - Journal & expertise web",
   description:

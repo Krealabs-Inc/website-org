@@ -1,0 +1,133 @@
+/* ===================================================================
+   BLOG PREMIUM (2026-12): /blog, /blog/[slug], /blog/category, /blog/tag.
+   Imported by app/(site)/blog/layout.tsx. Built on the kp-* classes of
+   globals.css ("HOME PREMIUM"); only what utilities can't say.
+   =================================================================== */
+
+/* No accented word on inner pages. */
+.kpb em { font-style: normal; font-weight: inherit; color: inherit; text-decoration: none; }
+.kpb a:focus-visible, .kpb button:focus-visible, .kpb summary:focus-visible { outline: 3px solid var(--kl-citron); outline-offset: 4px; }
+.kpb .kp-prairie a:focus-visible { outline-color: var(--kl-bocage); }
+
+.kpb-hero { padding-top: clamp(112px, 15vh, 176px); }
+.kpb-masthead { font-size: clamp(64px, 12vw, 200px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.88; color: var(--kl-bocage); }
+.kpb-title { font-size: clamp(40px, min(5.6vw, 10svh), 92px); font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; color: var(--kl-bocage); }
+
+/* Section tabs: flat text buttons, a solid bar under the active one. */
+.kpb-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2.4vw, 40px); border-bottom: 1px solid var(--kl-encre); }
+.kpb-tab {
+  position: relative;
+  min-height: 52px;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--kl-gris);
+  transition: color 150ms ease;
+}
+.kpb-tab:hover { color: var(--kl-encre); }
+.kpb-tab[aria-pressed="true"] { color: var(--kl-encre); }
+.kpb-tab[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--kl-encre); }
+
+/* Filters: rectangular fields, 52 px, visible labels. */
+.kpb-filters { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .kpb-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .kpb-filters { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); } }
+.kpb-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.kpb-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid var(--kl-encre);
+  border-radius: 2px;
+  background: var(--kl-ivoire);
+  color: var(--kl-encre);
+  font-size: 17px;
+}
+.kpb-control:focus-within { outline: 3px solid var(--kl-citron); outline-offset: 2px; }
+.kpb-control input, .kpb-control select { flex: 1; min-width: 0; height: 100%; background: transparent; color: inherit; font: inherit; outline: none; border: 0; box-shadow: none !important; }
+.kpb-control input::placeholder { color: var(--kl-gris); }
+.kpb-control select { appearance: none; cursor: pointer; padding-right: 22px; }
+.kpb-control--select { position: relative; }
+.kpb-control--select::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* Lead story in large format. */
+.kpb-lead-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--kl-prairie); }
+.kpb-lead-media img { transition: transform 600ms var(--kl-ease-out); }
+.kpb-lead:hover .kpb-lead-media img { transform: scale(1.03); }
+.kpb-lead-title { font-size: clamp(36px, 4.4vw, 72px); font-weight: 750; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+.kpb-lead:hover .kpb-lead-title { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+
+/* The article list: date and section, a large title, the excerpt. */
+.kpb-list { border-top: 1px solid var(--kl-encre); }
+.kpb-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-block: clamp(28px, 3vw, 44px);
+  border-bottom: 1px solid var(--kl-encre);
+}
+@media (min-width: 1024px) {
+  .kpb-row { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr); column-gap: clamp(16px, 2vw, 32px); align-items: baseline; }
+}
+.kpb-row-title { display: block; font-size: clamp(26px, 2.6vw, 42px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
+.kpb-row:hover .kpb-row-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+.kpb-row-excerpt { display: block; margin-top: 12px; max-width: 64ch; }
+.kpb-row svg { transition: transform 300ms var(--kl-ease-out); }
+.kpb-row:hover svg { transform: translate(3px, -3px); }
+
+/* ---------- Article ---------- */
+.kpb-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; }
+.kpb-meta > *:not(:last-child)::after { content: "·"; margin-inline: 0.7em; }
+.kpb-cover { position: relative; aspect-ratio: 16 / 8; overflow: hidden; background: var(--kl-prairie); }
+@media (max-width: 767px) { .kpb-cover { aspect-ratio: 4 / 3; } }
+
+/* Reading column: 65-75 characters, 19-20 px, generous heading spacing. */
+.kpb .read-layout { gap: 56px; }
+@media (min-width: 1024px) { .kpb .read-layout { grid-template-columns: 240px minmax(0, 70ch); justify-content: start; column-gap: clamp(48px, 6vw, 120px); } }
+.kpb-prose { font-size: clamp(18px, 1.3vw, 20px); line-height: 1.65; }
+.kpb-prose p { max-width: 70ch; text-wrap: pretty; }
+.kpb-prose p a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; color: inherit !important; font-weight: 600; }
+.kpb-prose p a:hover { text-decoration-thickness: 3px; opacity: 1 !important; }
+.kpb-intro { font-size: clamp(21px, 1.6vw, 25px); line-height: 1.5; font-weight: 500; }
+.kpb-prose section + section { margin-top: clamp(64px, 6vw, 96px); }
+.kpb-prose h2 { font-size: clamp(30px, 2.8vw, 44px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; margin-bottom: 24px; }
+.kpb-prose pre {
+  margin-top: 32px;
+  padding: clamp(20px, 2vw, 32px);
+  overflow-x: auto;
+  border-radius: 0;
+  background: var(--kl-encre);
+  color: var(--kl-ivoire);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.kpb-prose pre code { font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+.kpb-prose pre:focus-visible { outline: 3px solid var(--kl-citron); outline-offset: 4px; }
+
+/* Table of contents (ArticleReader markup): readable sizes, solid colours. */
+.kpb .read-toc a { font-size: 15px; color: var(--kl-gris); min-height: 44px; align-items: start; }
+.kpb .read-toc a span { font-size: 12.5px; color: inherit; font-family: inherit; font-weight: 600; letter-spacing: 0.08em; }
+.kpb .read-toc a:hover, .kpb .read-toc a.is-active { color: var(--kl-encre); }
+.kpb .read-toc a.is-active { border-left-color: var(--kl-encre); }
+.kpb .read-toc ol { border-left-color: var(--kl-encre); }
+.kpb .read-bar { background: var(--kl-bocage); }
+
+/* Tags: plain links in a line. */
+.kpb-tags { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.kpb-tags a, .kpb-tags span { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; }
+.kpb-tags a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.kpb-tags a:hover { text-decoration-thickness: 3px; }

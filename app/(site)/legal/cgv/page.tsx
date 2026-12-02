@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 export default function CGVPage() {
   return (
     <LegalPage
+      numbered={false}
       eyebrow="Légal"
       title="Conditions générales de vente"
       lastUpdated="13 mai 2026"

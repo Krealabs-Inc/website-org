@@ -67,7 +67,9 @@ export function ReactDemo() {
         ))}
         {nodes.map((n) => (
           <g key={n.id} className={lit.has(n.id) ? "dr-node is-lit" : "dr-node"} transform={`translate(${n.x} ${n.y})`}>
-            <rect x="-38" y="-16" width="76" height="32" rx="10" />
+            {/* Opaque base, so the lit edges never show through the node. */}
+            <rect x="-38" y="-16" width="76" height="32" rx="2" className="dr-node-base" />
+            <rect x="-38" y="-16" width="76" height="32" rx="2" />
             <text textAnchor="middle" dy="5">
               {n.label}
             </text>
