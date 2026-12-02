@@ -23,7 +23,7 @@ export type KpHeroTexts = {
 const LOGOS = [
   { src: "/assets/clients/LOGO_UNILASALLE.png", alt: "UniLaSalle", w: 1339, h: 640, show: 52 },
   { src: "/assets/clients/logo-main-vert.png", alt: "Main Verte", w: 1920, h: 739, show: 50 },
-  { src: "/assets/clients/logo-traversia.png", alt: "Traversia", w: 387, h: 89, show: 28 },
+  { src: "/assets/clients/logo-traversia-officiel.png", alt: "Traversia", w: 539, h: 264, show: 50 },
   { src: "/assets/clients/logo-pas-de-serie.png", alt: "Pas de Série", w: 546, h: 346, show: 48 },
   { src: "/assets/clients/logo-meli-melo-texte.png", alt: "Méli-Mélo Studio", w: 560, h: 366, show: 52 },
 ];
