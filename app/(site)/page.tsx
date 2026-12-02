@@ -7,6 +7,7 @@ import { KpStudio } from "@/components/home/premium/studio-band";
 import { KpMethod } from "@/components/home/premium/method";
 import { KpQuotes } from "@/components/home/premium/quotes";
 import { isTodo } from "@/components/home/premium/fill";
+import { HomeThreeGate } from "@/components/home/premium/three/gate";
 import { KpTeam } from "@/components/home/premium/team";
 import { KpFinalCta } from "@/components/home/premium/final-cta";
 import { getPageTexts } from "@/lib/content/pages";
@@ -50,6 +51,7 @@ export default async function HomePage() {
       <KpQuotes title={t.kpQuotesTitle} quotes={t.kpQuotes} />
       <KpTeam title={t.kpTeamTitle} text={t.kpTeamText} n={hasQuotes ? "07" : "06"} />
       <KpFinalCta title={t.kpCtaTitle} button={t.kpCtaButton} studio={t.kpCtaStudio} n={hasQuotes ? "08" : "07"} />
+      <HomeThreeGate />
     </main>
   );
 }

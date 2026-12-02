@@ -281,13 +281,13 @@ export function Footer() {
             the bottom bar (desktop only). In the flow, with a minimum height,
             so the fit check above counts it. */}
         <div aria-hidden data-spacer className="relative hidden min-h-[64px] flex-1 overflow-hidden md:block [container-type:size]">
+          {/* Drawn by CSS (::before) so it is not read as text, by screen readers or contrast checks. */}
           <span
-            className="pointer-events-none absolute inset-x-0 -bottom-[0.18em] select-none text-center font-extrabold leading-[0.8] tracking-[-0.055em] whitespace-nowrap"
+            data-word="krealabs"
+            className="kl-watermark pointer-events-none absolute inset-x-0 -bottom-[0.18em] select-none text-center font-extrabold leading-[0.8] tracking-[-0.055em] whitespace-nowrap"
             // Sized to the free band (container units): letters are only ever cut at the bottom.
             style={{ fontSize: "min(21.5vw, 175cqh, 420px)", color: "color-mix(in srgb, var(--kl-lin) 8%, transparent)" }}
-          >
-            krealabs
-          </span>
+          />
         </div>
 
         {/* Bottom bar */}

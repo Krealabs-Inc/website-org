@@ -2,12 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { useScroll } from "motion/react";
 
 import { Button } from "@/components/ui/button";
-import { GlassLayer } from "@/components/patterns/glass";
 import { rich } from "@/components/ui/rich";
 
 export type KpHeroTexts = {
@@ -45,17 +42,17 @@ function PiecesStill() {
  * buttons in the first screen, client logos at the bottom.
  */
 export function KpHero({ t }: { t: KpHeroTexts }) {
-  const ref = useRef<HTMLElement>(null);
-  // Pieces lock into the logo as the hero scrolls away.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-
   return (
-    <section ref={ref} className="kp-hero" aria-labelledby="kp-hero-title">
+    <section className="kp-hero" aria-labelledby="kp-hero-title">
       <div className="kp-hero-main">
         <div className="kp-wrap kp-grid w-full items-center gap-y-6">
-          {/* Scene first in the DOM order on phones (above the title), right column on desktop. */}
-          <div className="kp-hero-scene col-span-12 lg:order-2 lg:col-span-5 lg:h-[min(62svh,640px)]" aria-hidden>
-            <GlassLayer shape="knot" layout="contained" progress={scrollYProgress} observe={ref} fallback={<PiecesStill />} />
+          {/* 3D slot (home-three draws the pieces here; they can be grabbed and
+              spun). Above the title on phones, right columns on desktop,
+              bleeding into the right margin, never over the text. */}
+          <div data-three="hero" className="kp-hero-scene kp-grab col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8" aria-hidden>
+            <div className="kp-2d absolute inset-0">
+              <PiecesStill />
+            </div>
           </div>
 
           {/* CSS entrance (no JS wait): the headline is the LCP and must paint at once. */}

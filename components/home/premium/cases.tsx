@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 
 import { Fill, SectionLabel } from "./fill";
+import { setCaseHover } from "./three/bus";
 
 export type KpCase = {
   slug: string;
@@ -52,12 +53,20 @@ function CaseStage({ c, index, onHover }: { c: KpCase; index: number; onHover: (
       ref={ref}
       href={`/clients#${c.slug}`}
       className="kp-case group"
-      onPointerEnter={() => onHover(true)}
-      onPointerLeave={() => onHover(false)}
+      onPointerEnter={() => {
+        onHover(true);
+        setCaseHover(c.slug, true);
+      }}
+      onPointerLeave={() => {
+        onHover(false);
+        setCaseHover(c.slug, false);
+      }}
       aria-label={`Voir le projet ${c.name}`}
     >
-      <div className="kp-case-stage">
-        <motion.div className="kp-case-media" style={{ y }}>
+      {/* 3D slot: on large screens the screen and phone are drawn here in 3D,
+          with these same captures; the images stay as the fallback. */}
+      <div className="kp-case-stage" data-three="case" data-slug={c.slug}>
+        <motion.div className="kp-case-media kp-2d" style={{ y }}>
           <div className="kp-case-zoom">
             <div className="kp-case-desktop">
               <Image

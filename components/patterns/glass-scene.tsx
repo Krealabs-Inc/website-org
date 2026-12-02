@@ -15,7 +15,7 @@ export type GlassShape = "knot" | "torus" | "icosahedron" | "phone" | "sphere" |
  * center: the object stands centred under a centred headline and turns
  * toward the viewer as you scroll (mobile apps hero).
  */
-export type GlassLayout = "travel" | "aside" | "center" | "contained";
+export type GlassLayout = "travel" | "aside" | "center";
 
 export interface GlassSceneProps {
   shape: GlassShape;
@@ -32,8 +32,8 @@ export interface GlassSceneProps {
  * montre dispersées, puis assemblées en logo au fil du défilement ; chaque
  * page de service garde une seule pièce.
  */
-const C = { bocage: "#173F31", colza: "#F4C21B", pommier: "#F2B8C6", lin: "#F7F6F2" };
-const DEPTH = 0.34;
+export const C = { bocage: "#173F31", colza: "#F4C21B", pommier: "#F2B8C6", lin: "#F7F6F2" };
+export const DEPTH = 0.34;
 
 function quarterGeometry() {
   const shape = new THREE.Shape();
@@ -46,13 +46,13 @@ function quarterGeometry() {
   return g;
 }
 
-function PieceMaterial({ color }: { color: string }) {
+export function PieceMaterial({ color }: { color: string }) {
   return <meshPhysicalMaterial color={color} roughness={0.55} metalness={0} clearcoat={0.25} clearcoatRoughness={0.4} envMapIntensity={0.6} />;
 }
 
-type PieceKind = "square" | "disc" | "quarter";
+export type PieceKind = "square" | "disc" | "quarter";
 
-function Piece({ kind, color }: { kind: PieceKind; color: string }) {
+export function Piece({ kind, color }: { kind: PieceKind; color: string }) {
   const quarter = useMemo(() => (kind === "quarter" ? quarterGeometry() : null), [kind]);
   if (kind === "square") {
     return (
@@ -89,7 +89,7 @@ const SCATTERED: Record<PieceKind, { pos: [number, number, number]; rot: [number
 };
 
 /** The home hero: three pieces that follow the pointer and lock into the logo. */
-function Assembly({ progress, reduced, light }: { progress: MotionValue<number>; reduced: boolean; light: boolean }) {
+export function Assembly({ progress, reduced, light }: { progress: Pick<MotionValue<number>, "get">; reduced: boolean; light: boolean }) {
   const squareRef = useRef<THREE.Group>(null);
   const discRef = useRef<THREE.Group>(null);
   const quarterRef = useRef<THREE.Group>(null);
@@ -157,9 +157,7 @@ function GlassObject({ shape, layout, progress, reduced }: Omit<GlassSceneProps,
       ? [wide ? viewport.width * 0.2 : 0, wide ? 0 : viewport.height * 0.25, 0]
       : layout === "center"
         ? [0, -1.35, 0]
-        : layout === "contained"
-          ? [0, 0, 0]
-          : [wide ? viewport.width * 0.24 : 0, wide ? 0 : 1, 0];
+        : [wide ? viewport.width * 0.24 : 0, wide ? 0 : 1, 0];
 
   // Damped toward its target every frame, so a fast flick never snaps it.
   useFrame((state, delta) => {
@@ -176,12 +174,6 @@ function GlassObject({ shape, layout, progress, reduced }: Omit<GlassSceneProps,
       // Phones: small pieces in the free space above the headline.
       y = wide ? 0 : THREE.MathUtils.lerp(viewport.height * 0.25, viewport.height * 0.2, p);
       scale = (wide ? 0.82 : 0.36) * THREE.MathUtils.lerp(1, 0.85, p);
-    } else if (layout === "contained") {
-      // The canvas is the hero's own column: the pieces stay inside it,
-      // sized to fit, so they never reach the headline.
-      x = 0;
-      y = -p * 0.25;
-      scale = Math.min(viewport.width / 5, viewport.height / 4.6);
     } else if (layout === "center") {
       x = 0;
       y = -1.35 + p * 1.1;
