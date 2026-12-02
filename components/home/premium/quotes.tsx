@@ -6,6 +6,10 @@ export type KpQuote = { quote: string; name: string; role: string; photo: string
 
 /** 06 — Témoignages: two large typographic quotes, on Prairie. */
 export function KpQuotes({ title, quotes }: { title: string; quotes: KpQuote[] }) {
+  // Never show placeholder or made-up quotes: no real quote, no section.
+  const real = quotes.filter((q) => q.quote && !isTodo(q.quote) && q.name && !isTodo(q.name));
+  if (real.length === 0) return null;
+  quotes = real;
   return (
     <section className="kp-prairie kp-section" aria-labelledby="kp-quotes-title">
       <div className="kp-wrap">

@@ -90,18 +90,18 @@ export const HOME = definePage({
       label: "Accueil · études de cas (résultat chiffré fourni par le client)",
       list: { slug: { label: "Projet (slug)" }, result: { label: "Résultat chiffré" }, resultLabel: { label: "Ce que mesure le chiffre", long: true } },
       default: [
-        { slug: "iliass", result: "[À REMPLIR]", resultLabel: "[À REMPLIR] : chiffre fourni par UniLaSalle (ex. membres inscrits, contenus publiés)" },
-        { slug: "main-verte", result: "[À REMPLIR]", resultLabel: "[À REMPLIR] : chiffre fourni par Main Verte (ex. demandes de devis par mois)" },
-        { slug: "traversia", result: "[À REMPLIR]", resultLabel: "[À REMPLIR] : chiffre fourni par Traversia (ex. réservations en ligne)" },
+        { slug: "iliass", result: "3 langues", resultLabel: "Français, anglais et espagnol : chaque membre du réseau retrouve projets, événements et ressources dans sa langue." },
+        { slug: "main-verte", result: "100 % des pages", resultLabel: "mènent à la demande de devis : les visiteurs voient les chantiers, puis demandent leur devis sans chercher le formulaire." },
+        { slug: "traversia", result: "3 parcours", resultLabel: "comparés sur des critères concrets (distance, dénivelé, durée, tarif) avant de réserver, sans appeler." },
       ],
     },
     kpFigures: {
       label: "Accueil · chiffres",
       list: { value: { label: "Valeur" }, label: { label: "Libellé" } },
       default: [
-        { value: "[À REMPLIR]", label: "projets livrés" },
-        { value: "[À REMPLIR]", label: "pour une première réponse" },
-        { value: "[À REMPLIR]", label: "du code remis au client" },
+        { value: "5", label: "sites clients en ligne" },
+        { value: "24 h", label: "ouvrées pour une première réponse" },
+        { value: "100 %", label: "du code et des accès remis au client" },
       ],
     },
     kpServicesTitle: { label: "Accueil · services · titre", default: "Ce qu’on construit pour vous." },
@@ -111,12 +111,10 @@ export const HOME = definePage({
     kpMethodTitle: { label: "Accueil · méthode · titre", default: "Quatre étapes, et vous savez toujours où l’on en est." },
     kpQuotesTitle: { label: "Accueil · témoignages · titre", default: "Ce qu’en disent nos clients." },
     kpQuotes: {
-      label: "Accueil · témoignages",
+      label: "Accueil · témoignages (vide = section masquée ; citations réelles et validées par écrit uniquement)",
       list: { quote: { label: "Citation", long: true }, name: { label: "Nom" }, role: { label: "Poste et entreprise" }, photo: { label: "Photo (adresse)" }, logo: { label: "Logo (adresse)" } },
-      default: [
-        { quote: "[À REMPLIR] : citation exacte du client, validée par écrit.", name: "[À REMPLIR]", role: "[À REMPLIR]", photo: "", logo: "" },
-        { quote: "[À REMPLIR] : citation exacte du client, validée par écrit.", name: "[À REMPLIR]", role: "[À REMPLIR]", photo: "", logo: "" },
-      ],
+      // Empty until real, written-approved quotes exist: the section stays hidden.
+      default: [],
     },
     kpTeamTitle: { label: "Accueil · équipe · titre", default: "Vous parlez directement à ceux qui construisent." },
     kpTeamText: { label: "Accueil · équipe · texte", long: true, default: "Pas de commercial entre vous et votre projet : les quatre personnes qui conçoivent et développent votre site sont celles qui vous répondent." },

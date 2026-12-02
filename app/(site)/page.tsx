@@ -6,6 +6,7 @@ import { KpServices } from "@/components/home/premium/services";
 import { KpStudio } from "@/components/home/premium/studio-band";
 import { KpMethod } from "@/components/home/premium/method";
 import { KpQuotes } from "@/components/home/premium/quotes";
+import { isTodo } from "@/components/home/premium/fill";
 import { KpTeam } from "@/components/home/premium/team";
 import { KpFinalCta } from "@/components/home/premium/final-cta";
 import { getPageTexts } from "@/lib/content/pages";
@@ -34,6 +35,9 @@ export default async function HomePage() {
     return p ? [{ slug: p.slug, name: p.name }] : [];
   });
 
+  // Testimonials only show once real quotes are in the CMS; numbering follows.
+  const hasQuotes = t.kpQuotes.some((q) => q.quote && !isTodo(q.quote) && q.name && !isTodo(q.name));
+
   return (
     <main className="kp">
       <OrganizationSchema />
@@ -44,8 +48,8 @@ export default async function HomePage() {
       <KpStudio title={t.kpStudioTitle} text={t.studioText} cta={t.kpStudioCta} steps={t.studioSteps} />
       <KpMethod title={t.kpMethodTitle} steps={t.steps} />
       <KpQuotes title={t.kpQuotesTitle} quotes={t.kpQuotes} />
-      <KpTeam title={t.kpTeamTitle} text={t.kpTeamText} />
-      <KpFinalCta title={t.kpCtaTitle} button={t.kpCtaButton} studio={t.kpCtaStudio} />
+      <KpTeam title={t.kpTeamTitle} text={t.kpTeamText} n={hasQuotes ? "07" : "06"} />
+      <KpFinalCta title={t.kpCtaTitle} button={t.kpCtaButton} studio={t.kpCtaStudio} n={hasQuotes ? "08" : "07"} />
     </main>
   );
 }
