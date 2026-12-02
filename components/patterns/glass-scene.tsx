@@ -15,7 +15,7 @@ export type GlassShape = "knot" | "torus" | "icosahedron" | "phone" | "sphere" |
  * center: the object stands centred under a centred headline and turns
  * toward the viewer as you scroll (mobile apps hero).
  */
-export type GlassLayout = "travel" | "aside" | "center";
+export type GlassLayout = "travel" | "aside" | "center" | "contained";
 
 export interface GlassSceneProps {
   shape: GlassShape;
@@ -157,7 +157,9 @@ function GlassObject({ shape, layout, progress, reduced }: Omit<GlassSceneProps,
       ? [wide ? viewport.width * 0.2 : 0, wide ? 0 : viewport.height * 0.25, 0]
       : layout === "center"
         ? [0, -1.35, 0]
-        : [wide ? viewport.width * 0.24 : 0, wide ? 0 : 1, 0];
+        : layout === "contained"
+          ? [0, 0, 0]
+          : [wide ? viewport.width * 0.24 : 0, wide ? 0 : 1, 0];
 
   // Damped toward its target every frame, so a fast flick never snaps it.
   useFrame((state, delta) => {
@@ -174,6 +176,12 @@ function GlassObject({ shape, layout, progress, reduced }: Omit<GlassSceneProps,
       // Phones: small pieces in the free space above the headline.
       y = wide ? 0 : THREE.MathUtils.lerp(viewport.height * 0.25, viewport.height * 0.2, p);
       scale = (wide ? 0.82 : 0.36) * THREE.MathUtils.lerp(1, 0.85, p);
+    } else if (layout === "contained") {
+      // The canvas is the hero's own column: the pieces stay inside it,
+      // sized to fit, so they never reach the headline.
+      x = 0;
+      y = -p * 0.25;
+      scale = Math.min(viewport.width / 5, viewport.height / 4.6);
     } else if (layout === "center") {
       x = 0;
       y = -1.35 + p * 1.1;

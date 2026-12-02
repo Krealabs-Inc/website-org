@@ -4,9 +4,9 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, PanelsTopLeft } from "lucide-react";
+import { Menu, X, ArrowRight, ArrowUpRight, PanelsTopLeft, Search } from "lucide-react";
 
-import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { openSearch } from "@/components/search/open-search";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
@@ -18,35 +18,28 @@ import { cn } from "@/lib/utils";
  */
 const KREIA_URL = "https://kreia.krealabs.fr";
 
+/** Four links, then « Démarrer un projet ». */
 const navItems = [
-  { name: "Réalisations", href: "/clients" },
   { name: "Services", href: "/services" },
+  { name: "Réalisations", href: "/clients" },
   { name: "Expertise", href: "/expertise" },
   { name: "Équipe", href: "/equipe" },
-  { name: "Blog", href: "/blog" },
 ];
 
-/** FAQ and KréIA stay one tap away in the mobile menu and the footer. */
-const mobileOnlyItems = [{ name: "FAQ", href: "/faq" }];
+/** Blog, FAQ, KreaStudio and KréIA stay one tap away in the mobile menu and the footer. */
+const mobileOnlyItems = [
+  { name: "Blog", href: "/blog" },
+  { name: "FAQ", href: "/faq" },
+];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  // Get out of the way while reading down (pinned sections need the full
-  // screen), come back as soon as the visitor scrolls up.
+  // Shrinks and turns opaque once the page has scrolled.
   useEffect(() => {
-    let lastY = window.scrollY;
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setIsScrolled(y > 16);
-      const delta = y - lastY;
-      if (Math.abs(delta) < 6) return;
-      setIsHidden(delta > 0 && y > 160);
-      lastY = y;
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -61,15 +54,14 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-50 transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] focus-within:translate-y-0",
-          isHidden && !isMobileMenuOpen && "-translate-y-full",
-          isScrolled
-            ? "bg-[var(--background)]/80 backdrop-blur-xl border-b border-[var(--border)]"
-            : "bg-transparent border-b border-transparent",
+          "fixed top-0 inset-x-0 z-50 border-b transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          isScrolled || isMobileMenuOpen
+            ? "bg-[var(--kl-ivoire)] border-[var(--border-strong)]"
+            : "bg-transparent border-transparent",
         )}
       >
         <Container>
-          <div className="flex items-center justify-between h-16">
+          <div className={cn("flex items-center justify-between transition-[height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]", isScrolled ? "h-16" : "h-20 lg:h-24")}>
             {/* Logo */}
             <Link
               href="/"
@@ -89,11 +81,10 @@ export function Navbar() {
                   <Link
                     key={item.name}
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "px-2 xl:px-3 py-2 text-base font-medium transition-colors duration-[160ms]",
-                      active
-                        ? "text-[var(--foreground)] font-bold underline decoration-[var(--mark)] decoration-[3px] underline-offset-[10px]"
-                        : "text-[var(--foreground)] hover:underline decoration-[var(--border-strong)] decoration-2 underline-offset-[10px]",
+                      "nav-link mx-3 xl:mx-4 py-2 text-[17px] font-semibold text-[var(--foreground)]",
+                      active && "is-active",
                     )}
                   >
                     {item.name}
@@ -104,29 +95,36 @@ export function Navbar() {
 
             {/* Right cluster */}
             <div className="hidden lg:flex items-center gap-3 xl:gap-4">
-              <Link
-                href="/studio"
-                className="nav-studio"
-                aria-current={pathname === "/studio" ? "page" : undefined}
-                title="KreaStudio : décrivez votre projet, recevez une maquette de votre site en quelques minutes"
+              <button
+                type="button"
+                onClick={openSearch}
+                className="size-11 inline-flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--accent-subtle)] transition-colors"
+                aria-label="Rechercher (⌘K)"
               >
-                <span aria-hidden className="nav-studio-piece" />
-                Maquette gratuite
-              </Link>
-              <ThemeToggle />
+                <Search className="size-5" aria-hidden />
+              </button>
               <Button size="md" asChild>
                 <Link href="/contact">
-                  Parler de mon projet
+                  Démarrer un projet
+                  <ArrowRight aria-hidden />
                 </Link>
               </Button>
             </div>
 
             {/* Mobile cluster */}
             <div className="flex lg:hidden items-center gap-2">
-              <ThemeToggle />
               <button
+                type="button"
+                onClick={openSearch}
+                className="size-11 inline-flex items-center justify-center text-[var(--foreground)]"
+                aria-label="Rechercher"
+              >
+                <Search className="size-5" aria-hidden />
+              </button>
+              <button
+                type="button"
                 onClick={() => setIsMobileMenuOpen((v) => !v)}
-                className="size-11 rounded-full border-2 border-[var(--foreground)] hover:bg-[var(--accent-subtle)] flex items-center justify-center transition-colors"
+                className="size-11 rounded-[2px] border-2 border-[var(--foreground)] hover:bg-[var(--accent-subtle)] flex items-center justify-center transition-colors"
                 aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
                 aria-expanded={isMobileMenuOpen}
               >
@@ -146,7 +144,7 @@ export function Navbar() {
         id="mobile-menu"
         aria-hidden={!isMobileMenuOpen}
         className={cn(
-          "fixed inset-0 z-40 lg:hidden bg-[var(--background)]/95 backdrop-blur-xl pt-20",
+          "fixed inset-0 z-40 lg:hidden bg-[var(--kl-ivoire)] pt-24 overflow-y-auto",
           "transition-[opacity,visibility] duration-200 ease-out",
           // invisible et pas seulement opacity-0 : fermé, le backdrop-blur
           // plein écran restait calculé à chaque frame de scroll, et ses
@@ -207,8 +205,8 @@ export function Navbar() {
             <div className="pt-6">
               <Button size="lg" className="w-full" asChild>
                 <Link href="/contact">
-                  Parler de mon projet
-                  <ArrowUpRight />
+                  Démarrer un projet
+                  <ArrowRight />
                 </Link>
               </Button>
             </div>

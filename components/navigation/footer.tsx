@@ -7,7 +7,6 @@ import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { NewsletterSignup } from "@/components/newsletter/newsletter-signup";
 
 const nav = {
@@ -121,22 +120,7 @@ export function Footer() {
       <footer
         ref={footerRef}
         data-offscreen={inView ? undefined : ""}
-        className={`dark flex w-full flex-col justify-between overflow-hidden bg-[var(--background)] text-[var(--foreground)] ${reveal ? "fixed bottom-0 left-0 right-0 h-screen" : "relative"}`}>
-        {/* Grid mask - visible mobile mais plus discret */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            backgroundSize: "64px 64px",
-            backgroundImage:
-              "linear-gradient(to right, color-mix(in oklch, var(--foreground) 3%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 3%, transparent) 1px, transparent 1px)",
-            maskImage:
-              "linear-gradient(to bottom, transparent, black 25%, black 75%, transparent)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, transparent, black 25%, black 75%, transparent)",
-          }}
-        />
-
+        className={`dark kl-encre flex w-full flex-col justify-between overflow-hidden bg-[var(--background)] text-[var(--foreground)] ${reveal ? "fixed bottom-0 left-0 right-0 h-screen" : "relative"}`}>
         {/* Giant wordmark - desktop only (parallax + stroke + gradient clip).
             Caché sur mobile : pas de curtain reveal donc l'effet n'a pas
             de sens, et le 26vw écrasait/masquait le contenu lisible. */}
@@ -149,9 +133,8 @@ export function Footer() {
             opacity: wordmarkOpacity,
             fontSize: "26vw",
             lineHeight: 0.75,
-            color: "transparent",
-            WebkitTextStroke:
-              "1.5px color-mix(in oklch, var(--foreground) 14%, transparent)",
+            // Watermark: flat, tone on tone (no outline, no gradient).
+            color: "color-mix(in srgb, var(--kl-lin) 5%, transparent)",
           }}
         >
           krealabs
@@ -163,10 +146,9 @@ export function Footer() {
         <Container className="relative z-10 hidden md:block pt-10 lg:pt-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center pb-8 border-b border-[var(--border)]">
             <div className="lg:col-span-5">
-              <Eyebrow dot className="mb-3">Newsletter</Eyebrow>
+              <p className="kp-label mb-3">Newsletter</p>
               <h3 className="text-h3">
-                1 mail par mois,{" "}
-                <em>zéro spam</em>.
+                1 mail par mois, zéro spam.
               </h3>
             </div>
             <div className="lg:col-span-7">
@@ -200,37 +182,24 @@ export function Footer() {
                 , pour les entreprises de Normandie et de toute la France.
               </p>
 
-              {/* Our own products, side by side */}
-              <div className="grid grid-cols-2 gap-6">
-                <Link
-                  href="/studio"
-                  className="group block compact-note !py-4 hover:border-[var(--border-strong)] transition-colors"
-                >
-                  <span className="text-caption text-[var(--accent)]">Outil gratuit</span>
-                  <span className="mt-1 flex items-center gap-2 text-h4 text-[var(--foreground)]">
-                    KreaStudio
-                    <ArrowUpRight className="size-4 text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors" />
-                  </span>
-                  <span className="mt-1 block text-body-sm text-[var(--muted-foreground)]">
-                    La maquette de votre site en quelques minutes.
-                  </span>
-                </Link>
-                <a
-                  href="https://kreia.krealabs.fr"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block compact-note !py-4 hover:border-[var(--border-strong)] transition-colors"
-                >
-                  <span className="text-caption text-[var(--accent)]">Offre dédiée</span>
-                  <span className="mt-1 flex items-center gap-2 text-h4 text-[var(--foreground)]">
-                    KréIA
-                    <ArrowUpRight className="size-4 text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors" />
-                  </span>
-                  <span className="mt-1 block text-body-sm text-[var(--muted-foreground)]">
-                    IA locale pour cabinets d&apos;avocats et d&apos;expertise comptable.
-                  </span>
-                </a>
-              </div>
+              {/* Our own products */}
+              <ul className="space-y-2">
+                <li>
+                  <Link href="/studio" className="group inline-flex items-center gap-2 text-body-sm text-[var(--foreground)]">
+                    <span className="font-semibold">KreaStudio</span>
+                    <span className="text-[var(--muted-foreground)]">· la maquette gratuite de votre site</span>
+                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  </Link>
+                </li>
+                <li>
+                  <a href="https://kreia.krealabs.fr" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-body-sm text-[var(--foreground)]">
+                    <span className="font-semibold">KréIA</span>
+                    <span className="text-[var(--muted-foreground)]">· IA locale pour cabinets d&apos;avocats et d&apos;expertise comptable</span>
+                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                    <span className="sr-only"> (nouvel onglet)</span>
+                  </a>
+                </li>
+              </ul>
 
               {/* Address (local SEO), contact and social on one line */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -276,7 +245,7 @@ export function Footer() {
             {/* Link columns */}
             <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
               <div className="space-y-4">
-                <Eyebrow>Services</Eyebrow>
+                <p className="kp-label">Services</p>
                 <ul className="space-y-2">
                   {nav.services.map((l) => (
                     <li key={l.name}>
@@ -292,7 +261,7 @@ export function Footer() {
               </div>
 
               <div className="space-y-4">
-                <Eyebrow>Technologies</Eyebrow>
+                <p className="kp-label">Technologies</p>
                 <ul className="space-y-2">
                   {nav.technologies.map((l) => (
                     <li key={l.name}>
@@ -308,7 +277,7 @@ export function Footer() {
               </div>
 
               <div className="space-y-4">
-                <Eyebrow>Agence</Eyebrow>
+                <p className="kp-label">Agence</p>
                 <ul className="space-y-2">
                   {nav.agence.map((l) => (
                     <li key={l.name}>
@@ -330,10 +299,8 @@ export function Footer() {
         <div className="relative z-10 hidden md:block border-t border-[var(--border)]">
           <Container>
             <div className="py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4">
-              {/* The floating search button (search-modal: fixed, left 24px, 48px wide)
-                  sits on this line until the container clears it, around 1400px. */}
-              <p className="text-caption max-[1400px]:pl-14">
-                © {year} Krealabs · Tous droits réservés · Rouen, France ·{" "}
+              <p className="text-caption">
+                © {year} Krealabs · SIREN 993 760 248 · Rouen, France ·{" "}
                 <span className="text-[var(--muted-foreground)]">
                   Disponible{" "}
                   <time itemProp="openingHours" dateTime="Mo-Fr 09:00-18:00">
@@ -376,7 +343,7 @@ function MobileFooter({ year }: { year: number }) {
     <div className="relative z-10 md:hidden">
       <Container className="pt-14 pb-8">
         <p className="mfoot-title">
-          Un projet ? <em>Parlons-en.</em>
+          Un projet ? Parlons-en.
         </p>
         <div className="mfoot-contact">
           <a href="mailto:contact@krealabs.fr">
@@ -433,7 +400,7 @@ function MobileFooter({ year }: { year: number }) {
 
         <div className="mfoot-news">
           <p className="font-medium">
-            1 mail par mois, <em>zéro spam</em>.
+            1 mail par mois, zéro spam.
           </p>
           <NewsletterSignup source="footer-mobile" variant="compact" />
         </div>
@@ -458,7 +425,7 @@ function MobileFooter({ year }: { year: number }) {
               </li>
             ))}
           </ul>
-          <p className="text-caption mt-3">© {year} Krealabs · Rouen, Normandie</p>
+          <p className="text-caption mt-3">© {year} Krealabs · SIREN 993 760 248 · Rouen, Normandie</p>
         </div>
       </Container>
     </div>

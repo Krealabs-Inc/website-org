@@ -148,13 +148,12 @@
     100% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
   }
 
+  /* Transform only: a page fading in from opacity 0 delays its LCP. */
   @keyframes page-enter {
     from {
-      opacity: 0;
       transform: translateY(10px);
     }
     to {
-      opacity: 1;
       transform: translateY(0);
     }
   }
@@ -593,34 +592,19 @@ body {
   box-shadow: none;
   background-image: none;
 }
-.studio-button-primary > :is(.lucide-arrow-right, .lucide-arrow-up-right),
-.studio-button-secondary > :is(.lucide-arrow-right, .lucide-arrow-up-right),
-.studio-button-outline > :is(.lucide-arrow-right, .lucide-arrow-up-right) {
-  width: 28px;
-  height: 28px;
-  padding: 6px;
-  margin-inline-end: -12px;
-  border-radius: 50%;
-  background: var(--accent-subtle);
-  color: var(--accent);
-}
-.studio-button-primary > :is(.lucide-arrow-right, .lucide-arrow-up-right) {
-  background: var(--accent-foreground);
-  color: var(--accent);
-}
-.studio-button-lg > :is(.lucide-arrow-right, .lucide-arrow-up-right) {
-  width: 36px;
-  height: 36px;
-  padding: 9px;
-  margin-inline-start: 8px;
-  margin-inline-end: -17px;
+.studio-button > :is(.lucide-arrow-right, .lucide-arrow-up-right) {
+  width: 18px;
+  height: 18px;
+  margin-inline-end: -4px;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .studio-button:active:not(:disabled) {
   box-shadow: none;
 }
 .studio-button:disabled { box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .studio-button:hover > :is(.lucide-arrow-right, .lucide-arrow-up-right) { transform: rotate(-35deg); }
+  .studio-button:hover > .lucide-arrow-right { transform: translateX(4px); }
+  .studio-button:hover > .lucide-arrow-up-right { transform: translate(3px, -3px); }
 }
 .studio-panel {
   border: 1px solid var(--border);
@@ -2046,3 +2030,374 @@ fieldset:disabled .calc-option { cursor: default; opacity: 0.5; }
    le contour colza de la charte reste autour. */
 :root:not(.dark) :focus-visible { box-shadow: 0 0 0 2px var(--kl-nuit); }
 .dark :focus-visible, .contact-invitation-panel :focus-visible, .kl-expressif :focus-visible { box-shadow: none; }
+
+/* ===================================================================
+   HOME PREMIUM (2026-12) : tokens éditoriaux et sections de l'accueil.
+   Palette : Ivoire en base, aplats Bocage pleine largeur, Citron et Rose
+   en accents ponctuels (≤ 5 % de la surface).
+   =================================================================== */
+
+:root {
+  --kl-ivoire: var(--kl-lin);
+  --kl-encre: var(--kl-nuit);
+  --kl-gris: var(--kl-mousse);
+  --kl-citron: var(--kl-colza);
+  --kl-rose: var(--kl-pommier);
+
+  --kl-h1: clamp(56px, 8vw, 128px);
+  --kl-h2: clamp(40px, 5vw, 80px);
+  --kl-h3: clamp(24px, 2.2vw, 32px);
+  --kl-display: clamp(64px, 12vw, 200px);
+  --kl-body: clamp(18px, 1.25vw, 20px);
+  --kl-label: 12.5px;
+  --kl-gutter: clamp(24px, 6vw, 96px);
+  --kl-section: clamp(120px, 13vw, 220px);
+  --kl-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --kl-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kp { background: var(--kl-ivoire); color: var(--kl-encre); }
+.kp-wrap {
+  width: 100%;
+  max-width: 1720px;
+  margin-inline: auto;
+  padding-inline: var(--kl-gutter);
+}
+.kp-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+}
+.kp-section { padding-block: var(--kl-section); }
+
+/* Fonds : Ivoire (défaut), Bocage, Prairie. .kl-expressif fournit les rôles sombres. */
+.kp-bocage { background: var(--kl-bocage); color: var(--kl-ivoire); }
+.kp-prairie { background: var(--kl-prairie); color: var(--kl-encre); }
+
+.kp-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75em;
+  font-size: var(--kl-label);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.kp-label > span:first-child { font-variant-numeric: tabular-nums; }
+
+.kp-h1 {
+  font-size: var(--kl-h1);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.kp-h2 {
+  font-size: var(--kl-h2);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.kp-h3 {
+  font-size: var(--kl-h3);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.kp-display {
+  font-size: var(--kl-display);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+.kp-body {
+  font-size: var(--kl-body);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.kp-caption { font-size: 15px; line-height: 1.5; }
+.kp-muted { color: var(--kl-gris); }
+.kp-bocage .kp-muted { color: var(--kl-prairie); }
+
+/* Le seul mot accentué de la page : un trait Citron sous le mot. */
+.kp-accent {
+  background: linear-gradient(var(--kl-citron), var(--kl-citron)) no-repeat 0 92% / 100% 0.12em;
+  padding-bottom: 0.02em;
+}
+
+/* Liens soulignés qui se tracent de gauche à droite. */
+.kp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(50% + 0.85em) / 0 1.5px;
+  transition: background-size 500ms var(--kl-ease-out);
+}
+.kp-link:hover, .kp-link:focus-visible { background-size: 100% 1.5px; }
+.kp-link svg { transition: transform 300ms var(--kl-ease-out); }
+.kp-link:hover svg { transform: translateX(4px); }
+
+/* Contenu à fournir : visible et explicite, jamais inventé. */
+.kp-todo {
+  display: inline-block;
+  padding: 0.05em 0.3em;
+  border: 1.5px dashed currentColor;
+  font-style: normal;
+  opacity: 0.85;
+}
+
+/* Une entrée par section : fade + 24 px, 700 ms, cascade de 60 ms. */
+html.has-scroll-fx .kp [data-reveal] {
+  transition:
+    opacity 700ms var(--kl-ease) var(--reveal-delay, 0ms),
+    transform 700ms var(--kl-ease) var(--reveal-delay, 0ms);
+}
+html.has-scroll-fx .kp [data-reveal="stagger"] > * {
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 700ms var(--kl-ease),
+    transform 700ms var(--kl-ease);
+}
+
+/* ---------- Hero ---------- */
+/* Entrance in pure CSS: fade + 24 px, 700 ms, 60 ms cascade, starts with the first paint. */
+@keyframes kp-rise { from { opacity: 0; transform: translate3d(0, 24px, 0); } }
+/* The headline only slides: it is the LCP, so it paints opaque from the first frame. */
+@keyframes kp-slide { from { transform: translate3d(0, 24px, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .kp-rise > * { animation: kp-rise 700ms var(--kl-ease) backwards; }
+  .kp-rise > h1 { animation-name: kp-slide; }
+  .kp-rise > :nth-child(2) { animation-delay: 60ms; }
+  .kp-rise > :nth-child(3) { animation-delay: 120ms; }
+  .kp-rise > :nth-child(4) { animation-delay: 180ms; }
+}
+.kp-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(96px, 12vh, 140px);
+}
+.kp-hero-main { flex: 1; display: flex; align-items: center; }
+/* The headline also scales with the screen height, so the sentence and both buttons stay in the first screen. */
+.kp-hero .kp-h1 { font-size: clamp(56px, min(9vw, 15.5svh), 144px); }
+.kp-hero-scene { position: relative; height: 100%; min-height: 220px; }
+.kp-hero-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px clamp(28px, 4vw, 64px);
+}
+.kp-hero-logos img {
+  height: 40px;
+  width: auto;
+  filter: grayscale(1) contrast(1.25) brightness(0.85);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  transition: opacity 300ms ease;
+}
+.kp-hero-logos img:hover { opacity: 1; }
+.kp-hero-logos .kp-wordmark { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--kl-gris); }
+@media (max-width: 1023px) {
+  .kp-hero { padding-top: 72px; }
+  .kp-hero-scene { height: 17svh; min-height: 0; }
+}
+
+/* ---------- Études de cas ---------- */
+.kp-case { display: block; }
+.kp-case-stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9.5;
+  background: var(--kl-prairie);
+}
+.kp-case-media {
+  position: absolute;
+  inset: -4% 0;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp-case-media { transform: none !important; }
+}
+.kp-case-zoom {
+  position: absolute;
+  inset: 0;
+  transition: transform 600ms var(--kl-ease-out);
+}
+.kp-case:hover .kp-case-zoom { transform: scale(1.03); }
+.kp-case-desktop {
+  position: absolute;
+  left: 6%;
+  top: 9%;
+  width: 74%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(17, 20, 18, 0.08);
+}
+.kp-case-mobile {
+  position: absolute;
+  right: 6%;
+  bottom: 9%;
+  width: 21%;
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border: 6px solid var(--kl-encre);
+  border-radius: 18px;
+  background: var(--kl-encre);
+}
+.kp-case-desktop img, .kp-case-mobile img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.kp-case-meta dt { margin-bottom: 8px; }
+.kp-case-result { font-size: clamp(32px, 3.4vw, 56px); font-weight: 750; letter-spacing: -0.03em; line-height: 1; }
+
+/* Curseur « Voir le projet » (pointeur fin uniquement). */
+.kp-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border-radius: 50%;
+  background: var(--kl-rose);
+  color: var(--kl-encre);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.15;
+  transition: opacity 200ms ease, scale 300ms var(--kl-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .kp-case-stage { cursor: none; }
+}
+
+/* ---------- Chiffres ---------- */
+.kp-figure { border-top: 1px solid rgba(247, 246, 242, 0.3); padding-top: 24px; }
+.kp-figure-value { font-size: clamp(64px, 9vw, 160px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; }
+.kp-figure-value .kp-todo { font-size: 0.32em; letter-spacing: 0; vertical-align: middle; }
+
+/* ---------- Services ---------- */
+.kp-services { border-top: 1px solid var(--kl-encre); }
+.kp-service {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  padding-block: clamp(20px, 2.4vw, 36px);
+  border-bottom: 1px solid var(--kl-encre);
+  transition: padding 400ms var(--kl-ease-out);
+}
+.kp-service-name {
+  font-size: clamp(32px, 4.4vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  transition: transform 400ms var(--kl-ease-out), color 200ms ease;
+}
+.kp-service svg { transition: transform 400ms var(--kl-ease-out); }
+.kp-service[data-active="true"] .kp-service-name { transform: translateX(12px); }
+.kp-service[data-active="true"] svg { transform: rotate(-45deg); }
+.kp-services:hover .kp-service:not([data-active="true"]) .kp-service-name,
+.kp-services:focus-within .kp-service:not([data-active="true"]) .kp-service-name { color: var(--kl-gris); }
+.kp-service-aside { position: sticky; top: 120px; }
+.kp-service-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--kl-bocage);
+  overflow: hidden;
+}
+.kp-service-visual > span {
+  position: absolute;
+  transition: left 700ms var(--kl-ease), top 700ms var(--kl-ease), width 700ms var(--kl-ease), border-radius 700ms var(--kl-ease);
+}
+.kp-stack { border-top: 1px solid var(--border-strong); padding-top: 20px; }
+
+/* ---------- Méthode ---------- */
+.kp-method-track { position: relative; height: 2px; background: var(--border-strong); }
+.kp-method-fill { position: absolute; inset: 0; background: var(--kl-encre); transform-origin: left; }
+.kp-method-step { padding-top: 28px; transition: color 400ms ease; }
+/* Steps not reached yet: solid Gris (AA on Ivoire), never faded text. */
+.kp-method-step[data-active="false"] { color: var(--kl-gris); }
+.kp-counter { font-variant-numeric: tabular-nums; font-size: clamp(64px, 9vw, 152px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.85; }
+@media (max-width: 767px) {
+  .kp-method-step[data-active="false"] { color: inherit; }
+}
+
+/* ---------- Témoignages ---------- */
+.kp-quote { font-size: clamp(28px, 3.2vw, 52px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; }
+.kp-quote-photo {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed currentColor;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ---------- Équipe : duotone Bocage ---------- */
+.kp-portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--kl-bocage);
+  isolation: isolate;
+}
+.kp-portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: transform 600ms var(--kl-ease-out); }
+.kp-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--kl-bocage);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+a:hover .kp-portrait img { transform: scale(1.03); }
+
+/* ---------- CTA final ---------- */
+.kp-cta { min-height: 92svh; display: flex; align-items: center; }
+.kp-cta-mail {
+  font-size: clamp(28px, 5.4vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 3px;
+  transition: background-size 600ms var(--kl-ease-out);
+}
+.kp-cta-mail:hover, .kp-cta-mail:focus-visible { background-size: 100% 3px; }
+
+/* Focus visibles partout sur l'accueil. */
+.kp a:focus-visible, .kp button:focus-visible {
+  outline: 3px solid var(--kl-citron);
+  outline-offset: 4px;
+}
+.kp-prairie a:focus-visible, .kp a.kp-case:focus-visible { outline-color: var(--kl-bocage); }
+
+/* Footer sur fond Encre. */
+.kl-encre {
+  --background: var(--kl-nuit);
+  --surface: #1A1E1B;
+  --surface-hover: #222723;
+  --border: rgba(247, 246, 242, 0.12);
+  --border-strong: rgba(247, 246, 242, 0.24);
+  --muted: #1A1E1B;
+  --muted-foreground: #C9CEC7;
+  --subtle-foreground: #A9B0A8;
+}
+
+/* Menu : soulignement qui se trace de gauche à droite (survol), plein pour la page active. */
+.nav-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 2px;
+  transition: background-size 400ms var(--kl-ease-out);
+}
+.nav-link:hover, .nav-link:focus-visible { background-size: 100% 2px; }
+.nav-link.is-active { background-image: linear-gradient(var(--kl-citron), var(--kl-citron)); background-size: 100% 3px; }

@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { motion, useReducedMotion, useScroll, type MotionValue } from "motion/react";
 
 import { cn } from "@/lib/utils";
@@ -25,6 +25,10 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
  * The glass object layer, shared by every 3D hero.
  * - Mounts once the browser is idle: compiling the glass shader blocks the
  *   main thread for a moment, so the text is readable and clickable first.
+ *   On small screens (phones, tablets) it waits for the first touch, scroll
+ *   or key press: three.js costs seconds of CPU there, and the page must be
+ *   usable before that.
+ * - `fallback`: a still image shown until the first 3D frame.
  * - Stops rendering while `observe` is off screen.
  * - Fades in once the first frame is ready.
  */
@@ -33,11 +37,13 @@ export function GlassLayer({
   layout,
   progress,
   observe,
+  fallback,
 }: {
   shape: GlassShape;
   layout: GlassLayout;
   progress: MotionValue<number>;
   observe: RefObject<HTMLElement | null>;
+  fallback?: ReactNode;
 }) {
   const reduced = useReducedMotion() ?? false;
   const [mounted, setMounted] = useState(false);
@@ -49,6 +55,15 @@ export function GlassLayer({
     // decoration, so skip it rather than throw.
     if (!hasWebGL()) return;
     const start = () => setMounted(true);
+    if (window.innerWidth < 1024) {
+      const events = ["pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+      const once = () => {
+        events.forEach((e) => window.removeEventListener(e, once));
+        start();
+      };
+      events.forEach((e) => window.addEventListener(e, once, { passive: true, once: true }));
+      return () => events.forEach((e) => window.removeEventListener(e, once));
+    }
     if (typeof window.requestIdleCallback === "function") {
       const id = window.requestIdleCallback(start, { timeout: 1500 });
       return () => window.cancelIdleCallback(id);
@@ -66,6 +81,8 @@ export function GlassLayer({
   }, [observe]);
 
   return (
+    <>
+    {fallback && !ready ? <div aria-hidden className="pointer-events-none absolute inset-0">{fallback}</div> : null}
     <motion.div
       aria-hidden
       className="pointer-events-none absolute inset-0"
@@ -84,6 +101,7 @@ export function GlassLayer({
         />
       )}
     </motion.div>
+    </>
   );
 }
 
