@@ -1,11 +1,8 @@
 import { OrganizationSchema } from "@/components/seo/organization-schema";
 import { KpHero } from "@/components/home/premium/hero";
 import { KpCases, type KpCase } from "@/components/home/premium/cases";
-import { KpFigures } from "@/components/home/premium/figures";
-import { KpProposals } from "@/components/home/premium/proposals";
-import { KpArdoise } from "@/components/home/premium/ardoise";
+import { KpProducts } from "@/components/home/premium/products";
 import { KpServices } from "@/components/home/premium/services";
-import { KpStudio } from "@/components/home/premium/studio-band";
 import { KpMethod } from "@/components/home/premium/method";
 import { KpQuotes } from "@/components/home/premium/quotes";
 import { isTodo } from "@/components/home/premium/fill";
@@ -19,10 +16,11 @@ import { PROJECTS } from "@/lib/projects";
 const OTHERS = ["pas-de-serie", "meli-melo"];
 
 /**
- * Home page. Rhythm: Ivoire sections alternate with full-width Bocage bands
- * (Prairie for the testimonials); one accented word on the whole page, in
- * the hero title. Section order: hero, the work, figures, services,
- * KreaStudio, method, testimonials, team, final call to action.
+ * Home page, seven sections. Rhythm: Ivoire, then full-width Bocage and
+ * Prairie bands; one accented word on the whole page, in the hero title.
+ * Order: hero, 01 the work, 02 services, 03 our products (KreaStudio,
+ * Ardoise, commercial proposals), 04 method and commitments, 05 team,
+ * testimonials (once validated), contact.
  */
 export default async function HomePage() {
   const t = await getPageTexts(HOME);
@@ -45,23 +43,20 @@ export default async function HomePage() {
       <OrganizationSchema />
       <KpHero t={t} />
       <KpCases title={t.kpWorkTitle} more={t.kpWorkMore} cases={cases} others={others} />
-      <KpProposals title={t.kpProposalsTitle} text={t.kpProposalsText} proposals={t.kpProposals} />
-      <KpFigures figures={t.kpFigures} />
       <KpServices title={t.kpServicesTitle} services={t.promises} stack={t.kpStack} />
-      <KpStudio title={t.kpStudioTitle} text={t.studioText} cta={t.kpStudioCta} steps={t.studioSteps} />
-      <KpArdoise
-        n="05"
-        label={t.kpArdoiseLabel}
-        title={t.kpArdoiseTitle}
-        text={t.kpArdoiseText}
-        points={t.kpArdoisePoints}
-        cta={t.kpArdoiseCta}
-        url={t.kpArdoiseUrl}
+      <KpProducts
+        title={t.kpProductsTitle}
+        text={t.kpProductsText}
+        studio={{ label: t.kpStudioLabel, title: t.kpStudioTitle, text: t.studioText, cta: t.kpStudioCta, href: "/studio" }}
+        ardoise={{ label: t.kpArdoiseLabel, title: t.kpArdoiseTitle, text: t.kpArdoiseText, cta: t.kpArdoiseCta, href: t.kpArdoiseUrl }}
+        proposalsTitle={t.kpProposalsTitle}
+        proposalsText={t.kpProposalsText}
+        proposals={t.kpProposals}
       />
-      <KpMethod title={t.kpMethodTitle} steps={t.steps} />
-      <KpQuotes title={t.kpQuotesTitle} quotes={t.kpQuotes} />
-      <KpTeam title={t.kpTeamTitle} text={t.kpTeamText} n={hasQuotes ? "08" : "07"} />
-      <KpFinalCta title={t.kpCtaTitle} button={t.kpCtaButton} studio={t.kpCtaStudio} n={hasQuotes ? "09" : "08"} />
+      <KpMethod title={t.kpMethodTitle} steps={t.steps} figures={t.kpFigures} />
+      <KpTeam title={t.kpTeamTitle} text={t.kpTeamText} n="05" />
+      <KpQuotes title={t.kpQuotesTitle} quotes={t.kpQuotes} n="06" />
+      <KpFinalCta title={t.kpCtaTitle} button={t.kpCtaButton} studio={t.kpCtaStudio} n={hasQuotes ? "07" : "06"} />
     </main>
   );
 }

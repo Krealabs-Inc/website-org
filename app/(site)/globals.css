@@ -2196,57 +2196,32 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 .kp-hero .kp-h1 { font-size: clamp(46px, min(7.4vw, 12svh), 112px); line-height: 0.92; color: var(--kl-bocage); }
 
 /* Hero symbol: the logo's three pieces, flat, exact geometry (100 × 100:
-   square 46, disc 46, quarter disc radius 46, 8 gap). The empty fourth
-   case links to the free mockup; on its hover the pieces step aside. */
+   square 46, disc 46, quarter disc radius 46, 8 gap), the fourth case left
+   empty as in the logo. Kept small, so Citron and Rose stay accents (about
+   4 % of the first screen). Desktop only: on phones the logos follow the
+   buttons directly. */
 .kp-pieces {
   position: relative;
-  width: min(100%, 66svh, 600px);
+  width: min(100%, 46svh, 420px);
   aspect-ratio: 1;
-  margin-inline: auto;
+  margin-left: auto;
 }
 .kp-piece {
   position: absolute;
   width: 46%;
   height: 46%;
-  transition: transform 600ms var(--kl-ease-out);
 }
 .kp-piece--square { left: 0; top: 0; background: var(--kl-bocage); }
 .kp-piece--disc { left: 54%; top: 0; background: var(--kl-citron); border-radius: 50%; }
 .kp-piece--quarter { left: 0; top: 54%; background: var(--kl-rose); border-radius: 0 100% 0 0; }
-.kp-piece--slot {
-  left: 54%;
-  top: 54%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(14px, 1.6vw, 24px);
-  border: 2px dashed var(--kl-bocage);
-  color: var(--kl-bocage);
-  font-size: clamp(16px, 1.35vw, 20px);
-  font-weight: 700;
-  line-height: 1.2;
-  box-sizing: border-box;
-  text-decoration: none;
-  transition: transform 600ms var(--kl-ease-out), background-color 300ms ease, border-color 300ms ease;
-}
-.kp-piece--slot svg { align-self: flex-end; transition: transform 400ms var(--kl-ease-out); }
-.kp-piece--slot:hover, .kp-piece--slot:focus-visible { background: var(--kl-prairie); border-style: solid; }
-.kp-piece--slot:hover svg { transform: translate(3px, -3px); }
 @media (prefers-reduced-motion: no-preference) {
-  .kp-pieces:has(.kp-piece--slot:hover) .kp-piece--square { transform: translate(-3%, -3%); }
-  .kp-pieces:has(.kp-piece--slot:hover) .kp-piece--disc { transform: translate(3%, -3%); }
-  .kp-pieces:has(.kp-piece--slot:hover) .kp-piece--quarter { transform: translate(-3%, 3%); }
   /* Entrance: the pieces settle into the symbol (transform only: the page paints at once). */
   .kp-piece { animation: kp-settle 900ms var(--kl-ease) backwards; }
-  .kp-piece--square { --from: -22px, -22px; animation-delay: 80ms; }
-  .kp-piece--disc { --from: 22px, -22px; animation-delay: 180ms; }
-  .kp-piece--quarter { --from: -22px, 22px; animation-delay: 280ms; }
-  .kp-piece--slot { --from: 22px, 22px; animation-delay: 380ms; }
+  .kp-piece--square { --from: -18px, -18px; animation-delay: 80ms; }
+  .kp-piece--disc { --from: 18px, -18px; animation-delay: 180ms; }
+  .kp-piece--quarter { --from: -18px, 18px; animation-delay: 280ms; }
 }
-@keyframes kp-settle { from { transform: translate3d(var(--from, 0, 24px), 0) scale(0.9); } }
-@media (max-width: 1023px) {
-  .kp-pieces { width: min(100%, 340px); margin-inline: 0; }
-}
+@keyframes kp-settle { from { transform: translate3d(var(--from, 0, 24px), 0) scale(0.92); } }
 .kp-hero-logos {
   display: flex;
   flex-wrap: wrap;
@@ -2339,8 +2314,8 @@ html.has-scroll-fx .kp [data-reveal="stagger"] > * {
 }
 
 /* ---------- Chiffres ---------- */
-.kp-figure { border-top: 1px solid rgba(247, 246, 242, 0.3); padding-top: 24px; }
-.kp-figure-value { font-size: clamp(64px, 9vw, 160px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; }
+.kp-figure { border-top: 1px solid var(--kl-encre); padding-top: 24px; }
+.kp-figure-value { font-size: clamp(56px, 6.4vw, 112px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; }
 .kp-figure-value .kp-todo { font-size: 0.32em; letter-spacing: 0; vertical-align: middle; }
 
 /* ---------- Services ---------- */

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { rich } from "@/components/ui/rich";
@@ -13,7 +13,6 @@ export type KpHeroTexts = {
   kpHeroCta: string;
   kpHeroSecondary: string;
   kpHeroNote: string;
-  kpHeroSlot: string;
   kpLogosLabel: string;
 };
 
@@ -57,21 +56,16 @@ const LOGOS = [
 ];
 
 /**
- * The Krealabs symbol, drawn large and flat with the logo's exact geometry
- * (100 × 100 grid: square 46, disc 46, quarter disc of radius 46, an 8 gap).
- * Its empty fourth case is the invitation: a link to the free mockup. On
- * hover the three pieces step aside to make room. Pure CSS, no image.
+ * The Krealabs symbol, drawn flat with the logo's exact geometry (100 × 100
+ * grid: square 46, disc 46, quarter disc of radius 46, an 8 gap), its fourth
+ * case left empty as in the logo. Decorative; pure CSS, no image.
  */
-function HeroPieces({ slot }: { slot: string }) {
+function HeroPieces() {
   return (
-    <div className="kp-pieces">
-      <span aria-hidden className="kp-piece kp-piece--square" />
-      <span aria-hidden className="kp-piece kp-piece--disc" />
-      <span aria-hidden className="kp-piece kp-piece--quarter" />
-      <Link href="/studio" className="kp-piece kp-piece--slot">
-        <span>{slot}</span>
-        <ArrowUpRight aria-hidden className="size-5" />
-      </Link>
+    <div className="kp-pieces" aria-hidden>
+      <span className="kp-piece kp-piece--square" />
+      <span className="kp-piece kp-piece--disc" />
+      <span className="kp-piece kp-piece--quarter" />
     </div>
   );
 }
@@ -107,9 +101,9 @@ export function KpHero({ t }: { t: KpHeroTexts }) {
             <p className="kp-caption kp-muted mt-5">{t.kpHeroNote}</p>
           </div>
 
-          {/* Below the buttons on phones, right columns on desktop. */}
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8">
-            <HeroPieces slot={t.kpHeroSlot} />
+          {/* Desktop only: on phones the client logos follow the buttons. */}
+          <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
+            <HeroPieces />
           </div>
         </div>
       </div>

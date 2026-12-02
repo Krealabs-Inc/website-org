@@ -2,14 +2,23 @@
 
 import { useCallback, useRef, useState } from "react";
 
-import { SectionLabel } from "./fill";
+import { Fill, SectionLabel } from "./fill";
 import { useScrollProgress } from "./use-scroll-progress";
 
 /**
- * 05 — Méthode: four steps on one horizontal track. Nothing is pinned: the
- * line fills and the counter advances as the section crosses the screen.
+ * 04 — Méthode, on Prairie: four steps on one horizontal track, then the
+ * three commitments as figures. Nothing is pinned: the line fills and the
+ * counter advances as the section crosses the screen.
  */
-export function KpMethod({ title, steps }: { title: string; steps: { title: string; description: string }[] }) {
+export function KpMethod({
+  title,
+  steps,
+  figures,
+}: {
+  title: string;
+  steps: { title: string; description: string }[];
+  figures: { value: string; label: string }[];
+}) {
   const ref = useRef<HTMLElement>(null);
   const fill = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
@@ -23,11 +32,11 @@ export function KpMethod({ title, steps }: { title: string; steps: { title: stri
   useScrollProgress(ref, onProgress, { start: 0.75, end: 0.6 });
 
   return (
-    <section ref={ref} id="methode" className="kp-section" aria-labelledby="kp-method-title">
+    <section ref={ref} id="methode" className="kp-prairie kp-section" aria-labelledby="kp-method-title">
       <div className="kp-wrap">
         <div className="kp-grid items-end gap-y-8" data-scroll data-reveal="up">
           <div className="col-span-12 lg:col-span-8">
-            <SectionLabel n="06">Méthode</SectionLabel>
+            <SectionLabel n="04">Méthode</SectionLabel>
             <h2 id="kp-method-title" className="kp-h2 mt-8">
               {title}
             </h2>
@@ -52,6 +61,19 @@ export function KpMethod({ title, steps }: { title: string; steps: { title: stri
             ))}
           </ol>
         </div>
+
+        {figures.length > 0 && (
+          <ul className="kp-grid mt-[clamp(80px,8vw,144px)] gap-y-10" aria-label="Nos engagements" data-scroll data-reveal="stagger">
+            {figures.map((f) => (
+              <li key={f.label} className="kp-figure col-span-12 md:col-span-4">
+                <p className="kp-figure-value">
+                  <Fill text={f.value} />
+                </p>
+                <p className="kp-body mt-4 max-w-[32ch]">{f.label}</p>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

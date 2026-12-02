@@ -6,8 +6,8 @@ import { SectionLabel } from "./fill";
 
 const EMAIL = "contact@krealabs.fr";
 
-/** 08 — Final call to action: a full-screen Bocage band, giant title, the e-mail in very large type. */
-export function KpFinalCta({ title, button, studio, n = "08" }: { title: string; button: string; studio: string; n?: string }) {
+/** Final call to action: a full-screen Bocage band, giant title, the e-mail in very large type. */
+export function KpFinalCta({ title, button, studio, n = "06" }: { title: string; button: string; studio: string; n?: string }) {
   return (
     <section className="kp-bocage kl-expressif kp-cta" aria-labelledby="kp-cta-title">
       <div className="kp-wrap w-full py-[clamp(96px,10vw,160px)]" data-scroll data-reveal="stagger">

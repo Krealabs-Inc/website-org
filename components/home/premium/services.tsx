@@ -25,7 +25,7 @@ function radius(kind: string) {
   return kind === "disc" ? "50%" : kind === "quarter" ? "100% 0 0 0" : "0";
 }
 
-/** 03 — Services: an editorial numbered list; the active line reveals a visual and its description. */
+/** 02 — Services: an editorial numbered list; the active line reveals a visual and its description. */
 export function KpServices({ title, services, stack }: { title: string; services: KpService[]; stack: string }) {
   const [active, setActive] = useState(0);
   const current = services[active] ?? services[0];
@@ -35,7 +35,7 @@ export function KpServices({ title, services, stack }: { title: string; services
     <section id="services" className="kp-section" aria-labelledby="kp-services-title">
       <div className="kp-wrap">
         <div className="kp-grid mb-[clamp(48px,6vw,96px)] items-end gap-y-6" data-scroll data-reveal="up">
-          <SectionLabel n="03" className="col-span-12 lg:col-span-3">Services</SectionLabel>
+          <SectionLabel n="02" className="col-span-12 lg:col-span-3">Services</SectionLabel>
           <h2 id="kp-services-title" className="kp-h2 col-span-12 lg:col-span-9">
             {title}
           </h2>

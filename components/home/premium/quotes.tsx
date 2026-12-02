@@ -4,8 +4,8 @@ import { Fill, SectionLabel, isTodo } from "./fill";
 
 export type KpQuote = { quote: string; name: string; role: string; photo: string; logo: string };
 
-/** 06 — Témoignages: two large typographic quotes, on Prairie. */
-export function KpQuotes({ title, quotes }: { title: string; quotes: KpQuote[] }) {
+/** Témoignages (just before the contact): two large typographic quotes, on Prairie. */
+export function KpQuotes({ title, quotes, n = "06" }: { title: string; quotes: KpQuote[]; n?: string }) {
   // Never show placeholder or made-up quotes: no real quote, no section.
   const real = quotes.filter((q) => q.quote && !isTodo(q.quote) && q.name && !isTodo(q.name));
   if (real.length === 0) return null;
@@ -14,7 +14,7 @@ export function KpQuotes({ title, quotes }: { title: string; quotes: KpQuote[] }
     <section className="kp-prairie kp-section" aria-labelledby="kp-quotes-title">
       <div className="kp-wrap">
         <div className="kp-grid mb-[clamp(56px,6vw,104px)] items-end gap-y-6" data-scroll data-reveal="up">
-          <SectionLabel n="07" className="col-span-12 lg:col-span-3">Témoignages</SectionLabel>
+          <SectionLabel n={n} className="col-span-12 lg:col-span-3">Témoignages</SectionLabel>
           <h2 id="kp-quotes-title" className="kp-h2 col-span-12 lg:col-span-9">
             {title}
           </h2>
