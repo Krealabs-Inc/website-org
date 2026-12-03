@@ -13,7 +13,7 @@ import { ServiceFAQ } from "@/components/services/service-faq";
 import { ServiceSchema } from "@/components/seo/service-schema";
 
 export const metadata: Metadata = {
-  title: "Design UI/UX à Rouen - Des interfaces qui font agir vos visiteurs",
+  title: "Design UI/UX à Rouen : interfaces qui convertissent",
   description:
     "Vos visiteurs comprennent et passent à l'action. Design UI/UX par une agence web à Rouen : maquettes Figma, design system, prototypage, accessibilité. Normandie et toute la France.",
   alternates: { canonical: "https://krealabs.fr/services/design-uiux" },

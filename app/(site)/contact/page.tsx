@@ -15,6 +15,28 @@ export default async function ContactPage() {
   const t = await getPageTexts(CONTACT);
   return (
     <main className="kp">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            "@id": "https://krealabs.fr/contact#page",
+            url: "https://krealabs.fr/contact",
+            name: "Contacter Krealabs, agence web à Rouen",
+            inLanguage: "fr-FR",
+            isPartOf: { "@id": "https://krealabs.fr/#website" },
+            about: { "@id": "https://krealabs.fr/#organization" },
+            breadcrumb: {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Accueil", item: "https://krealabs.fr" },
+                { "@type": "ListItem", position: 2, name: "Contact", item: "https://krealabs.fr/contact" },
+              ],
+            },
+          }),
+        }}
+      />
       <section className="ki-hero !pb-[clamp(48px,5vw,80px)]">
         <div className="kp-wrap kp-grid gap-y-8">
           <div className="col-span-12 lg:col-span-9 kp-rise">

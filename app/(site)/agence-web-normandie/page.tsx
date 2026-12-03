@@ -24,7 +24,7 @@ const BASE = "https://krealabs.fr";
 const URL = `${BASE}/agence-web-normandie`;
 
 export const metadata: Metadata = {
-  title: "Agence web en Normandie : sites, applications et logiciels",
+  title: "Agence web en Normandie : sites et logiciels",
   description:
     "Agence web en Normandie basée à Rouen : création de sites internet, applications mobiles et logiciels sur mesure pour les entreprises de Seine-Maritime, de l’Eure, du Calvados et de la Manche.",
   alternates: { canonical: URL },

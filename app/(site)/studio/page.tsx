@@ -13,7 +13,7 @@ import { STUDIO_URL } from "@/lib/studio";
 import { EM_PLAIN, NumberedFaq, SectionHead, SectionLabel } from "../legal/_components/inner";
 
 export const metadata: Metadata = {
-  title: "KreaStudio : maquette gratuite de votre site en quelques minutes",
+  title: "KreaStudio : maquette de site gratuite en 5 min",
   description:
     "Décrivez votre projet de site ou d’application en cinq minutes : KreaStudio génère une première maquette à parcourir, avec deux retouches incluses. Gratuit, sans engagement, par l’agence web Krealabs à Rouen.",
   alternates: { canonical: "https://krealabs.fr/studio" },

@@ -39,6 +39,39 @@ export default async function ClientsPage() {
   const t = await getPageTexts(CLIENTS);
   return (
     <main className="kp">
+      {/* The projects as a list of works by Krealabs (CollectionPage + ItemList). */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "@id": "https://krealabs.fr/clients#page",
+            url: "https://krealabs.fr/clients",
+            name: "Réalisations de Krealabs, agence web à Rouen",
+            inLanguage: "fr-FR",
+            isPartOf: { "@id": "https://krealabs.fr/#website" },
+            about: { "@id": "https://krealabs.fr/#organization" },
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: projects.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `https://krealabs.fr/clients#${p.slug}`,
+                item: {
+                  "@type": "CreativeWork",
+                  name: p.name,
+                  description: p.summary,
+                  genre: p.sector,
+                  ...(p.url ? { sameAs: p.url } : {}),
+                  image: `https://krealabs.fr/projects/${p.slug}-desktop.webp`,
+                  creator: { "@id": "https://krealabs.fr/#organization" },
+                },
+              })),
+            },
+          }),
+        }}
+      />
       {/* HERO */}
       <section className="pt-32 pb-[clamp(72px,8vw,140px)] md:pt-40" aria-labelledby="clients-title">
         <div className="kp-wrap kp-grid items-end gap-y-10">

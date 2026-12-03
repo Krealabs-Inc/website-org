@@ -82,9 +82,11 @@ export function KpHero({ t }: { t: KpHeroTexts }) {
         <div className="kp-wrap kp-grid w-full items-center gap-y-12">
           {/* CSS entrance (no JS wait): the headline is the LCP and must paint at once. */}
           <div className="kp-rise col-span-12 lg:col-span-7">
-            <p className="kp-label mb-6 lg:mb-10">{t.kpHeroLabel}</p>
-            <h1 id="kp-hero-title" className="kp-h1">
-              {rich(t.kpHeroTitle, "kp-accent")}
+            {/* The label is part of the h1: the page's main heading then names
+                the service and the city (« Agence web à Rouen »), as searched. */}
+            <h1 id="kp-hero-title">
+              <span className="kp-label mb-6 block lg:mb-10">{t.kpHeroLabel}</span>{" "}
+              <span className="kp-h1 block">{rich(t.kpHeroTitle, "kp-accent")}</span>
             </h1>
             <p className="kp-body mt-6 max-w-[62ch] lg:mt-10">{t.kpHeroText}</p>
             <div className="mt-8 flex flex-wrap gap-3 lg:mt-10">

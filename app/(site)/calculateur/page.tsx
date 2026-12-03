@@ -8,7 +8,7 @@ import { QuoteCalculator } from "@/components/calculator/quote-calculator";
 import { EM_PLAIN, InnerHero, SectionLabel } from "../legal/_components/inner";
 
 export const metadata: Metadata = {
-  title: "Calculateur de devis - Estimer le prix de votre projet web",
+  title: "Prix d’un site internet : calculateur de devis",
   description:
     "Estimez gratuitement le prix de votre site web, e-commerce, SaaS ou application mobile en 60 secondes. Une fourchette réaliste, basée sur les tarifs d'une agence web à Rouen et le marché normand 2026.",
   alternates: { canonical: "https://krealabs.fr/calculateur" },

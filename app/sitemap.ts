@@ -8,7 +8,10 @@ import { COMPARATOR_SLUGS } from "@/lib/comparators";
 import { getGlossary } from "@/lib/content/glossary";
 
 const baseUrl = "https://krealabs.fr";
-const now = new Date();
+// Last real change of the pages (the site-wide redesign). A lastmod that
+// moves on every build tells Google nothing and gets ignored: update this
+// date when the pages actually change. Blog posts carry their own date.
+const now = new Date("2026-12-03");
 
 /**
  * Échappe les `&` non-entités pour qu'une URL avec query string

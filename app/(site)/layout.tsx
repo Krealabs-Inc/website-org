@@ -18,18 +18,19 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#F7F6F2" },
     { media: "(prefers-color-scheme: dark)", color: "#173F31" },
   ],
-  colorScheme: "light dark",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://krealabs.fr'),
 
   title: {
-    default: 'Krealabs : agence web et éditeur de logiciels à Rouen',
+    // The searched words first (« agence web à Rouen »), the brand last.
+    default: 'Agence web à Rouen : sites, apps et logiciels · Krealabs',
     template: '%s · Krealabs',
   },
 
-  description: 'Agence web à Rouen : vos clients vous trouvent, vos équipes gagnent du temps. Sites internet, applications mobiles et logiciels sur mesure, développement web en Normandie. Devis gratuit sous 24h.',
+  description: 'Agence web à Rouen : sites internet, applications mobiles et logiciels sur mesure pour les entreprises de Normandie. Devis gratuit, réponse sous 24 h.',
 
 
   authors: [{ name: 'Krealabs', url: 'https://krealabs.fr' }],

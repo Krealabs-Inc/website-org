@@ -14,7 +14,7 @@ import { ServiceFAQ } from "@/components/services/service-faq";
 import { ServiceSchema } from "@/components/seo/service-schema";
 
 export const metadata: Metadata = {
-  title: "Développement web Rouen, Normandie - Sites & outils sur mesure",
+  title: "Développement web à Rouen : sites sur mesure",
   description:
     "Développement web en Normandie : un site qui vous amène des clients, des outils métier sans tableurs ni ressaisie. Agence web à Rouen : sites vitrines, SaaS et applications sur mesure.",
   alternates: { canonical: "https://krealabs.fr/services/developpement-web" },

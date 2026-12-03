@@ -13,7 +13,7 @@ import { ServiceFAQ } from "@/components/services/service-faq";
 import { ServiceSchema } from "@/components/seo/service-schema";
 
 export const metadata: Metadata = {
-  title: "Application mobile à Rouen - iOS & Android en React Native",
+  title: "Application mobile à Rouen : iOS et Android",
   description:
     "Vos clients vous ont dans leur poche : une application iOS et Android pour le budget d'une seule. Développement mobile React Native par une agence web à Rouen, en Normandie.",
   alternates: { canonical: "https://krealabs.fr/services/applications-mobile" },

@@ -7,7 +7,7 @@ import { TECH_REACT_NATIVE } from "@/lib/page-texts/tech-react-native";
 import { ReactNativeDemo } from "@/components/tech/demos";
 
 export const metadata: Metadata = {
-  title: "React Native à Rouen - Apps iOS & Android cross-platform",
+  title: "React Native à Rouen : apps iOS et Android",
   description:
     "Développement React Native à Rouen. Applications mobiles iOS et Android avec une seule base de code. Performance native, OTA, notifications push.",
   alternates: { canonical: "https://krealabs.fr/technologies/react-native" },

@@ -80,7 +80,7 @@ export const HOME = definePage({
     /* ---- Accueil premium (2026-12). « [À REMPLIR] » = contenu à fournir, affiché tel quel. ---- */
     kpHeroLabel: { label: "Accueil · hero · surtitre", default: "Agence web à Rouen" },
     kpHeroTitle: { label: "Accueil · hero · titre (une ligne par ligne, *mot* = le seul mot accentué)", long: true, default: "Votre activité mérite un site qui *travaille* pour vous." },
-    kpHeroText: { label: "Accueil · hero · phrase", long: true, default: "Vous gardez la main, on s’occupe du reste. Sites, applications et logiciels sur mesure, pour des clients partout en France." },
+    kpHeroText: { label: "Accueil · hero · phrase", long: true, default: "Vous gardez la main, on s’occupe du reste. Sites, applications et logiciels sur mesure, conçus à Rouen pour des clients partout en France." },
     kpHeroCta: { label: "Accueil · hero · bouton principal", default: "Demander un devis" },
     kpHeroSecondary: { label: "Accueil · hero · bouton secondaire", default: "Voir ma maquette gratuite" },
     kpHeroNote: { label: "Accueil · hero · réassurance", default: "Devis gratuit · réponse sous 24 h · sans engagement" },

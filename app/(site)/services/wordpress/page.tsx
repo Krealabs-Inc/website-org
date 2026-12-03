@@ -14,7 +14,7 @@ import { ServiceFAQ } from "@/components/services/service-faq";
 import { ServiceSchema } from "@/components/seo/service-schema";
 
 export const metadata: Metadata = {
-  title: "Agence WordPress à Rouen - Création, refonte, WooCommerce, SEO",
+  title: "Agence WordPress à Rouen : création et refonte",
   description:
     "Agence WordPress à Rouen : vous modifiez vos contenus vous-même, votre site reste rapide et sécurisé. Création sur mesure, refonte, WooCommerce, SEO et maintenance en Normandie, sans page builder.",
   alternates: { canonical: "https://krealabs.fr/services/wordpress" },

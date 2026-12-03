@@ -13,8 +13,8 @@ export default function robots(): MetadataRoute.Robots {
           '/admin/*',
           '/api',
           '/api/*',
-          '/_next',
-          '/_next/*',
+          // /_next must stay crawlable: Google needs the CSS, JS and
+          // /_next/image files to render the pages and index the images.
           '/design-system', // page de showcase interne, pas pour l'indexation
         ],
       },

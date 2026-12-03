@@ -43,7 +43,7 @@ const nav = {
 };
 
 const social = [
-  { name: "GitHub", href: "https://github.com/krealabs", icon: Github },
+  { name: "GitHub", href: "https://github.com/Krealabs-Inc", icon: Github },
   {
     name: "LinkedIn",
     href: "https://linkedin.com/company/krealabs",

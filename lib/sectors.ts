@@ -36,7 +36,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "restaurant",
     namePlural: "restaurants",
     nameLabeled: "les restaurants",
-    title: "Agence web pour restaurant à Rouen - Sites & réservation",
+    title: "Agence web pour restaurant à Rouen",
     description:
       "Création de sites internet pour restaurants à Rouen et en Normandie : carte en ligne, réservation, click & collect, SEO local. Spécialiste WordPress et Next.js.",
     intro:
@@ -118,7 +118,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "hôtel",
     namePlural: "hôtels",
     nameLabeled: "les hôtels",
-    title: "Agence web pour hôtel à Rouen - Sites & réservation directe",
+    title: "Agence web pour hôtel à Rouen",
     description:
       "Création de sites internet pour hôtels à Rouen et en Normandie. Moteur de réservation, intégration Booking.com, SEO local. WordPress / Next.js sur mesure.",
     intro:
@@ -200,7 +200,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "cabinet comptable",
     namePlural: "cabinets comptables",
     nameLabeled: "les cabinets comptables",
-    title: "Agence web pour cabinet comptable à Rouen - Sites pro & client",
+    title: "Agence web pour cabinet comptable à Rouen",
     description:
       "Sites internet pour cabinets comptables à Rouen : portail client, prise de RDV, blog conseils. Krealabs développe des sites WordPress et Next.js sur mesure.",
     intro:
@@ -277,7 +277,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "cabinet d'avocats",
     namePlural: "cabinets d'avocats",
     nameLabeled: "les cabinets d'avocats",
-    title: "Agence web pour avocat à Rouen - Site cabinet conforme",
+    title: "Agence web pour avocat à Rouen",
     description:
       "Création de sites internet pour avocats à Rouen et en Normandie : conformité ordre, blog expertise, prise de RDV. Sites WordPress et Next.js sur mesure.",
     intro:
@@ -354,7 +354,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "agence immobilière",
     namePlural: "agences immobilières",
     nameLabeled: "les agences immobilières",
-    title: "Agence web pour agence immobilière à Rouen - Sites & catalogues",
+    title: "Agence web pour agence immobilière à Rouen",
     description:
       "Sites internet pour agences immobilières à Rouen : catalogue de biens, recherche multicritères, synchro logiciel transactionnel. WordPress / Next.js sur mesure.",
     intro:
@@ -431,7 +431,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "salon de coiffure",
     namePlural: "salons de coiffure",
     nameLabeled: "les salons de coiffure",
-    title: "Agence web pour salon de coiffure à Rouen - Site & réservation",
+    title: "Agence web pour salon de coiffure à Rouen",
     description:
       "Création de sites internet pour salons de coiffure à Rouen : prise de RDV en ligne, galerie photos, SEO local. Spécialiste WordPress et Next.js.",
     intro:
@@ -585,7 +585,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "cabinet dentaire",
     namePlural: "cabinets dentaires",
     nameLabeled: "les cabinets dentaires",
-    title: "Agence web pour dentiste à Rouen - Sites & prise de RDV",
+    title: "Agence web pour dentiste à Rouen",
     description:
       "Création de sites internet pour cabinets dentaires à Rouen : informations patients, RDV en ligne, photos équipe & équipements. WordPress et Next.js.",
     intro:
@@ -657,7 +657,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "garage automobile",
     namePlural: "garages automobile",
     nameLabeled: "les garages",
-    title: "Agence web pour garage automobile à Rouen - Sites & RDV",
+    title: "Agence web pour garage automobile à Rouen",
     description:
       "Création de sites internet pour garages automobile à Rouen : prise de RDV, devis en ligne, catalogue véhicules. Sites WordPress et Next.js sur mesure.",
     intro:
@@ -729,7 +729,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "association",
     namePlural: "associations",
     nameLabeled: "les associations",
-    title: "Agence web pour association à Rouen - Sites loi 1901",
+    title: "Agence web pour association à Rouen",
     description:
       "Création de sites internet pour associations à Rouen et en Normandie : présentation, adhésions en ligne, dons, agenda événements. WordPress et Next.js sur mesure.",
     intro:
@@ -806,7 +806,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "EHPAD / maison de retraite",
     namePlural: "EHPAD et maisons de retraite",
     nameLabeled: "les EHPAD",
-    title: "Agence web pour EHPAD à Rouen - Sites & familles",
+    title: "Agence web pour EHPAD à Rouen",
     description:
       "Création de sites internet pour EHPAD et maisons de retraite à Rouen et en Normandie : informations familles, agenda visites, photos résidence. WordPress sur mesure.",
     intro:
@@ -960,7 +960,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "plombier",
     namePlural: "plombiers",
     nameLabeled: "les plombiers",
-    title: "Agence web pour plombier à Rouen - Sites & devis en ligne",
+    title: "Agence web pour plombier à Rouen",
     description:
       "Création de sites internet pour plombiers à Rouen : devis express, urgence 24/7, SEO local par quartier. Spécialiste WordPress et SEO local.",
     intro:
@@ -1037,7 +1037,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "électricien",
     namePlural: "électriciens",
     nameLabeled: "les électriciens",
-    title: "Agence web pour électricien à Rouen - Sites & devis",
+    title: "Agence web pour électricien à Rouen",
     description:
       "Création de sites internet pour électriciens à Rouen et en Normandie : devis en ligne, prestations détaillées, certifications RGE. Spécialiste SEO local.",
     intro:
@@ -1191,7 +1191,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "pharmacie",
     namePlural: "pharmacies",
     nameLabeled: "les pharmacies",
-    title: "Agence web pour pharmacie à Rouen - Sites & click & collect",
+    title: "Agence web pour pharmacie à Rouen",
     description:
       "Sites internet pour pharmacies à Rouen et en Normandie : click & collect ordonnances, parapharmacie en ligne, conformité ARS. WordPress et Next.js.",
     intro:
@@ -1268,7 +1268,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "société de transport et logistique",
     namePlural: "sociétés de transport et logistique",
     nameLabeled: "les sociétés de transport et logistique",
-    title: "Agence web pour transport & logistique à Rouen - Sites B2B",
+    title: "Agence web pour transport & logistique à Rouen",
     description:
       "Sites internet pour entreprises de transport et logistique à Rouen : suivi de commandes, devis transport, intégrations ERP. WordPress et Next.js sur mesure.",
     intro:
@@ -1345,7 +1345,7 @@ export const SECTORS: Record<string, SectorData> = {
     name: "e-commerce",
     namePlural: "sites e-commerce",
     nameLabeled: "les e-commerces",
-    title: "Agence e-commerce à Rouen - Création de boutiques en ligne",
+    title: "Agence e-commerce à Rouen",
     description:
       "Création de sites e-commerce à Rouen : WooCommerce, Shopify, headless. Intégration Stripe, gestion de stock, SEO produit. Agence digitale normande.",
     intro:

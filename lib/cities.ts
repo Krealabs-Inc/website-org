@@ -102,7 +102,7 @@ export const CITIES: Record<string, CityData> = {
       "Métropole Rouen Normandie",
       "Université de Rouen",
     ],
-    title: "Agence web à Rouen - Création de sites & applications",
+    title: "Agence web à Rouen : sites et applications",
     description:
       "Krealabs, agence web à Rouen en Normandie. Création de sites internet, applications mobiles et logiciels sur mesure pour les entreprises rouennaises. Devis gratuit sous 24h.",
     keywords: [
@@ -168,7 +168,7 @@ export const CITIES: Record<string, CityData> = {
       "Université Le Havre Normandie",
       "Quartier Saint-François",
     ],
-    title: "Agence web au Havre - Création de sites & applications en Normandie",
+    title: "Agence web au Havre : sites et applications",
     description:
       "Agence web au Havre et en Normandie. Krealabs accompagne les entreprises havraises : sites internet, applications mobiles, logiciels sur mesure. Spécialiste WordPress, Next.js, React Native. Devis 24h.",
     keywords: [
@@ -234,7 +234,7 @@ export const CITIES: Record<string, CityData> = {
       "Université Caen Normandie",
       "GANIL (recherche nucléaire)",
     ],
-    title: "Agence web à Caen - Création de sites & applications en Normandie",
+    title: "Agence web à Caen : sites et applications",
     description:
       "Agence web à Caen et en Normandie. Krealabs développe sites internet, applications mobiles et logiciels sur mesure pour les PME et startups caennaises. Spécialiste WordPress, Next.js. Devis gratuit sous 24h.",
     keywords: [
@@ -299,7 +299,7 @@ export const CITIES: Record<string, CityData> = {
       "Cité de la Mer",
       "Église Saint-Jacques",
     ],
-    title: "Agence web à Dieppe - Création de sites en Seine-Maritime",
+    title: "Agence web à Dieppe : création de sites",
     description:
       "Agence web à Dieppe et en Seine-Maritime. Krealabs développe sites internet, applications mobiles et logiciels sur mesure pour les PME dieppoises et normandes. WordPress, Next.js, React Native.",
     keywords: [
@@ -362,7 +362,7 @@ export const CITIES: Record<string, CityData> = {
       "Abbatiale de la Sainte-Trinité",
       "Côte d'Albâtre",
     ],
-    title: "Agence web à Fécamp - Sites internet & Côte d'Albâtre",
+    title: "Agence web à Fécamp : sites internet",
     description:
       "Agence web à Fécamp et sur la Côte d'Albâtre. Krealabs crée des sites internet, applications mobiles et logiciels métier pour les entreprises fécampoises et normandes. WordPress, Next.js.",
     keywords: [
@@ -423,7 +423,7 @@ export const CITIES: Record<string, CityData> = {
       "Cimetière militaire britannique",
       "Plages du Débarquement (proximité)",
     ],
-    title: "Agence web à Bayeux - Sites internet & multilingue Calvados",
+    title: "Agence web à Bayeux : sites internet",
     description:
       "Agence web à Bayeux et dans le Calvados. Krealabs crée des sites internet multilingues, applications et plateformes pour hôtels, restaurants, artisans bayeusains. WordPress, Next.js.",
     keywords: [
@@ -487,7 +487,7 @@ export const CITIES: Record<string, CityData> = {
       "Arsenal de Cherbourg",
       "Théâtre à l'italienne",
     ],
-    title: "Agence web à Cherbourg-en-Cotentin - Sites & applications Manche",
+    title: "Agence web à Cherbourg : sites et applications",
     description:
       "Agence web à Cherbourg-en-Cotentin et dans la Manche. Krealabs crée sites internet, applications mobiles et plateformes pour PME et industriels cherbourgeois. WordPress, Next.js, React Native.",
     keywords: [
@@ -550,7 +550,7 @@ export const CITIES: Record<string, CityData> = {
       "Pointe du Roc",
       "Îles Chausey (au large)",
     ],
-    title: "Agence web à Granville - Sites internet & Manche balnéaire",
+    title: "Agence web à Granville : sites internet",
     description:
       "Agence web à Granville et dans la Manche. Krealabs crée des sites internet, applications et plateformes pour PME granvillaises : tourisme, conchyliculture, commerce. WordPress et Next.js.",
     keywords: [
@@ -614,7 +614,7 @@ export const CITIES: Record<string, CityData> = {
       "CHI Eure-Seine",
       "Préfecture de l'Eure",
     ],
-    title: "Agence web à Évreux - Création de sites & applications en Eure / Normandie",
+    title: "Agence web à Évreux : sites et applications",
     description:
       "Agence web à Évreux et dans l'Eure. Krealabs développe sites internet, applications mobiles et logiciels sur mesure pour les PME ébroïciennes et euroises. WordPress, Next.js, React Native. Devis 24h.",
     keywords: [

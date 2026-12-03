@@ -146,7 +146,7 @@ export function OrganizationSchema() {
     sameAs: [
       "https://twitter.com/krealabs_",
       "https://linkedin.com/company/krealabs",
-      "https://github.com/krealabs",
+      "https://github.com/Krealabs-Inc",
       // Google Business Profile (Knowledge Graph id /g/11vxv18qcr)
       "https://www.google.com/search?kgmid=/g/11vxv18qcr",
     ],

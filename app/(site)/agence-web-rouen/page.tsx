@@ -22,16 +22,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// LocalBusiness "branch" schema spécifique à la page HQ Rouen.
-// Référence l'org canonique (#organization) via branchOf - pas de duplication
-// de l'adresse, juste l'ancrage que cette page = le landing local Rouen.
+// The Rouen page describes the company itself, not a second business: it
+// reuses the canonical entity's @id (#organization, a ProfessionalService),
+// so Google merges both into one Krealabs, tied to its Business Profile.
 const rouenBranchSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://krealabs.fr/agence-web-rouen/#localbusiness",
-  name: "Krealabs - Agence web à Rouen",
-  url: "https://krealabs.fr/agence-web-rouen",
-  branchOf: { "@id": "https://krealabs.fr/#organization" },
+  "@type": "ProfessionalService",
+  "@id": "https://krealabs.fr/#organization",
+  name: "Krealabs",
+  url: "https://krealabs.fr",
+  telephone: "+33781758188",
+  email: "contact@krealabs.fr",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Rouen",

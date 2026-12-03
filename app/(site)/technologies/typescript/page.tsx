@@ -7,7 +7,7 @@ import { TECH_TYPESCRIPT } from "@/lib/page-texts/tech-typescript";
 import { TypeScriptDemo } from "@/components/tech/demos";
 
 export const metadata: Metadata = {
-  title: "TypeScript à Rouen - Langage typé pour code maintenable",
+  title: "TypeScript à Rouen : un code fiable et maintenable",
   description:
     "Expertise TypeScript à Rouen. Typage strict, refactoring serein, autocomplétion partout. La fondation de tous nos projets web et mobile.",
   alternates: { canonical: "https://krealabs.fr/technologies/typescript" },
