@@ -105,6 +105,21 @@ export function Footer() {
     };
   }, []);
 
+  // A pinned footer is uncovered by scrolling, but the browser never scrolls
+  // to bring a fixed element into view: when keyboard focus enters it while
+  // it is still covered, scroll to the end of the page so the focused link
+  // shows (WCAG 2.4.11, focus not obscured).
+  useEffect(() => {
+    const f = footerRef.current;
+    if (!f || !reveal) return;
+    const onFocus = () => {
+      const end = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY < end - 1) window.scrollTo({ top: end, behavior: "instant" });
+    };
+    f.addEventListener("focusin", onFocus);
+    return () => f.removeEventListener("focusin", onFocus);
+  }, [reveal]);
+
   return (
     <div
       ref={wrapperRef}

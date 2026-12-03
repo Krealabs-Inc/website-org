@@ -64,7 +64,7 @@ export function KpServices({ title, services, stack }: { title: string; services
             ))}
           </ul>
 
-          <aside className="col-span-4 hidden lg:block" aria-live="polite">
+          <div className="col-span-4 hidden lg:block" aria-live="polite">
             <div className="kp-service-aside">
               <div className="kp-service-visual" aria-hidden>
                 {layout.map((p, i) => (
@@ -84,7 +84,7 @@ export function KpServices({ title, services, stack }: { title: string; services
               <p className="kp-h3 mt-8">{current.title}</p>
               <p className="kp-body mt-4">{current.description}</p>
             </div>
-          </aside>
+          </div>
         </div>
 
         <p className="kp-stack mt-[clamp(48px,6vw,96px)] flex flex-col gap-2 md:flex-row md:gap-8">

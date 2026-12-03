@@ -33,7 +33,7 @@ export default async function ContactPage() {
           </div>
 
           {/* Direct lines */}
-          <aside className="col-span-12 lg:col-span-4 lg:col-start-9">
+          <div className="col-span-12 lg:col-span-4 lg:col-start-9">
             <div className="lg:sticky lg:top-28">
               <SectionLabel n="02">{t.directLabel}</SectionLabel>
               <ul className="ki-direct mt-8">
@@ -64,7 +64,7 @@ export default async function ContactPage() {
                 ))}
               </ul>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
 

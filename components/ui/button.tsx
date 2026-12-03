@@ -14,7 +14,9 @@ import { cn } from "@/lib/utils"
  */
 const buttonVariants = cva(
   [
-    "studio-button relative inline-flex items-center justify-center gap-3 whitespace-nowrap",
+    // Labels wrap only when the button would be wider than its container
+    // (320 px screens, 400 % zoom: WCAG 1.4.10); it never shrinks otherwise.
+    "studio-button relative inline-flex max-w-full shrink-0 items-center justify-center gap-3 text-center",
     "rounded-[2px] border-2 border-transparent font-bold tracking-[-0.01em]",
     "transition-colors duration-[160ms] ease-[cubic-bezier(0.2,0,0,1)]",
     "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--kl-colza)]",
@@ -53,11 +55,11 @@ const buttonVariants = cva(
         ].join(" "),
       },
       size: {
-        default: "h-[52px] px-6 text-[1.0625rem]",
-        md: "h-[52px] px-6 text-[1.0625rem]",
-        sm: "h-11 px-5 text-base",
-        lg: "studio-button-lg h-14 px-7 text-[1.0625rem]",
-        xl: "studio-button-lg h-14 px-7 text-[1.0625rem]",
+        default: "min-h-[52px] py-2 px-6 text-[1.0625rem]",
+        md: "min-h-[52px] py-2 px-6 text-[1.0625rem]",
+        sm: "min-h-11 py-2 px-5 text-base",
+        lg: "studio-button-lg min-h-14 py-2 px-7 text-[1.0625rem]",
+        xl: "studio-button-lg min-h-14 py-2 px-7 text-[1.0625rem]",
         icon: "h-11 w-11",
       },
     },

@@ -129,7 +129,7 @@ export async function CityLanding({ city, beforeFaq }: { city: CityWithFaq; befo
               ))}
             </ul>
           </div>
-          <aside className="col-span-12 lg:col-span-4 lg:col-start-9" aria-labelledby="kpl-practical-title">
+          <div className="col-span-12 lg:col-span-4 lg:col-start-9">
             <p id="kpl-practical-title" className="kp-label">En pratique</p>
             <dl className="mt-8 border-t border-[var(--kl-encre)]">
               <div className="border-b border-[var(--kl-encre)] py-5">
@@ -147,7 +147,7 @@ export async function CityLanding({ city, beforeFaq }: { city: CityWithFaq; befo
                 <dd className="kp-body mt-2 font-semibold">Sous 24h ouvrées</dd>
               </div>
             </dl>
-          </aside>
+          </div>
         </div>
       </section>
 
