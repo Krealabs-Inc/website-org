@@ -21,30 +21,26 @@ export function TeamPortraits({
   headingLevel?: "h2" | "h3";
 }) {
   const Name = headingLevel;
-  // One or two partners: each takes half the row, the portrait beside the
-  // presentation (bio, specialties), instead of two small columns and an
-  // empty half. Three and more: the usual row of portraits.
+  // One or two partners: a large-format duo, each portrait on half the
+  // width, the first name in display size beneath. The bio stays on the
+  // member's own page. Three and more: the usual row of portraits.
   if (!compact && members.length <= 2) {
     return (
       <ul className="kp-grid gap-y-16">
         {members.map((m) => (
           <li key={m.slug} className="col-span-12 md:col-span-6">
-            <Link href={`/equipe/${m.slug}`} className="group grid grid-cols-2 gap-[clamp(16px,2vw,32px)]">
-              <Portrait m={m} priority={priority} sizes="(min-width: 768px) 24vw, 45vw" />
-              <div className="flex flex-col">
-                <Name className="kp-h3">{m.name.split(" ")[0]}</Name>
-                <p className="kp-caption mt-1">{m.role}</p>
-                <p className="kp-body mt-5 hidden lg:block">{m.bio}</p>
-                <p className="kp-caption kp-muted mt-4 lg:hidden">{m.background}.</p>
-                {m.specialties.length > 0 && (
-                  <p className="kp-label mt-5">{m.specialties.slice(0, 3).join(" · ")}</p>
-                )}
-                <span className="kp-link kp-caption mt-auto pt-5">
-                  <span className="sr-only">{m.name} : </span>
-                  Son profil
-                  <ArrowRight className="size-4" aria-hidden />
-                </span>
+            <Link href={`/equipe/${m.slug}`} className="group block">
+              <Portrait m={m} priority={priority} sizes="(min-width: 768px) 46vw, 92vw" className="kp-portrait--duo" />
+              <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-[var(--kl-encre)] pb-6">
+                <Name className="text-[clamp(44px,5.2vw,88px)] font-extrabold leading-[0.9] tracking-[-0.045em]">{m.name.split(" ")[0]}</Name>
+                <p className="kp-caption pb-1">{m.role}</p>
               </div>
+              <p className="kp-body mt-5 max-w-[46ch]">{m.background}.</p>
+              <span className="kp-link kp-caption mt-4">
+                <span className="sr-only">{m.name} : </span>
+                Son profil
+                <ArrowRight className="size-4" aria-hidden />
+              </span>
             </Link>
           </li>
         ))}
@@ -73,9 +69,9 @@ export function TeamPortraits({
 }
 
 /** Duotone Bocage portrait, or the initials when there is no photo. */
-function Portrait({ m, priority, sizes }: { m: TeamMember; priority: boolean; sizes: string }) {
+function Portrait({ m, priority, sizes, className = "" }: { m: TeamMember; priority: boolean; sizes: string; className?: string }) {
   return (
-    <div className="kp-portrait">
+    <div className={`kp-portrait ${className}`}>
       {m.photo ? (
         <Image src={m.photo} alt={`Portrait de ${m.name}`} fill priority={priority} sizes={sizes} />
       ) : (
