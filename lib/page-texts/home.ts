@@ -136,7 +136,7 @@ export const HOME = definePage({
       default: [],
     },
     kpTeamTitle: { label: "Accueil · équipe · titre", default: "Vous parlez directement à ceux qui construisent." },
-    kpTeamText: { label: "Accueil · équipe · texte", long: true, default: "Pas de commercial entre vous et votre projet : les quatre personnes qui conçoivent et développent votre site sont celles qui vous répondent." },
+    kpTeamText: { label: "Accueil · équipe · texte ({nombre} = nombre de membres en lettres)", long: true, default: "Pas de commercial entre vous et votre projet : les {nombre} personnes qui conçoivent et développent votre site sont celles qui vous répondent." },
     kpCtaTitle: { label: "Accueil · appel final · titre", default: "Parlons de votre projet." },
     kpCtaButton: { label: "Accueil · appel final · bouton", default: "Demander un devis" },
     kpCtaStudio: { label: "Accueil · appel final · lien KreaStudio", default: "Ou voyez d’abord votre maquette gratuite" },
