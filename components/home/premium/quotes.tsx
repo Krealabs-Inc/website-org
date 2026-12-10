@@ -4,12 +4,11 @@ import { SectionLabel, isTodo } from "./fill";
 
 export type KpQuote = { quote: string; name: string; role: string; photo: string; logo: string };
 
-/** Témoignages (just before the contact): three quotes side by side, on Prairie. */
+/** Témoignages (just before the contact): quotes side by side (two or three columns), on Prairie. */
 export function KpQuotes({ title, quotes, n = "06" }: { title: string; quotes: KpQuote[]; n?: string }) {
   // Never show placeholder or made-up quotes: no real quote, no section.
   const real = quotes.filter((q) => q.quote && !isTodo(q.quote) && q.name && !isTodo(q.name));
   if (real.length === 0) return null;
-  quotes = real;
   return (
     <section className="kp-prairie kp-section" aria-labelledby="kp-quotes-title">
       <div className="kp-wrap">
@@ -20,8 +19,8 @@ export function KpQuotes({ title, quotes, n = "06" }: { title: string; quotes: K
           </h2>
         </div>
         <ul className="kp-grid gap-y-16" data-scroll data-reveal="stagger">
-          {quotes.map((q, i) => (
-            <li key={i} className="col-span-12 md:col-span-6 lg:col-span-4">
+          {real.map((q, i) => (
+            <li key={i} className={`col-span-12 md:col-span-6 ${real.length >= 3 ? "lg:col-span-4" : ""}`}>
               <figure className="flex h-full flex-col border-t border-[var(--kl-encre)] pt-8">
                 {/* Non-breaking spaces: the French quotation marks never end up alone on a line. */}
                 <blockquote className="kp-quote">«&nbsp;{q.quote.trim()}&nbsp;»</blockquote>
