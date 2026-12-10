@@ -33,13 +33,6 @@ const LOGOS = [
     show: 50,
   },
   {
-    src: "/assets/clients/logo-traversia-officiel.png",
-    alt: "Traversia",
-    w: 539,
-    h: 264,
-    show: 50,
-  },
-  {
     src: "/assets/clients/logo-pas-de-serie.png",
     alt: "Pas de Série",
     w: 546,

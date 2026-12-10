@@ -18,7 +18,7 @@ import { NORMANDY } from "@/lib/page-texts/normandy";
 import "../agence-web-rouen/premium-local.css";
 
 /** Projects shown (same selection as before, in the projects list order); all three have real captures in public/projects. */
-const WORK = ["traversia", "pas-de-serie", "main-verte"];
+const WORK = ["iliass", "pas-de-serie", "main-verte"];
 
 const BASE = "https://krealabs.fr";
 const URL = `${BASE}/agence-web-normandie`;

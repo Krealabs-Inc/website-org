@@ -44,7 +44,7 @@ const STATIC_PAGES: SearchItem[] = [
   { url: "/notre-histoire", title: "Notre histoire", excerpt: "L'histoire de l'agence Krealabs, fondée en 2025.", category: "Page" },
   { url: "/equipe", title: "L'équipe", excerpt: "Les associés de Krealabs, agence digitale à Rouen.", category: "Page" },
   { url: "/expertise", title: "Expertise & savoir-faire", excerpt: "Compétences techniques et secteurs accompagnés.", category: "Page" },
-  { url: "/clients", title: "Réalisations", excerpt: "ILIASS, Main Verte, Pas de Série, Méli-Mélo Studio, Traversia, le concept MBE Bihorel et Ardoise.", category: "Page" },
+  { url: "/clients", title: "Réalisations", excerpt: "ILIASS, Main Verte, Pas de Série, Méli-Mélo Studio, les concepts MBE Bihorel et Projectyon, et Ardoise.", category: "Page" },
   { url: "/recrutement", title: "Recrutement", excerpt: "Nous ne recrutons pas pour le moment, ni salariés ni freelances.", category: "Page" },
   { url: "/faq", title: "FAQ", excerpt: "Questions fréquentes : délais, méthode, tarifs.", category: "Page" },
   { url: "/contact", title: "Contact", excerpt: "Formulaire de demande et coordonnées.", category: "Page" },

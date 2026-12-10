@@ -93,7 +93,6 @@ export const HOME = definePage({
       default: [
         { slug: "iliass", result: "3 langues", resultLabel: "Français, anglais et espagnol : chaque membre du réseau retrouve projets, événements et ressources dans sa langue." },
         { slug: "main-verte", result: "100 % des pages", resultLabel: "mènent à la demande de devis : les visiteurs voient les chantiers, puis demandent leur devis sans chercher le formulaire." },
-        { slug: "traversia", result: "3 parcours", resultLabel: "comparés sur des critères concrets (distance, dénivelé, durée, tarif) avant de réserver, sans appeler." },
       ],
     },
     kpFigures: {

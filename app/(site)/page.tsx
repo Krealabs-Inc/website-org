@@ -10,7 +10,7 @@ import { KpTeam } from "@/components/home/premium/team";
 import { KpFinalCta } from "@/components/home/premium/final-cta";
 import { getPageTexts } from "@/lib/content/pages";
 import { HOME } from "@/lib/page-texts/home";
-import { PROJECTS } from "@/lib/projects";
+import { getProjects } from "@/lib/content/projects";
 
 /** Projects shown in the « Aussi en ligne » line under the three case studies. */
 const OTHERS = ["pas-de-serie", "meli-melo"];
@@ -23,15 +23,16 @@ const OTHERS = ["pas-de-serie", "meli-melo"];
  * testimonials (once validated), contact.
  */
 export default async function HomePage() {
-  const t = await getPageTexts(HOME);
+  const [t, projects] = await Promise.all([getPageTexts(HOME), getProjects()]);
 
   const cases: KpCase[] = t.kpCases.flatMap((c) => {
-    const p = PROJECTS.find((x) => x.slug === c.slug);
+    // Read from Directus: a project removed there disappears from the home too.
+    const p = projects.find((x) => x.slug === c.slug);
     if (!p) return [];
     return [{ slug: p.slug, name: p.name, sector: p.sector, format: p.format, domain: p.domain, url: p.url, work: p.work, result: c.result, resultLabel: c.resultLabel }];
   });
   const others = OTHERS.flatMap((slug) => {
-    const p = PROJECTS.find((x) => x.slug === slug);
+    const p = projects.find((x) => x.slug === slug);
     return p ? [{ slug: p.slug, name: p.name, sector: p.sector }] : [];
   });
 

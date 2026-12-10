@@ -14,7 +14,7 @@ import { getProjects } from "@/lib/content/projects";
 
 export const metadata: Metadata = {
   title: "Réalisations d’une agence web à Rouen",
-  description: "Leur situation, ce qui a été fait, ce que ça change : ILIASS (UniLaSalle), Main Verte, Pas de Série, Méli-Mélo Studio, Traversia, le concept MBE Bihorel et notre produit Ardoise. Agence web à Rouen, développement web en Normandie.",
+  description: "Leur situation, ce qui a été fait, ce que ça change : ILIASS (UniLaSalle), Main Verte, Pas de Série, Méli-Mélo Studio, les concepts MBE Bihorel et Projectyon et notre produit Ardoise. Agence web à Rouen, développement web en Normandie.",
   alternates: { canonical: "https://krealabs.fr/clients" },
   openGraph: {
     title: "Des besoins différents, des réponses concrètes — Krealabs, agence web Rouen",
