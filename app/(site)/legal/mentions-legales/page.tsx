@@ -22,7 +22,7 @@ export default function MentionsLegalesPage() {
     <LegalPage
       eyebrow="Légal"
       title="Mentions légales"
-      lastUpdated="17 août 2026"
+      lastUpdated="23 décembre 2026"
     >
       <p>
         Conformément aux dispositions des articles 6-III et 19 de la loi
@@ -34,42 +34,37 @@ export default function MentionsLegalesPage() {
 
       <h2>Éditeur du site</h2>
       <p>
-        Le site krealabs.fr est édité par le groupement d&apos;intérêt
-        économique <strong>KREALABS</strong>, immatriculé au registre du
-        commerce et des sociétés de Rouen.
+        Le site krealabs.fr est édité par <strong>Maxime Dubois</strong>,
+        entrepreneur individuel (EI), exerçant sous le nom{" "}
+        <strong>Krealabs</strong>.
       </p>
       <ul>
         <li>
-          <strong>Dénomination sociale :</strong> KREALABS
+          <strong>Dénomination :</strong> Maxime Dubois EI
         </li>
         <li>
-          <strong>Forme juridique :</strong> Groupement d&apos;intérêt
-          économique (GIE)
+          <strong>Forme juridique :</strong> Entrepreneur individuel
+          (micro-entreprise)
         </li>
         <li>
-          <strong>Capital social :</strong> GIE constitué sans capital
-          (art. L.251-3 du Code de commerce)
+          <strong>SIREN :</strong> 937 783 140
         </li>
         <li>
-          <strong>SIREN :</strong> 993 760 248
+          <strong>SIRET :</strong> 937 783 140 00018
         </li>
         <li>
-          <strong>SIRET (siège) :</strong> 993 760 248 00019
+          <strong>Immatriculation :</strong> Registre national des
+          entreprises (RNE), depuis le 1<sup>er</sup> janvier 2025
         </li>
         <li>
-          <strong>RCS :</strong> Rouen, n° 993 760 248 (immatriculation du
-          21 novembre 2025)
+          <strong>Code APE / NAF :</strong> 63.12Z - Portails Internet
         </li>
         <li>
-          <strong>Code APE / NAF :</strong> 62.01Z - Programmation
-          informatique
-        </li>
-        <li>
-          <strong>Siège social :</strong> 24 allée du Clos Demont,
+          <strong>Adresse :</strong> 24 allée du Clos Demont,
           76520 La Neuville-Chant-d&apos;Oisel, France
         </li>
         <li>
-          <strong>N° TVA intracommunautaire :</strong> FR15 993 760 248
+          <strong>N° TVA intracommunautaire :</strong> FR38 937 783 140
         </li>
         <li>
           <strong>Email :</strong>{" "}
@@ -81,19 +76,10 @@ export default function MentionsLegalesPage() {
         </li>
       </ul>
 
-      <h2>Représentants légaux</h2>
-      <p>
-        Le GIE Krealabs est administré par <strong>Maxime Dubois</strong> et{" "}
-        <strong>Romain Clatot</strong>, administrateurs et membres du
-        groupement. Le contrôle des comptes est assuré par{" "}
-        <strong>Xavier Dubois</strong>.
-      </p>
-
       <h2>Directeur de la publication</h2>
       <p>
         Le directeur de la publication du site krealabs.fr est{" "}
-        <strong>Maxime Dubois</strong>, en qualité d&apos;administrateur du
-        GIE Krealabs.
+        <strong>Maxime Dubois</strong>, entrepreneur individuel.
       </p>
 
       <h2>Hébergement</h2>
@@ -117,7 +103,7 @@ export default function MentionsLegalesPage() {
       <p>
         L&apos;ensemble du contenu présent sur le site krealabs.fr (textes,
         photographies, illustrations, logos, vidéos, design, code source,
-        marques) est la propriété exclusive de Krealabs ou fait l&apos;objet
+        marques) est la propriété exclusive de Maxime Dubois EI (Krealabs) ou fait l&apos;objet
         d&apos;une autorisation d&apos;utilisation. Toute reproduction,
         représentation, modification, publication, adaptation, totale ou
         partielle, de ces éléments, quel que soit le moyen ou le procédé

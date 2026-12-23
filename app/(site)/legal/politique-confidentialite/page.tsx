@@ -24,7 +24,7 @@ export default function PolitiqueConfidentialitePage() {
     <LegalPage
       eyebrow="Légal"
       title="Politique de confidentialité"
-      lastUpdated="13 mai 2026"
+      lastUpdated="23 décembre 2026"
     >
       <p>
         La présente politique décrit les modalités de collecte et de
@@ -36,10 +36,12 @@ export default function PolitiqueConfidentialitePage() {
 
       <h2>Responsable de traitement</h2>
       <p>
-        Le responsable de traitement est le GIE <strong>Krealabs</strong>{" "}
-        (cf. <a href="/legal/mentions-legales">mentions légales</a>).
-        L&apos;administrateur, <strong>Maxime Dubois</strong>, est en charge
-        des questions relatives à la protection des données.
+        Le responsable de traitement est <strong>Maxime Dubois</strong>,
+        entrepreneur individuel exerçant sous le nom Krealabs (SIREN
+        937 783 140, 24 allée du Clos Demont, 76520
+        La Neuville-Chant-d&apos;Oisel ; cf.{" "}
+        <a href="/legal/mentions-legales">mentions légales</a>). Il est en
+        charge des questions relatives à la protection des données.
         Aucun Délégué à la Protection des Données (DPO) n&apos;a été désigné,
         Krealabs ne remplissant pas les critères de désignation obligatoire
         (art. 37 RGPD).
@@ -113,7 +115,7 @@ export default function PolitiqueConfidentialitePage() {
       <p>
         Vos données ne sont jamais vendues ni louées à des tiers à des
         fins commerciales. Elles sont accessibles uniquement aux membres
-        du GIE Krealabs et aux sous-traitants techniques suivants,
+        de Krealabs (Maxime Dubois EI) et aux sous-traitants techniques suivants,
         encadrés par des accords de traitement (DPA) conformes au RGPD :
       </p>
       <ul>

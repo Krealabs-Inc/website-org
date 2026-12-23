@@ -23,12 +23,14 @@ export default function CGVPage() {
       numbered={false}
       eyebrow="Légal"
       title="Conditions générales de vente"
-      lastUpdated="13 mai 2026"
+      lastUpdated="23 décembre 2026"
     >
       <p>
         Les présentes Conditions Générales de Vente (ci-après
         «&nbsp;CGV&nbsp;») régissent les relations contractuelles entre
-        le GIE <strong>Krealabs</strong> (ci-après «&nbsp;le
+        <strong>Maxime Dubois</strong>, entrepreneur individuel exerçant
+        sous le nom <strong>Krealabs</strong> (SIREN 937 783 140, ci-après
+        «&nbsp;le
         Prestataire&nbsp;»), dont les coordonnées figurent dans les{" "}
         <a href="/legal/mentions-legales">mentions légales</a>, et toute
         personne physique ou morale (ci-après «&nbsp;le Client&nbsp;»)
@@ -292,8 +294,8 @@ export default function CGVPage() {
         Les présentes CGV sont soumises au <strong>droit
         français</strong>. À défaut de résolution amiable, tout litige
         relatif à leur formation, leur exécution ou leur interprétation
-        sera soumis à la compétence exclusive du{" "}
-        <strong>Tribunal de commerce</strong> du ressort du siège du
+        sera soumis à la compétence exclusive des{" "}
+        <strong>juridictions compétentes</strong> du ressort du siège du
         Prestataire, sauf disposition d&apos;ordre public contraire
         applicable aux relations avec un consommateur.
       </p>

@@ -304,7 +304,7 @@ export function Footer() {
           <Container>
             <div className="py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4">
               <p className="text-caption">
-                © {year} Krealabs · SIREN 993 760 248 · Rouen, France ·{" "}
+                © {year} Krealabs · SIREN 937 783 140 · Rouen, France ·{" "}
                 <span className="text-[var(--muted-foreground)]">
                   Disponible{" "}
                   <time itemProp="openingHours" dateTime="Mo-Fr 09:00-18:00">
@@ -429,7 +429,7 @@ function MobileFooter({ year }: { year: number }) {
               </li>
             ))}
           </ul>
-          <p className="text-caption mt-3">© {year} Krealabs · SIREN 993 760 248 · Rouen, Normandie</p>
+          <p className="text-caption mt-3">© {year} Krealabs · SIREN 937 783 140 · Rouen, Normandie</p>
         </div>
       </Container>
     </div>

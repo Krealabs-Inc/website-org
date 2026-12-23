@@ -75,7 +75,7 @@ const CHANGELOG: Entry[] = [
     type: "feature",
     highlights: ["Pages légales conformes", "Footer cinématique"],
     items: [
-      "Pages Mentions légales, Politique de confidentialité, CGV (conformes GIE)",
+      "Pages Mentions légales, Politique de confidentialité, CGV",
       "Footer refondu : curtain reveal façon motion-footer (clip-path + position fixed)",
       "Wordmark XXL avec scintillement + empilement de calques + parallax framer-motion",
       "Sparkles overlay (desktop + motion-safe)",
